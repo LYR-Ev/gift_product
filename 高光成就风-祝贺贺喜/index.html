@@ -1,0 +1,2436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高光成就庆祝礼物页</title>
+  <style>
+    :root {
+      --bg: #090b12;
+      --bg-soft: #111523;
+      --panel: rgba(18, 24, 37, 0.72);
+      --panel-strong: rgba(19, 25, 38, 0.9);
+      --line: rgba(244, 221, 179, 0.16);
+      --line-strong: rgba(244, 221, 179, 0.28);
+      --gold: #e7d0a3;
+      --gold-soft: #c7b088;
+      --gold-deep: #a68960;
+      --gold-glow: rgba(244, 221, 179, 0.28);
+      --mist: #f4f0ea;
+      --text: #eef0f5;
+      --muted: #b8becd;
+      --muted-soft: rgba(214, 220, 232, 0.72);
+      --deep-blue: #1d2740;
+      --purple-gray: #2d2537;
+      --warm: #f1dfbf;
+      --shadow: 0 30px 80px rgba(0, 0, 0, 0.42);
+      --shadow-soft: 0 18px 44px rgba(2, 5, 12, 0.3);
+      --shadow-hero: 0 50px 130px rgba(0, 0, 0, 0.52);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-md: 18px;
+      --container: min(1180px, calc(100vw - 32px));
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% -4%, rgba(242, 223, 187, 0.08), transparent 26%),
+        radial-gradient(circle at top, rgba(110, 98, 152, 0.22), transparent 34%),
+        radial-gradient(circle at 80% 10%, rgba(242, 224, 184, 0.12), transparent 24%),
+        radial-gradient(circle at bottom left, rgba(46, 67, 112, 0.24), transparent 30%),
+        linear-gradient(180deg, #05070d 0%, #090d16 26%, #0c111c 58%, #090b12 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      letter-spacing: 0.02em;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 120px 120px;
+      mask-image: radial-gradient(circle at center, black 24%, transparent 88%);
+      pointer-events: none;
+      opacity: 0.35;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(244, 221, 179, 0.08), transparent 28%),
+        radial-gradient(circle at 50% 50%, transparent 45%, rgba(2, 5, 12, 0.34) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    ::selection {
+      background: rgba(231, 208, 163, 0.18);
+      color: var(--mist);
+    }
+
+    a,
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      border: 0;
+      background: none;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-shell::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 12%, transparent 88%, rgba(255, 255, 255, 0.015)),
+        radial-gradient(circle at center, transparent 0%, transparent 70%, rgba(3, 5, 11, 0.34) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .section {
+      width: var(--container);
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 221, 179, 0.16);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
+      color: var(--warm);
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      backdrop-filter: blur(12px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 248, 235, 1), rgba(244, 221, 179, 0.42));
+      box-shadow: 0 0 14px rgba(244, 221, 179, 0.55);
+      flex-shrink: 0;
+    }
+
+    .section-heading {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 38px;
+      max-width: 760px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.08;
+      letter-spacing: 0.01em;
+      font-weight: 600;
+      text-wrap: balance;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted-soft);
+      font-size: 15px;
+      line-height: 2;
+      max-width: 62ch;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 26px 0 56px;
+      position: relative;
+      overflow: clip;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 70vw;
+      height: 70vw;
+      max-width: 980px;
+      max-height: 980px;
+      top: -38vw;
+      background: radial-gradient(circle, rgba(234, 216, 180, 0.16), transparent 58%);
+      animation: haloFloat 10s ease-in-out infinite;
+    }
+
+    .hero::after {
+      width: 48vw;
+      height: 48vw;
+      max-width: 680px;
+      max-height: 680px;
+      bottom: -20vw;
+      right: -12vw;
+      background: radial-gradient(circle, rgba(102, 105, 165, 0.22), transparent 58%);
+      animation: haloFloat 13s ease-in-out infinite reverse;
+    }
+
+    .hero-sky {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0.92) 72%, transparent 100%);
+    }
+
+    .star {
+      position: absolute;
+      width: var(--size, 2px);
+      height: var(--size, 2px);
+      border-radius: 50%;
+      background: rgba(255, 247, 232, 0.9);
+      box-shadow:
+        0 0 10px rgba(255, 241, 218, 0.72),
+        0 0 22px rgba(255, 241, 218, 0.22);
+      opacity: 0;
+      animation: twinkle 6s ease-in-out infinite;
+    }
+
+    .hero-beams {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .beam {
+      position: absolute;
+      width: 38vw;
+      max-width: 600px;
+      height: 120vh;
+      top: -10vh;
+      left: 50%;
+      border-radius: 999px;
+      filter: blur(18px);
+      transform-origin: top center;
+      opacity: 0.32;
+      mix-blend-mode: screen;
+      background:
+        linear-gradient(180deg, rgba(245, 232, 201, 0.36), rgba(245, 232, 201, 0.08) 26%, rgba(245, 232, 201, 0));
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1), transparent 86%);
+      animation: beamPulse 9s ease-in-out infinite;
+    }
+
+    .beam.left {
+      transform: translateX(-82%) rotate(-12deg);
+    }
+
+    .beam.right {
+      transform: translateX(-18%) rotate(12deg);
+      animation-delay: -3.5s;
+    }
+
+    .beam.center {
+      width: 30vw;
+      transform: translateX(-50%) rotate(0deg);
+      opacity: 0.36;
+      animation-delay: -1.2s;
+    }
+
+    .hero-card {
+      position: relative;
+      width: var(--container);
+      min-height: min(880px, calc(100vh - 52px));
+      padding: clamp(38px, 4.4vw, 58px);
+      border-radius: 40px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.09), transparent 18%),
+        linear-gradient(135deg, rgba(30, 36, 54, 0.95), rgba(10, 13, 22, 0.84));
+      border: 1px solid rgba(244, 221, 179, 0.14);
+      box-shadow:
+        var(--shadow-hero),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+      z-index: 1;
+      isolation: isolate;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -12% auto auto -8%;
+      width: 40%;
+      height: 62%;
+      background: radial-gradient(circle, rgba(247, 231, 198, 0.17), transparent 72%);
+      pointer-events: none;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -18% -28% auto;
+      width: 46%;
+      height: 66%;
+      background: radial-gradient(circle, rgba(94, 110, 168, 0.22), transparent 72%);
+      pointer-events: none;
+    }
+
+    .hero-card .hero-grid::before,
+    .hero-card .hero-grid::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      border-radius: 999px;
+      opacity: 0.7;
+    }
+
+    .hero-card .hero-grid::before {
+      inset: auto auto 10% 4%;
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgba(244, 221, 179, 0.08);
+      box-shadow: inset 0 0 0 18px rgba(244, 221, 179, 0.025);
+      filter: blur(0.2px);
+    }
+
+    .hero-card .hero-grid::after {
+      top: 26px;
+      right: 24px;
+      width: 110px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(244, 221, 179, 0.32), transparent);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.72fr);
+      gap: 34px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      min-height: calc(min(880px, calc(100vh - 52px)) - clamp(76px, 8vw, 116px));
+    }
+
+    .hero-copy {
+      display: grid;
+      gap: 24px;
+      position: relative;
+      z-index: 2;
+      align-content: center;
+      max-width: 760px;
+    }
+
+    .hero-copy .eyebrow,
+    .hero-title,
+    .hero-subtitle,
+    .hero-meta,
+    .hero-actions {
+      opacity: 0;
+      transform: translateY(26px);
+      animation: heroRise 1s var(--ease) forwards;
+    }
+
+    .hero-copy .eyebrow {
+      animation-delay: 0.1s;
+    }
+
+    .hero-title {
+      animation-delay: 0.22s;
+    }
+
+    .hero-subtitle {
+      animation-delay: 0.36s;
+    }
+
+    .hero-meta {
+      animation-delay: 0.5s;
+    }
+
+    .hero-actions {
+      animation-delay: 0.62s;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(52px, 8.2vw, 110px);
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      text-wrap: balance;
+      color: transparent;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(241, 231, 212, 0.94) 42%, rgba(212, 192, 153, 0.82) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      text-shadow:
+        0 0 22px rgba(255, 241, 218, 0.06),
+        0 18px 48px rgba(0, 0, 0, 0.42);
+    }
+
+    .title-accent {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      width: fit-content;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 221, 179, 0.14);
+      background: rgba(255, 255, 255, 0.035);
+      backdrop-filter: blur(12px);
+      font-size: clamp(14px, 2vw, 18px);
+      font-weight: 500;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(231, 208, 163, 0.88);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+    }
+
+    .title-accent::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 249, 238, 1), rgba(244, 221, 179, 0.44));
+      box-shadow: 0 0 12px rgba(244, 221, 179, 0.55);
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      max-width: 680px;
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 2;
+      color: rgba(240, 242, 247, 0.82);
+      text-wrap: pretty;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 16px;
+      border-radius: 999px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: rgba(240, 242, 247, 0.84);
+      backdrop-filter: blur(12px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 12px 32px rgba(0, 0, 0, 0.14);
+    }
+
+    .meta-chip strong {
+      color: var(--warm);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .button {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      min-height: 50px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: transform 0.55s var(--ease), box-shadow 0.55s var(--ease), border-color 0.55s var(--ease), background 0.55s var(--ease), color 0.55s var(--ease);
+      overflow: hidden;
+    }
+
+    .button::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: inherit;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent 46%);
+      opacity: 0.68;
+      pointer-events: none;
+    }
+
+    .button::after {
+      content: "";
+      position: absolute;
+      inset: -60% auto auto -30%;
+      width: 56%;
+      height: 220%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      transform: rotate(18deg) translateX(-180%);
+      opacity: 0;
+      transition: transform 0.8s var(--ease), opacity 0.8s var(--ease);
+      pointer-events: none;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+    }
+
+    .button:hover::after {
+      transform: rotate(18deg) translateX(260%);
+      opacity: 1;
+    }
+
+    .button.primary {
+      background: linear-gradient(135deg, rgba(232, 214, 178, 0.24), rgba(231, 208, 163, 0.08));
+      border-color: rgba(244, 221, 179, 0.24);
+      box-shadow:
+        0 20px 42px rgba(19, 14, 4, 0.28),
+        0 0 0 1px rgba(244, 221, 179, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .button.primary:hover {
+      box-shadow:
+        0 28px 50px rgba(19, 14, 4, 0.34),
+        0 0 24px rgba(244, 221, 179, 0.14),
+        0 0 0 1px rgba(244, 221, 179, 0.2) inset;
+    }
+
+    .button.secondary {
+      background: rgba(255, 255, 255, 0.034);
+      border-color: rgba(255, 255, 255, 0.08);
+      color: var(--mist);
+    }
+
+    .button.secondary:hover {
+      border-color: rgba(244, 221, 179, 0.2);
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.22);
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 16px;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: heroRise 1s var(--ease) forwards 0.76s;
+      align-content: end;
+    }
+
+    .hero-spotlight {
+      position: relative;
+      padding: 24px;
+      min-height: 390px;
+      border-radius: 30px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 26%),
+        radial-gradient(circle at top, rgba(242, 223, 187, 0.16), transparent 42%),
+        rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(244, 221, 179, 0.14);
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 30px 70px rgba(0, 0, 0, 0.22);
+    }
+
+    .hero-spotlight::before {
+      content: "";
+      position: absolute;
+      inset: 20px 24px auto;
+      height: 40%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(246, 229, 196, 0.18), transparent 68%);
+      filter: blur(18px);
+    }
+
+    .hero-spotlight::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      pointer-events: none;
+    }
+
+    .spotlight-badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(10, 12, 20, 0.42);
+      border: 1px solid rgba(244, 221, 179, 0.16);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--warm);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .spotlight-plaque {
+      position: absolute;
+      inset: auto 26px 26px;
+      padding: 24px 24px 26px;
+      border-radius: 24px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 28%),
+        rgba(16, 21, 33, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 24px 50px rgba(0, 0, 0, 0.24);
+    }
+
+    .spotlight-plaque small {
+      display: block;
+      color: rgba(231, 208, 163, 0.78);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .spotlight-plaque strong {
+      display: block;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.18;
+      margin-bottom: 10px;
+      text-wrap: balance;
+    }
+
+    .spotlight-plaque p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .spotlight-ring {
+      position: absolute;
+      inset: 16% 14% auto auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 221, 179, 0.1);
+      box-shadow:
+        inset 0 0 0 16px rgba(244, 221, 179, 0.04),
+        inset 0 0 0 44px rgba(244, 221, 179, 0.02);
+      opacity: 0.8;
+      animation: ringDrift 9s ease-in-out infinite;
+    }
+
+    .spotlight-lines {
+      position: absolute;
+      inset: 16% auto auto 14%;
+      display: grid;
+      gap: 12px;
+      width: 220px;
+    }
+
+    .spotlight-lines span {
+      display: block;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(244, 221, 179, 0.26), transparent);
+    }
+
+    .hero-scroll-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 17px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      font-size: 13px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-scroll-note::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--warm);
+      box-shadow: 0 0 12px rgba(244, 221, 179, 0.66);
+      animation: pulseDot 2.4s ease-in-out infinite;
+    }
+
+    .content {
+      padding-bottom: 100px;
+    }
+
+    .panel {
+      position: relative;
+      padding: clamp(28px, 4vw, 42px);
+      border-radius: 34px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.065), transparent 18%),
+        rgba(12, 16, 25, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(244, 221, 179, 0.08), transparent 34%, transparent 65%, rgba(110, 119, 178, 0.08));
+      pointer-events: none;
+    }
+
+    .panel::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: calc(34px - 14px);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+    }
+
+    .card-letter {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(240px, 0.42fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .card-letter-content {
+      position: relative;
+      padding: clamp(30px, 3.2vw, 40px);
+      border-radius: 30px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 24%),
+        rgba(14, 19, 30, 0.9);
+      border: 1px solid rgba(244, 221, 179, 0.16);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 24px 56px rgba(0, 0, 0, 0.2);
+      transition: transform 0.55s var(--ease), box-shadow 0.55s var(--ease), border-color 0.55s var(--ease);
+    }
+
+    .card-letter-content::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+    }
+
+    .card-letter-content:hover {
+      transform: translateY(-6px);
+      box-shadow:
+        0 34px 76px rgba(0, 0, 0, 0.3),
+        0 0 26px rgba(244, 221, 179, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-color: rgba(244, 221, 179, 0.24);
+    }
+
+    .card-letter-content h3 {
+      margin: 0 0 18px;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.16;
+      font-weight: 600;
+      text-wrap: balance;
+    }
+
+    .card-letter-content p {
+      margin: 0 0 20px;
+      color: rgba(238, 240, 245, 0.88);
+      font-size: 16px;
+      line-height: 2.05;
+    }
+
+    .card-letter-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .card-seal {
+      display: grid;
+      align-content: space-between;
+      gap: 18px;
+      padding: 24px;
+      border-radius: 30px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 22%),
+        linear-gradient(145deg, rgba(31, 37, 56, 0.9), rgba(11, 14, 24, 0.9));
+      border: 1px solid rgba(244, 221, 179, 0.12);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.22);
+    }
+
+    .seal-medal {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--warm);
+      border: 1px solid rgba(244, 221, 179, 0.18);
+      background:
+        radial-gradient(circle, rgba(231, 208, 163, 0.18), transparent 62%),
+        rgba(255, 255, 255, 0.02);
+      box-shadow:
+        inset 0 0 0 12px rgba(244, 221, 179, 0.04),
+        0 20px 50px rgba(0, 0, 0, 0.3),
+        0 0 22px rgba(244, 221, 179, 0.08);
+      font-size: 24px;
+    }
+
+    .card-seal strong {
+      font-size: 22px;
+      line-height: 1.3;
+      font-weight: 600;
+    }
+
+    .card-seal p,
+    .card-seal li {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .card-seal ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .card-seal li {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .highlight-card {
+      position: relative;
+      grid-column: span 4;
+      min-height: 380px;
+      border-radius: 30px;
+      overflow: hidden;
+      background: rgba(16, 21, 33, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 28px 74px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.65s var(--ease), box-shadow 0.65s var(--ease), border-color 0.65s var(--ease), filter 0.65s var(--ease);
+      will-change: transform;
+    }
+
+    .highlight-card:nth-child(4n + 1) {
+      grid-column: span 5;
+    }
+
+    .highlight-card:nth-child(4n + 2) {
+      grid-column: span 3;
+    }
+
+    .highlight-card:nth-child(4n + 3) {
+      grid-column: span 4;
+    }
+
+    .highlight-card:nth-child(4n + 4) {
+      grid-column: span 6;
+    }
+
+    .highlight-card:hover {
+      transform: translateY(-10px) scale(1.012);
+      box-shadow:
+        0 38px 96px rgba(0, 0, 0, 0.42),
+        0 0 34px rgba(244, 221, 179, 0.08);
+      border-color: rgba(244, 221, 179, 0.22);
+    }
+
+    .highlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(8, 11, 18, 0.04) 4%, transparent 28%, rgba(8, 11, 18, 0.78) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .highlight-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.14), transparent 24%, transparent 60%, rgba(244, 221, 179, 0.14));
+      opacity: 0;
+      transition: opacity 0.6s var(--ease);
+      z-index: 2;
+    }
+
+    .highlight-card:hover::after {
+      opacity: 1;
+    }
+
+    .highlight-card img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s var(--ease), filter 0.9s var(--ease);
+      filter: saturate(0.92) contrast(1.04) brightness(0.94);
+    }
+
+    .highlight-card:hover img {
+      transform: scale(1.06);
+      filter: saturate(1.05) contrast(1.08) brightness(1);
+    }
+
+    .highlight-card-content {
+      position: absolute;
+      inset: auto 22px 22px;
+      z-index: 3;
+      display: grid;
+      gap: 14px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(244, 240, 232, 0.84);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .highlight-card h3 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.14;
+      font-weight: 600;
+      text-wrap: balance;
+    }
+
+    .highlight-card p {
+      margin: 0;
+      color: rgba(242, 244, 248, 0.82);
+      font-size: 14px;
+      line-height: 1.9;
+      max-width: 42ch;
+    }
+
+    .highlight-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(231, 208, 163, 0.86);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.82;
+    }
+
+    .milestones {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+      margin-top: 16px;
+    }
+
+    .milestones::before {
+      content: "";
+      position: absolute;
+      inset: 40% 6% auto 6%;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(244, 221, 179, 0.08), rgba(244, 221, 179, 0.44), rgba(244, 221, 179, 0.08));
+      filter: blur(0.4px);
+    }
+
+    .milestones::after {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: calc(40% - 34px);
+      height: 80px;
+      background: radial-gradient(circle at center, rgba(244, 221, 179, 0.14), transparent 68%);
+      filter: blur(12px);
+      pointer-events: none;
+    }
+
+    .milestone {
+      position: relative;
+      display: grid;
+      gap: 16px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    }
+
+    .reveal.is-visible .milestone {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .milestone:nth-child(even) {
+      margin-top: 96px;
+    }
+
+    .milestone-dot {
+      position: absolute;
+      left: 50%;
+      top: calc(40% - 10px);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, var(--mist), var(--gold) 40%, rgba(231, 208, 163, 0.08) 72%);
+      box-shadow:
+        0 0 24px rgba(244, 221, 179, 0.48),
+        0 0 44px rgba(244, 221, 179, 0.12);
+      z-index: 2;
+    }
+
+    .milestone-card {
+      position: relative;
+      margin-top: 0;
+      padding: 24px 22px 22px;
+      min-height: 240px;
+      border-radius: 26px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 24%),
+        rgba(14, 19, 30, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.26);
+      transition: transform 0.55s var(--ease), border-color 0.55s var(--ease), box-shadow 0.55s var(--ease);
+    }
+
+    .milestone-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+    }
+
+    .milestone:hover .milestone-card {
+      transform: translateY(-6px);
+      border-color: rgba(244, 221, 179, 0.22);
+      box-shadow:
+        0 26px 56px rgba(0, 0, 0, 0.32),
+        0 0 22px rgba(244, 221, 179, 0.06);
+    }
+
+    .milestone-phase {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--warm);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .milestone-date {
+      margin-top: 18px;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(244, 221, 179, 0.7);
+    }
+
+    .milestone-card h3 {
+      margin: 14px 0 12px;
+      font-size: 25px;
+      line-height: 1.22;
+    }
+
+    .milestone-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .praise-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .praise-card {
+      position: relative;
+      min-height: 210px;
+      padding: 22px;
+      border-radius: 28px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 26%),
+        rgba(14, 18, 29, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      perspective: 1200px;
+      transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease), border-color 0.6s var(--ease);
+      will-change: transform;
+    }
+
+    .praise-card:hover {
+      transform: translateY(-8px) rotateX(2deg);
+      box-shadow:
+        0 30px 62px rgba(0, 0, 0, 0.3),
+        0 0 24px rgba(244, 221, 179, 0.06);
+      border-color: rgba(244, 221, 179, 0.18);
+    }
+
+    .praise-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -10% -30% auto;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(244, 221, 179, 0.16), transparent 70%);
+      filter: blur(8px);
+    }
+
+    .praise-card::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+    }
+
+    .praise-card-inner {
+      position: relative;
+      display: grid;
+      align-content: space-between;
+      gap: 18px;
+      height: 100%;
+    }
+
+    .praise-index {
+      color: rgba(244, 221, 179, 0.5);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .praise-card blockquote {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.7;
+      color: rgba(244, 246, 250, 0.94);
+      text-wrap: balance;
+    }
+
+    .praise-card .flip-note {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      opacity: 0.88;
+    }
+
+    .letter-stage {
+      display: grid;
+      gap: 24px;
+    }
+
+    .letter-frame {
+      position: relative;
+      padding: 20px;
+      border-radius: 34px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 18%),
+        rgba(11, 15, 24, 0.78);
+      border: 1px solid rgba(244, 221, 179, 0.12);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .letter-frame::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+    }
+
+    .letter-paper {
+      position: relative;
+      padding: clamp(28px, 4vw, 48px);
+      border-radius: 28px;
+      background:
+        linear-gradient(180deg, rgba(255, 252, 247, 0.96), rgba(243, 239, 231, 0.92));
+      color: #262120;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 26px 60px rgba(0, 0, 0, 0.22);
+    }
+
+    .letter-paper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(199, 176, 136, 0.12), transparent 16%),
+        radial-gradient(circle at top right, rgba(231, 208, 163, 0.18), transparent 26%);
+      pointer-events: none;
+    }
+
+    .letter-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(62, 54, 43, 0.12);
+    }
+
+    .letter-header strong {
+      font-size: clamp(28px, 4vw, 36px);
+      line-height: 1.18;
+    }
+
+    .letter-date {
+      color: rgba(54, 48, 42, 0.66);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .letter-preview {
+      color: rgba(45, 39, 35, 0.7);
+      font-size: 16px;
+      line-height: 2;
+      margin: 0;
+    }
+
+    .letter-body-wrap {
+      max-height: 0;
+      overflow: hidden;
+      transform-origin: top center;
+      transition:
+        max-height 0.9s var(--ease),
+        opacity 0.7s var(--ease),
+        margin-top 0.9s var(--ease),
+        transform 0.9s var(--ease),
+        filter 0.9s var(--ease);
+      opacity: 0;
+      margin-top: 0;
+      transform: translateY(-8px) scale(0.985);
+      filter: blur(8px);
+    }
+
+    .letter-body-wrap.open {
+      opacity: 1;
+      max-height: 1200px;
+      margin-top: 26px;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .letter-body {
+      display: grid;
+      gap: 18px;
+      color: rgba(30, 26, 24, 0.88);
+      font-size: 16px;
+      line-height: 2.04;
+    }
+
+    .letter-body p {
+      margin: 0;
+    }
+
+    .letter-sign {
+      margin-top: 12px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(62, 54, 43, 0.16);
+      display: grid;
+      gap: 6px;
+    }
+
+    .letter-sign strong {
+      font-size: 18px;
+    }
+
+    .easter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .easter-card {
+      position: relative;
+      padding: 22px;
+      min-height: 232px;
+      border-radius: 28px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 26%),
+        rgba(13, 18, 28, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.24);
+      display: grid;
+      align-content: space-between;
+      gap: 18px;
+      transition: transform 0.55s var(--ease), box-shadow 0.55s var(--ease), border-color 0.55s var(--ease);
+      will-change: transform;
+    }
+
+    .easter-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(244, 221, 179, 0.16);
+      box-shadow:
+        0 28px 62px rgba(0, 0, 0, 0.28),
+        0 0 24px rgba(244, 221, 179, 0.05);
+    }
+
+    .easter-card::after {
+      content: "";
+      position: absolute;
+      inset: auto auto -30% -18%;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(244, 221, 179, 0.12), transparent 70%);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .easter-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+    }
+
+    .easter-card h3 {
+      margin: 0;
+      font-size: 23px;
+    }
+
+    .easter-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .easter-note {
+      min-height: 56px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: rgba(241, 242, 246, 0.9);
+      font-size: 14px;
+      line-height: 1.8;
+      transition: border-color 0.55s var(--ease), background 0.55s var(--ease), transform 0.55s var(--ease), box-shadow 0.55s var(--ease);
+    }
+
+    .easter-note.active {
+      border-color: rgba(244, 221, 179, 0.22);
+      background: rgba(244, 221, 179, 0.06);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.16);
+    }
+
+    .burst-zone {
+      position: relative;
+      overflow: visible;
+    }
+
+    .burst-piece {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 247, 236, 1), rgba(231, 208, 163, 0.32));
+      box-shadow:
+        0 0 16px rgba(244, 221, 179, 0.72),
+        0 0 34px rgba(244, 221, 179, 0.2);
+      pointer-events: none;
+      animation: burstOut 1.35s var(--ease) forwards;
+    }
+
+    .footer {
+      padding: 50px 0 96px;
+    }
+
+    .footer-panel {
+      position: relative;
+      text-align: center;
+      padding: 56px 28px;
+      border-radius: 38px;
+      background:
+        radial-gradient(circle at top, rgba(244, 221, 179, 0.15), transparent 34%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 24%),
+        rgba(9, 12, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .footer-panel::before {
+      content: "";
+      position: absolute;
+      inset: auto 12% -36px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(244, 221, 179, 0.12), transparent 70%);
+      filter: blur(16px);
+      pointer-events: none;
+    }
+
+    .footer-panel::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+    }
+
+    .footer-panel p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    .footer-line {
+      max-width: 780px;
+      margin: 0 auto 18px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.38;
+      color: var(--mist);
+      text-wrap: balance;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translate(-50%, 30px);
+      min-width: min(540px, calc(100vw - 32px));
+      max-width: 90vw;
+      padding: 16px 20px;
+      border-radius: 18px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 24%),
+        rgba(15, 20, 31, 0.92);
+      border: 1px solid rgba(244, 221, 179, 0.14);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.34);
+      color: rgba(240, 242, 247, 0.94);
+      font-size: 14px;
+      line-height: 1.8;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+      z-index: 30;
+      backdrop-filter: blur(16px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(44px) scale(0.986);
+      filter: blur(12px);
+      transition: opacity 1s var(--ease), transform 1s var(--ease), filter 1s var(--ease);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .spacer-xl {
+      height: clamp(84px, 10vw, 132px);
+    }
+
+    @keyframes heroRise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes haloFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(24px) scale(1.04); }
+    }
+
+    @keyframes beamPulse {
+      0%, 100% { opacity: 0.18; }
+      50% { opacity: 0.46; }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.7); }
+      20% { opacity: 0.8; transform: scale(1.2); }
+      50% { opacity: 0.3; transform: scale(0.9); }
+      70% { opacity: 0.75; transform: scale(1.1); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    @keyframes ringDrift {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      50% { transform: translateY(12px) rotate(8deg) scale(1.02); }
+    }
+
+    @keyframes burstOut {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.3);
+      }
+      18% {
+        opacity: 1;
+        transform: translate(var(--x), var(--y)) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(var(--x) * 1.55), calc(var(--y) * 1.55)) scale(0.2);
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .card-letter {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-side {
+        max-width: 620px;
+      }
+
+      .highlights-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .highlight-card,
+      .highlight-card:nth-child(4n + 1),
+      .highlight-card:nth-child(4n + 2),
+      .highlight-card:nth-child(4n + 3),
+      .highlight-card:nth-child(4n + 4) {
+        grid-column: span 1;
+      }
+
+      .milestones {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .milestones::before,
+      .milestones::after,
+      .milestone-dot {
+        display: none;
+      }
+
+      .milestone:nth-child(even) {
+        margin-top: 0;
+      }
+
+      .milestone {
+        opacity: 1;
+        transform: none;
+      }
+
+      .praise-grid,
+      .easter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --container: min(100vw - 20px, 100vw - 20px);
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 16px 0 34px;
+      }
+
+      .hero-card {
+        min-height: auto;
+        border-radius: 30px;
+        padding: 24px;
+      }
+
+      .hero-grid {
+        min-height: auto;
+        gap: 24px;
+      }
+
+      .hero-title {
+        font-size: clamp(42px, 13vw, 64px);
+        line-height: 0.94;
+      }
+
+      .hero-subtitle {
+        max-width: none;
+        font-size: 15px;
+        line-height: 1.95;
+      }
+
+      .hero-actions,
+      .hero-meta {
+        gap: 10px;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .hero-spotlight {
+        min-height: 320px;
+      }
+
+      .spotlight-ring {
+        width: 150px;
+        height: 150px;
+      }
+
+      .spotlight-lines {
+        left: 10%;
+        width: 150px;
+      }
+
+      .spotlight-plaque {
+        inset: auto 18px 18px;
+        padding: 20px;
+      }
+
+      .panel,
+      .letter-frame {
+        padding: 18px;
+      }
+
+      .card-letter-content,
+      .card-seal,
+      .letter-paper {
+        border-radius: 24px;
+      }
+
+      .highlights-grid,
+      .milestones,
+      .praise-grid,
+      .easter-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .highlight-card {
+        min-height: 340px;
+      }
+
+      .milestone-card {
+        min-height: auto;
+      }
+
+      .praise-card,
+      .easter-card {
+        min-height: auto;
+      }
+
+      .footer {
+        padding-bottom: 42px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        filter: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-sky" id="heroSky" aria-hidden="true"></div>
+      <div class="hero-beams" aria-hidden="true">
+        <span class="beam left"></span>
+        <span class="beam center"></span>
+        <span class="beam right"></span>
+      </div>
+      <section class="hero-card section">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow" id="heroEyebrow">Highlight Celebration</div>
+            <h1 class="hero-title" id="heroTitle"></h1>
+            <p class="hero-subtitle" id="heroSubtitle"></p>
+            <div class="hero-meta" id="heroMeta"></div>
+            <div class="hero-actions">
+              <button class="button primary burst-zone" id="celebrateBtn" type="button">继续庆祝</button>
+              <button class="button secondary" id="scrollBtn" type="button">打开这份祝贺</button>
+            </div>
+          </div>
+          <aside class="hero-side">
+            <div class="hero-spotlight">
+              <span class="spotlight-badge">A Spotlight Worth Keeping</span>
+              <div class="spotlight-ring" aria-hidden="true"></div>
+              <div class="spotlight-lines" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="spotlight-plaque">
+                <small id="heroAwardLabel">For the one who earned it</small>
+                <strong id="heroRecipient"></strong>
+                <p id="heroAchievement"></p>
+              </div>
+            </div>
+            <div class="hero-scroll-note">向下继续，看完这一份认真准备的祝贺</div>
+          </aside>
+        </div>
+      </section>
+    </header>
+
+    <main class="content">
+      <div class="spacer-xl"></div>
+
+      <section class="section reveal" id="congratsSection">
+        <div class="panel">
+          <div class="section-heading">
+            <span class="eyebrow">Celebration Note</span>
+            <h2>这不是一句轻轻带过的恭喜，而是一封认真写给这一刻的祝贺。</h2>
+            <p>有些结果之所以动人，不只是因为它漂亮，更是因为你真的为它走了很远。下面这一页，不想只记录你做到了什么，也想把这一路被忽略的分量，认真地还给你。</p>
+          </div>
+          <div class="card-letter">
+            <article class="card-letter-content" id="mainCard"></article>
+            <aside class="card-seal">
+              <div class="seal-medal">✦</div>
+              <div>
+                <strong id="sealTitle"></strong>
+                <p id="sealText"></p>
+              </div>
+              <ul id="sealList"></ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <div class="spacer-xl"></div>
+
+      <section class="section reveal">
+        <div class="section-heading">
+          <span class="eyebrow">Highlight Gallery</span>
+          <h2>把值得骄傲的结果，做成一页真正有分量的高光展览。</h2>
+          <p>照片、截图、证书、成果、被记住的细节，都可以放进这里。默认示例使用了占位视觉，后续你只需要把图片地址替换掉，就能把它变成真正送给某个人的专属纪念页。</p>
+        </div>
+        <div class="highlights-grid" id="highlightsGrid"></div>
+      </section>
+
+      <div class="spacer-xl"></div>
+
+      <section class="section reveal">
+        <div class="panel">
+          <div class="section-heading">
+            <span class="eyebrow">Milestone Route</span>
+            <h2>别人看到的是结果，这里想留下的是你一步步走到它的样子。</h2>
+            <p>不是普通时间轴，而是一条从决定开始、到几乎撑不住、再到终于抵达的成长轨迹。因为真正值得庆祝的，从来不止最后那一天。</p>
+          </div>
+          <div class="milestones" id="milestones"></div>
+        </div>
+      </section>
+
+      <div class="spacer-xl"></div>
+
+      <section class="section reveal">
+        <div class="section-heading">
+          <span class="eyebrow">Glory Notes</span>
+          <h2>把那些应该认真说出口的夸奖，一张一张写给你。</h2>
+          <p>每一张都是一句简短但有重量的话。它们不喧闹，也不夸张，只是想把“你真的做得很好”换一种更值得收藏的方式说出来。</p>
+        </div>
+        <div class="praise-grid" id="praiseGrid"></div>
+      </section>
+
+      <div class="spacer-xl"></div>
+
+      <section class="section reveal">
+        <div class="letter-stage">
+          <div class="section-heading">
+            <span class="eyebrow">A Letter For You</span>
+            <h2>真正的情绪高潮，不在“恭喜”两个字，而在那句“我知道你为什么值得”。</h2>
+            <p>这一封长信默认折叠起来，像礼物最后一页。点击它，会像认真打开一封写给对方的庆祝信那样，慢慢展开。</p>
+          </div>
+          <div class="letter-frame">
+            <article class="letter-paper">
+              <div class="letter-header">
+                <div>
+                  <div class="letter-date" id="letterDate"></div>
+                  <strong id="letterTitle"></strong>
+                </div>
+                <button class="button secondary" id="letterToggle" type="button">展开这封长信</button>
+              </div>
+              <p class="letter-preview" id="letterPreview"></p>
+              <div class="letter-body-wrap" id="letterBodyWrap">
+                <div class="letter-body" id="letterBody"></div>
+                <div class="letter-sign">
+                  <span id="letterSignatureNote"></span>
+                  <strong id="letterSignature"></strong>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="spacer-xl"></div>
+
+      <section class="section reveal">
+        <div class="section-heading">
+          <span class="eyebrow">Little Surprises</span>
+          <h2>留几处小彩蛋，让这份祝贺更像一份真的礼物。</h2>
+          <p>它们很轻，但不是为了热闹，而是为了让“被认真庆祝”的感觉再多停留一会儿。你可以把这些小互动换成你们之间更私人的句子。</p>
+        </div>
+        <div class="easter-grid">
+          <article class="easter-card">
+            <div>
+              <h3>继续庆祝</h3>
+              <p>点击按钮，切换一条新的祝贺短句。像有人站在光里，再认真地对你说一遍“这一刻值得”。</p>
+            </div>
+            <div class="easter-note" id="celebrateNote">每次点击首屏的“继续庆祝”，这里会同步出现新的句子。</div>
+          </article>
+          <article class="easter-card">
+            <div>
+              <h3>打开荣誉信封</h3>
+              <p>把一句藏起来的特别留言放进信封里。它不需要很长，但最好是只有这个人收到时才会真的心动的话。</p>
+            </div>
+            <button class="button secondary" id="envelopeBtn" type="button">打开荣誉信封</button>
+            <div class="easter-note" id="envelopeNote">你的隐藏祝福会出现在这里。</div>
+          </article>
+          <article class="easter-card">
+            <div>
+              <h3>点亮这一刻</h3>
+              <p>点击后，会出现一阵柔和的星光反馈。不是喧闹的烟花，而是很克制地告诉你，这一刻正在被好好庆祝。</p>
+            </div>
+            <button class="button primary burst-zone" id="lightBtn" type="button">点亮这一刻</button>
+            <div class="easter-note" id="lightNote">轻一点，再亮一点，刚好配得上这一刻。</div>
+          </article>
+          <article class="easter-card">
+            <div>
+              <h3>查看幕后努力</h3>
+              <p>别人未必知道你熬过什么，但这份网页知道。点开它，随机显示一条关于努力过程的碎片备注。</p>
+            </div>
+            <button class="button secondary" id="backstageBtn" type="button">查看幕后努力</button>
+            <div class="easter-note" id="backstageNote">这里会随机出现一段成长碎片。</div>
+          </article>
+        </div>
+      </section>
+
+      <div class="spacer-xl"></div>
+
+      <footer class="footer section reveal">
+        <div class="footer-panel">
+          <div class="eyebrow" style="margin-bottom: 18px;">Ending Spotlight</div>
+          <div class="footer-line" id="footerLine"></div>
+          <p id="footerNote"></p>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <script>
+    /*
+      ============================
+      可直接修改的内容配置区
+      ============================
+      你后续最常改的内容都集中在这里：
+      - 页面标题 / 名字 / 成就名称 / 日期
+      - 首屏主文案
+      - 主祝贺卡片文案
+      - 高光卡片标题 / 说明 / 图片地址
+      - 成长轨迹
+      - 夸夸卡文案
+      - 长信内容
+      - 彩蛋文字
+    */
+    const PAGE_CONTENT = {
+      pageTitle: "高光成就庆祝礼物页",
+      hero: {
+        eyebrow: "Some wins deserve their own spotlight",
+        title: "这一刻，真的属于你",
+        accent: "Congratulations",
+        subtitle: "不是运气，也不是刚刚好。是你真的把那些看不见的认真、反复、咬牙坚持，慢慢走成了今天这个值得被庆祝的结果。",
+        recipient: "For 林晚",
+        achievement: "恭喜你拿到理想 offer，也把那段曾经反复怀疑自己的日子，走成了现在可以抬头回望的高光时刻。",
+        awardLabel: "For the one who earned it",
+        meta: [
+          { label: "主角", value: "林晚" },
+          { label: "成就", value: "Dream Offer" },
+          { label: "纪念日", value: "2026.04.08" }
+        ],
+        celebrationLines: [
+          "这一刻不是被幸运选中，而是你真的一步步走到了这里。",
+          "今天不只是个好消息，也是你长期认真生活之后的回声。",
+          "有些结果之所以闪耀，是因为背后那段路真的很难。",
+          "这页网页想替你把那句‘你值得’说得更郑重一点。"
+        ]
+      },
+      mainCard: {
+        title: "恭喜你，把“想做到”变成了“我做到了”。",
+        paragraphs: [
+          "其实真正让人替你高兴的，不只是结果本身，而是这个结果终于落在了你身上。它来得漂亮，但更重要的是，它来得很配你。",
+          "你不是突然变厉害的。是那些没人看见的时刻里，你也没有随便放过自己；是一次次把焦虑按下去、继续往前走，才换来今天这份可以堂堂正正说出口的好消息。",
+          "所以这一页不想把它做成普通的祝贺模板。它应该像一个认真为你亮起的舞台，像一句被郑重说出口的肯定，像有人真心觉得：这一刻，应该被好好纪念。"
+        ],
+        sealTitle: "这一份结果，本来就很值得被认真庆祝。",
+        sealText: "你拿到的不只是一个结果，也是那段辛苦终于有了回音的证明。",
+        sealList: [
+          "Achievement: 理想结果落地",
+          "Milestone: 长期努力被看见",
+          "Highlight: 终于轮到你闪耀"
+        ]
+      },
+      highlights: [
+        {
+          title: "那一封等了很久的消息",
+          description: "不是简单的一张截图，而是某个深夜没有白熬、某次差点放弃又坚持下来之后，终于收到的回答。",
+          tags: ["Highlight", "Result", "Offer"],
+          note: "你值得收到比‘恭喜’更郑重一点的掌声。",
+          image: ""
+        },
+        {
+          title: "认真交出的成果页",
+          description: "那些改了一版又一版的内容，最后终于变成了能被人认真看见、也让你自己真正满意的样子。",
+          tags: ["Project", "Milestone"],
+          note: "真正耀眼的作品，往往都经过很多次不耀眼的打磨。",
+          image: ""
+        },
+        {
+          title: "把努力写进证据里",
+          description: "证书、成绩、奖状、阶段成果，这些都不是冷冰冰的材料，而是你一路走来的落点。",
+          tags: ["Proof", "Achievement"],
+          note: "这不是纸面上的漂亮，是你亲手换来的分量。",
+          image: ""
+        },
+        {
+          title: "终于可以轻轻松一口气",
+          description: "好消息来的那一秒，也许没有电影那么夸张，但心里那块一直绷着的地方，终于能放下来了。",
+          tags: ["Moment", "Relief", "Dream"],
+          note: "你熬过的那些时刻，终于在今天被温柔地回报。",
+          image: ""
+        }
+      ],
+      milestones: [
+        {
+          phase: "Start",
+          date: "2025.07",
+          title: "决定认真开始",
+          description: "也许并不笃定，也不是一开始就看见结果，但你还是在那个节点，安静地决定要为自己试一次。"
+        },
+        {
+          phase: "Turn",
+          date: "2025.10",
+          title: "迎来关键转折",
+          description: "开始慢慢找到节奏，也第一次意识到：原来不是自己不行，只是之前还没有走到该发光的位置。"
+        },
+        {
+          phase: "Hard Part",
+          date: "2025.12",
+          title: "熬过最难的阶段",
+          description: "不确定、疲惫、反复自我怀疑，都在那段时间里出现过。但你没有停，只是继续往前推了一点点。"
+        },
+        {
+          phase: "Almost There",
+          date: "2026.03",
+          title: "终于靠近目标",
+          description: "离结果越来越近的时候，心反而更容易紧。可你还是稳住了，把每一步都走得很认真。"
+        },
+        {
+          phase: "Arrival",
+          date: "2026.04",
+          title: "轮到你收下掌声",
+          description: "那一刻到来的时候，最动人的不是它有多耀眼，而是它终于落在了真正配得上的人身上。"
+        }
+      ],
+      praiseCards: [
+        {
+          quote: "你值得这一切，不需要缩小它的分量。",
+          note: "请把今天的高兴收好，它不是侥幸。"
+        },
+        {
+          quote: "这不是偶然，是你应得的结果。",
+          note: "真正属于你的好消息，本来就该这样出现。"
+        },
+        {
+          quote: "你真的比自己以为的，更能走到远处。",
+          note: "很多时候，是你低估了自己的坚持。"
+        },
+        {
+          quote: "今天的你，应该被好好庆祝。",
+          note: "不是随口一句恭喜，是郑重一点的肯定。"
+        }
+      ],
+      letter: {
+        date: "April 8, 2026",
+        title: "写给你的高光时刻",
+        preview: "有些心情，适合写成长一点的话。因为这一刻，如果只用一句“恭喜”带过，好像有点太轻了。",
+        paragraphs: [
+          "想认真告诉你，今天之所以动人，不只是因为结果漂亮，而是因为我知道你为了走到这里，真的经过了不少不那么轻松的时刻。也许别人会先看到“你做到了”，但我更想记住的是，你到底怎样一步步撑到了“终于做到”。",
+          "你可能已经习惯了把努力说得很平静，把辛苦说得很轻，甚至把那些本来值得夸奖的地方，也一句带过。可真正站在旁边看的人会知道，你能走到今天，靠的从来都不是碰巧，而是耐心、投入、重复、稳住，以及一次次不想输给自己的认真。",
+          "所以这封信不是为了夸张地渲染一个结果，而是想把它放回它本来就应该有的位置上。它不只是一个成就，不只是一个节点，更像是一句迟到了很久、但终于完整落下来的回答：你之前付出的那些，都没有白费。",
+          "希望你在以后回头看今天的时候，不会只记得消息到来的那一刻，也能记得现在这份被认真祝贺、被好好肯定、被温柔看见的感觉。因为像这样的高光，不该被匆匆翻页，它值得被保存，也值得被一页专门写给它的网页纪念。"
+        ],
+        signatureNote: "一直真心替你高兴的人",
+        signature: "Someone Who Is Proud Of You"
+      },
+      easterEggs: {
+        envelopeLines: [
+          "如果今天只允许留下一句话，那我会选：你真的很配这一份结果。",
+          "愿你以后每次想起今天，都不是紧张，而是笃定地觉得：我做到了。",
+          "你不是刚好被看见，而是终于轮到你被看见。"
+        ],
+        lightLines: [
+          "这一刻已经被点亮了，也值得被记住。",
+          "让掌声柔和一点，却久一点地停在你身上。",
+          "不是最喧闹的庆祝，但会是很耐看的那一种。"
+        ],
+        backstageLines: [
+          "幕后努力碎片：那些想偷懒的晚上，你最后还是把该做的做完了。",
+          "幕后努力碎片：别人看到的是结果，你经历的是一次次自我说服后的继续前进。",
+          "幕后努力碎片：真正难的从来不是某一天，而是很多普通日子里都没有放弃。",
+          "幕后努力碎片：你能走到这里，不是因为从不害怕，而是害怕的时候也没停下。"
+        ]
+      },
+      footer: {
+        line: "愿这不是高光的终点，而只是更好故事的开场。",
+        note: "今天值得庆祝，未来也一定还会有更多属于你的好消息。走到这里已经很厉害了，接下来也请继续闪闪发光。"
+      }
+    };
+
+    document.title = PAGE_CONTENT.pageTitle;
+
+    const heroTitle = document.getElementById("heroTitle");
+    const heroEyebrow = document.getElementById("heroEyebrow");
+    const heroSubtitle = document.getElementById("heroSubtitle");
+    const heroRecipient = document.getElementById("heroRecipient");
+    const heroAchievement = document.getElementById("heroAchievement");
+    const heroMeta = document.getElementById("heroMeta");
+    const heroAwardLabel = document.getElementById("heroAwardLabel");
+    const mainCard = document.getElementById("mainCard");
+    const sealTitle = document.getElementById("sealTitle");
+    const sealText = document.getElementById("sealText");
+    const sealList = document.getElementById("sealList");
+    const highlightsGrid = document.getElementById("highlightsGrid");
+    const milestones = document.getElementById("milestones");
+    const praiseGrid = document.getElementById("praiseGrid");
+    const letterDate = document.getElementById("letterDate");
+    const letterTitle = document.getElementById("letterTitle");
+    const letterPreview = document.getElementById("letterPreview");
+    const letterBody = document.getElementById("letterBody");
+    const letterBodyWrap = document.getElementById("letterBodyWrap");
+    const letterToggle = document.getElementById("letterToggle");
+    const letterSignatureNote = document.getElementById("letterSignatureNote");
+    const letterSignature = document.getElementById("letterSignature");
+    const footerLine = document.getElementById("footerLine");
+    const footerNote = document.getElementById("footerNote");
+    const celebrateBtn = document.getElementById("celebrateBtn");
+    const scrollBtn = document.getElementById("scrollBtn");
+    const envelopeBtn = document.getElementById("envelopeBtn");
+    const lightBtn = document.getElementById("lightBtn");
+    const backstageBtn = document.getElementById("backstageBtn");
+    const celebrateNote = document.getElementById("celebrateNote");
+    const envelopeNote = document.getElementById("envelopeNote");
+    const lightNote = document.getElementById("lightNote");
+    const backstageNote = document.getElementById("backstageNote");
+    const toast = document.getElementById("toast");
+    const heroSky = document.getElementById("heroSky");
+
+    let celebrateIndex = 0;
+    let envelopeIndex = 0;
+    let lightIndex = 0;
+    let backstageIndex = 0;
+    let toastTimer = null;
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function createPlaceholderImage(title, accent, index) {
+      const palettes = [
+        ["#171d2e", "#313b62", "#e4cda6"],
+        ["#161a28", "#4f3b53", "#e8d9b6"],
+        ["#101624", "#244267", "#e8cc9b"],
+        ["#1a1422", "#42517a", "#f0dfc1"]
+      ];
+      const [c1, c2, c3] = palettes[index % palettes.length];
+      const safeTitle = escapeHtml(title);
+      const safeAccent = escapeHtml(accent);
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+          <defs>
+            <linearGradient id="g${index}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}" />
+              <stop offset="55%" stop-color="${c2}" />
+              <stop offset="100%" stop-color="#0a0d15" />
+            </linearGradient>
+            <radialGradient id="r${index}" cx="50%" cy="18%" r="55%">
+              <stop offset="0%" stop-color="rgba(249,235,204,0.9)" />
+              <stop offset="38%" stop-color="rgba(249,235,204,0.12)" />
+              <stop offset="100%" stop-color="rgba(249,235,204,0)" />
+            </radialGradient>
+          </defs>
+          <rect width="1200" height="900" fill="url(#g${index})"/>
+          <ellipse cx="600" cy="160" rx="320" ry="180" fill="url(#r${index})" opacity="0.8"/>
+          <path d="M320 140 L600 740 L880 140" fill="rgba(255,255,255,0.05)"/>
+          <path d="M420 160 L600 620 L780 160" fill="rgba(255,255,255,0.03)"/>
+          <circle cx="920" cy="190" r="100" fill="rgba(255,255,255,0.04)"/>
+          <circle cx="270" cy="720" r="140" fill="rgba(255,255,255,0.03)"/>
+          <rect x="120" y="100" width="960" height="700" rx="32" fill="none" stroke="rgba(255,255,255,0.12)"/>
+          <text x="120" y="690" fill="${c3}" font-size="24" letter-spacing="10" font-family="Segoe UI, Microsoft YaHei, sans-serif">${safeAccent}</text>
+          <text x="120" y="760" fill="#f4f0ea" font-size="54" font-weight="600" font-family="Segoe UI, Microsoft YaHei, sans-serif">${safeTitle}</text>
+          <text x="120" y="812" fill="rgba(244,240,234,0.72)" font-size="24" font-family="Segoe UI, Microsoft YaHei, sans-serif">Replace with your own photo / certificate / screenshot</text>
+        </svg>
+      `;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    function setText(idNode, value) {
+      idNode.textContent = value;
+    }
+
+    function showToast(message) {
+      clearTimeout(toastTimer);
+      toast.textContent = message;
+      toast.classList.add("show");
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2600);
+    }
+
+    function createBurst(target) {
+      const rect = target.getBoundingClientRect();
+      const count = 16;
+      for (let i = 0; i < count; i += 1) {
+        const piece = document.createElement("span");
+        piece.className = "burst-piece";
+        const angle = (Math.PI * 2 * i) / count;
+        const distance = 22 + Math.random() * 34;
+        piece.style.left = `${rect.width / 2}px`;
+        piece.style.top = `${rect.height / 2}px`;
+        piece.style.setProperty("--x", `${Math.cos(angle) * distance}px`);
+        piece.style.setProperty("--y", `${Math.sin(angle) * distance}px`);
+        target.appendChild(piece);
+        window.setTimeout(() => piece.remove(), 1200);
+      }
+    }
+
+    function nextLine(list, indexKey) {
+      if (!list.length) return "";
+      const current = {
+        celebrate: celebrateIndex,
+        envelope: envelopeIndex,
+        light: lightIndex,
+        backstage: backstageIndex
+      };
+      const value = list[current[indexKey] % list.length];
+      if (indexKey === "celebrate") celebrateIndex += 1;
+      if (indexKey === "envelope") envelopeIndex += 1;
+      if (indexKey === "light") lightIndex += 1;
+      if (indexKey === "backstage") backstageIndex += 1;
+      return value;
+    }
+
+    function renderHero() {
+      const { hero } = PAGE_CONTENT;
+      heroEyebrow.textContent = hero.eyebrow;
+      heroTitle.innerHTML = `${hero.title}<span class="title-accent">${hero.accent}</span>`;
+      heroSubtitle.textContent = hero.subtitle;
+      heroRecipient.textContent = hero.recipient;
+      heroAchievement.textContent = hero.achievement;
+      heroAwardLabel.textContent = hero.awardLabel;
+      heroMeta.innerHTML = hero.meta
+        .map((item) => `<div class="meta-chip"><strong>${escapeHtml(item.label)}</strong><span>${escapeHtml(item.value)}</span></div>`)
+        .join("");
+      celebrateNote.textContent = hero.celebrationLines[0];
+      celebrateIndex = hero.celebrationLines.length > 1 ? 1 : 0;
+    }
+
+    function renderMainCard() {
+      const { mainCard: card } = PAGE_CONTENT;
+      mainCard.innerHTML = `
+        <h3>${escapeHtml(card.title)}</h3>
+        ${card.paragraphs.map((item) => `<p>${escapeHtml(item)}</p>`).join("")}
+      `;
+      sealTitle.textContent = card.sealTitle;
+      sealText.textContent = card.sealText;
+      sealList.innerHTML = card.sealList.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+    }
+
+    function renderHighlights() {
+      highlightsGrid.innerHTML = PAGE_CONTENT.highlights.map((item, index) => {
+        const imageSrc = item.image || createPlaceholderImage(item.title, item.tags[0] || "Highlight", index);
+        const tags = item.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("");
+        return `
+          <article class="highlight-card" data-note="${escapeHtml(item.note)}" tabindex="0" role="button" aria-label="${escapeHtml(item.title)}">
+            <img src="${imageSrc}" alt="${escapeHtml(item.title)}" />
+            <div class="highlight-card-content">
+              <div class="tag-row">${tags}</div>
+              <h3>${escapeHtml(item.title)}</h3>
+              <p>${escapeHtml(item.description)}</p>
+              <span class="highlight-hint">点击卡片查看隐藏夸奖</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      highlightsGrid.querySelectorAll(".highlight-card").forEach((card) => {
+        const revealNote = () => showToast(card.dataset.note || "这一页本来就是为你的高光时刻准备的。");
+        card.addEventListener("click", revealNote);
+        card.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            revealNote();
+          }
+        });
+      });
+    }
+
+    function renderMilestones() {
+      milestones.innerHTML = PAGE_CONTENT.milestones.map((item) => `
+        <article class="milestone">
+          <span class="milestone-dot" aria-hidden="true"></span>
+          <div class="milestone-card">
+            <span class="milestone-phase">${escapeHtml(item.phase)}</span>
+            <div class="milestone-date">${escapeHtml(item.date)}</div>
+            <h3>${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(item.description)}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderPraise() {
+      praiseGrid.innerHTML = PAGE_CONTENT.praiseCards.map((item, index) => `
+        <article class="praise-card">
+          <div class="praise-card-inner">
+            <div class="praise-index">Note ${String(index + 1).padStart(2, "0")}</div>
+            <blockquote>${escapeHtml(item.quote)}</blockquote>
+            <div class="flip-note">${escapeHtml(item.note)}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderLetter() {
+      const { letter } = PAGE_CONTENT;
+      setText(letterDate, letter.date);
+      setText(letterTitle, letter.title);
+      setText(letterPreview, letter.preview);
+      letterBody.innerHTML = letter.paragraphs.map((item) => `<p>${escapeHtml(item)}</p>`).join("");
+      setText(letterSignatureNote, letter.signatureNote);
+      setText(letterSignature, letter.signature);
+    }
+
+    function renderFooter() {
+      footerLine.textContent = PAGE_CONTENT.footer.line;
+      footerNote.textContent = PAGE_CONTENT.footer.note;
+    }
+
+    function initReveal() {
+      const targets = document.querySelectorAll(".reveal");
+      targets.forEach((section) => {
+        section.querySelectorAll(".highlight-card, .praise-card, .easter-card, .milestone").forEach((item, index) => {
+          item.style.transitionDelay = `${Math.min(index * 90, 360)}ms`;
+        });
+      });
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.16 });
+
+      targets.forEach((item) => observer.observe(item));
+    }
+
+    function initStars() {
+      const starCount = window.innerWidth < 720 ? 34 : 56;
+      heroSky.innerHTML = "";
+      for (let i = 0; i < starCount; i += 1) {
+        const star = document.createElement("span");
+        star.className = "star";
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.top = `${Math.random() * 100}%`;
+        star.style.animationDelay = `${Math.random() * 6}s`;
+        star.style.animationDuration = `${4.8 + Math.random() * 4}s`;
+        const size = 1.2 + Math.random() * 2.6;
+        const scale = 0.8 + Math.random() * 1.8;
+        star.style.setProperty("--size", `${size}px`);
+        star.style.transform = `scale(${scale})`;
+        star.style.opacity = `${0.2 + Math.random() * 0.5}`;
+        heroSky.appendChild(star);
+      }
+    }
+
+    function bindEvents() {
+      celebrateBtn.addEventListener("click", () => {
+        const line = nextLine(PAGE_CONTENT.hero.celebrationLines, "celebrate");
+        celebrateNote.textContent = line;
+        celebrateNote.classList.add("active");
+        createBurst(celebrateBtn);
+        showToast(line);
+      });
+
+      scrollBtn.addEventListener("click", () => {
+        document.getElementById("congratsSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      letterToggle.addEventListener("click", () => {
+        const isOpen = letterBodyWrap.classList.toggle("open");
+        letterToggle.textContent = isOpen ? "收起这封长信" : "展开这封长信";
+        if (isOpen) {
+          window.setTimeout(() => {
+            letterBodyWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }, 220);
+        }
+      });
+
+      envelopeBtn.addEventListener("click", () => {
+        const line = nextLine(PAGE_CONTENT.easterEggs.envelopeLines, "envelope");
+        envelopeNote.textContent = line;
+        envelopeNote.classList.add("active");
+        showToast(line);
+      });
+
+      lightBtn.addEventListener("click", () => {
+        const line = nextLine(PAGE_CONTENT.easterEggs.lightLines, "light");
+        lightNote.textContent = line;
+        lightNote.classList.add("active");
+        createBurst(lightBtn);
+        showToast(line);
+      });
+
+      backstageBtn.addEventListener("click", () => {
+        const line = nextLine(PAGE_CONTENT.easterEggs.backstageLines, "backstage");
+        backstageNote.textContent = line;
+        backstageNote.classList.add("active");
+        showToast(line);
+      });
+
+      window.addEventListener("resize", initStars);
+    }
+
+    renderHero();
+    renderMainCard();
+    renderHighlights();
+    renderMilestones();
+    renderPraise();
+    renderLetter();
+    renderFooter();
+    initReveal();
+    initStars();
+    bindEvents();
+  </script>
+</body>
+</html>

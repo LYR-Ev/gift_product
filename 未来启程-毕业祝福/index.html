@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>未来启程 | 毕业祝福网页</title>
+  <meta
+    name="description"
+    content="一个明亮、高级、适合送给朋友或同学的未来启程式毕业祝福网页。"
+  />
+  <style>
+    :root {
+      --bg: #f5f8fe;
+      --bg-deep: #edf3fb;
+      --bg-soft: rgba(255, 255, 255, 0.72);
+      --surface: rgba(255, 255, 255, 0.62);
+      --surface-strong: rgba(255, 255, 255, 0.82);
+      --surface-edge: rgba(154, 176, 211, 0.18);
+      --text: #2d3a4d;
+      --text-soft: #5e7088;
+      --text-faint: #8290a4;
+      --blue: #7da5f0;
+      --blue-deep: #5d7fd2;
+      --gold: #e7c79f;
+      --gold-soft: #fff0da;
+      --mint: #dff4ed;
+      --lavender: #ececff;
+      --line: rgba(128, 152, 192, 0.18);
+      --shadow-xl: 0 40px 110px rgba(117, 141, 179, 0.16);
+      --shadow-lg: 0 30px 78px rgba(123, 145, 179, 0.14);
+      --shadow-md: 0 20px 48px rgba(123, 145, 179, 0.1);
+      --radius-2xl: 40px;
+      --radius-xl: 30px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --max-width: 1240px;
+      --ease: 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at 8% 8%, rgba(255, 255, 255, 0.98), transparent 28%),
+        radial-gradient(circle at 86% 12%, rgba(255, 238, 211, 0.72), transparent 24%),
+        radial-gradient(circle at 72% 34%, rgba(207, 228, 255, 0.54), transparent 28%),
+        linear-gradient(180deg, #fbfdff 0%, #f4f8fd 36%, #f6f9fe 100%);
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    body::before {
+      background:
+        linear-gradient(130deg, rgba(255, 255, 255, 0.55), transparent 24%, transparent 72%, rgba(255, 255, 255, 0.2)),
+        radial-gradient(circle at 24% 18%, rgba(255, 248, 235, 0.72), transparent 18%),
+        radial-gradient(circle at 80% 14%, rgba(222, 236, 255, 0.66), transparent 24%);
+      opacity: 0.95;
+    }
+
+    body::after {
+      background-image:
+        linear-gradient(rgba(112, 138, 177, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(112, 138, 177, 0.045) 1px, transparent 1px);
+      background-size: 84px 84px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0.04) 48%, transparent 80%);
+      opacity: 0.9;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .page-shell {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .global-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(20px);
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.68;
+    }
+
+    .global-orb-a {
+      top: -180px;
+      left: -150px;
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, rgba(255, 220, 182, 0.72), rgba(255, 220, 182, 0.04));
+    }
+
+    .global-orb-b {
+      right: -150px;
+      top: 20%;
+      width: 540px;
+      height: 540px;
+      background: radial-gradient(circle, rgba(172, 204, 255, 0.62), rgba(172, 204, 255, 0.04));
+    }
+
+    .global-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.32), transparent 44%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.42), transparent 84%);
+    }
+
+    .hero,
+    .section,
+    .ending {
+      width: min(calc(100% - 40px), var(--max-width));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      position: relative;
+      align-items: center;
+      padding: 24px 0 56px;
+    }
+
+    .hero-backdrop,
+    .blessing-card,
+    .story-card,
+    .route-node,
+    .wish-card,
+    .wish-preview,
+    .letter-shell,
+    .easter-card,
+    .easter-console {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.62));
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(20px);
+    }
+
+    .hero-backdrop {
+      position: absolute;
+      inset: 12px 0 26px;
+      border-radius: 42px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.2)),
+        linear-gradient(135deg, rgba(199, 224, 255, 0.82) 0%, rgba(251, 253, 255, 0.98) 43%, rgba(255, 237, 213, 0.84) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.82),
+        var(--shadow-xl);
+    }
+
+    .hero-backdrop::before,
+    .hero-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .hero-backdrop::before {
+      inset: 16px;
+      border-radius: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.44);
+      background:
+        radial-gradient(circle at 76% 22%, rgba(255, 253, 244, 0.92), transparent 18%),
+        radial-gradient(circle at 20% 24%, rgba(231, 241, 255, 0.58), transparent 24%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 24%, transparent 76%, rgba(255, 255, 255, 0.12));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+
+    .hero-backdrop::after {
+      inset: auto 10% 4%;
+      height: 180px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.08) 58%, rgba(255, 255, 255, 0) 72%),
+        linear-gradient(90deg, transparent, rgba(193, 219, 255, 0.52), rgba(255, 238, 211, 0.44), transparent);
+      filter: blur(12px);
+      opacity: 0.92;
+    }
+
+    .hero-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(18px);
+      pointer-events: none;
+    }
+
+    .hero-glow-a {
+      top: 8%;
+      left: 5%;
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(255, 237, 210, 0.94), rgba(255, 237, 210, 0.05));
+      animation: floatGlow 16s ease-in-out infinite alternate;
+    }
+
+    .hero-glow-b {
+      right: 4%;
+      top: 16%;
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, rgba(188, 220, 255, 0.88), rgba(188, 220, 255, 0.04));
+      animation: floatGlow 18s ease-in-out infinite alternate-reverse;
+    }
+
+    .hero-route {
+      position: absolute;
+      left: 10%;
+      right: 8%;
+      bottom: 11%;
+      height: 220px;
+      border-radius: 999px 999px 0 0;
+      border-top: 1px solid rgba(125, 156, 210, 0.22);
+      background:
+        radial-gradient(circle at 18% 24%, rgba(255, 255, 255, 0.76), transparent 10%),
+        radial-gradient(circle at 60% 38%, rgba(255, 244, 222, 0.46), transparent 10%),
+        linear-gradient(90deg, transparent, rgba(139, 171, 219, 0.42), rgba(255, 236, 204, 0.44), rgba(139, 171, 219, 0.16), transparent);
+      opacity: 0.98;
+      transform: perspective(1000px) rotateX(68deg);
+      transform-origin: center bottom;
+    }
+
+    .hero-route::before {
+      content: "";
+      position: absolute;
+      inset: 42% 7% auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(121, 151, 201, 0.36), transparent);
+    }
+
+    .hero-route::after {
+      content: "";
+      position: absolute;
+      right: 18%;
+      top: -6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow:
+        0 0 0 10px rgba(255, 255, 255, 0.16),
+        0 0 26px rgba(255, 227, 181, 0.84);
+      animation: pulsePoint 4.8s ease-in-out infinite;
+    }
+
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .hero-particles span {
+      position: absolute;
+      width: var(--size);
+      height: var(--size);
+      left: var(--left);
+      top: var(--top);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0));
+      opacity: 0.5;
+      animation: particleRise var(--duration) linear infinite;
+      animation-delay: var(--delay);
+    }
+
+    .hero-bar,
+    .hero-content,
+    .scroll-cue {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin: 0 40px auto;
+      padding-top: 10px;
+      color: var(--text-soft);
+      font-size: 0.88rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .hero-brand,
+    .hero-season {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.46);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 14px 36px rgba(124, 145, 177, 0.08);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-content {
+      max-width: 820px;
+      padding: 122px 56px 120px;
+    }
+
+    .hero-eyebrow,
+    .section-tag,
+    .paper-mark,
+    .wish-preview-label,
+    .console-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: #6d83a4;
+      font-size: 0.88rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .hero-eyebrow::before,
+    .section-tag::before,
+    .paper-mark::before,
+    .wish-preview-label::before,
+    .console-label::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(112, 139, 179, 0.14), rgba(112, 139, 179, 0.76));
+    }
+
+    .hero-title {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      font-weight: 600;
+      font-size: clamp(3.4rem, 7vw, 6.4rem);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+      text-wrap: balance;
+    }
+
+    .hero-title span:first-child {
+      color: #25354a;
+      text-shadow: 0 14px 46px rgba(255, 255, 255, 0.3);
+    }
+
+    .hero-title span:last-child {
+      color: #5f7bc0;
+      text-shadow: 0 20px 60px rgba(111, 144, 219, 0.2);
+    }
+
+    .hero-subtitle {
+      max-width: 680px;
+      margin: 30px 0 0;
+      color: var(--text-soft);
+      font-size: clamp(1.04rem, 1.4vw, 1.2rem);
+      line-height: 2.02;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 18px 42px rgba(121, 144, 178, 0.09);
+      color: #5d718d;
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 38px;
+    }
+
+    .button {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 56px;
+      padding: 0 26px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition:
+        transform var(--ease),
+        box-shadow var(--ease),
+        border-color var(--ease),
+        background-color var(--ease),
+        opacity var(--ease);
+      overflow: hidden;
+    }
+
+    .button::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.12) 44%, rgba(255, 255, 255, 0.36) 50%, rgba(255, 255, 255, 0.08) 56%, transparent 100%);
+      transform: translateX(-120%);
+      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .button:hover {
+      transform: translateY(-4px);
+    }
+
+    .button:hover::after {
+      transform: translateX(120%);
+    }
+
+    .button-primary {
+      color: #ffffff;
+      background: linear-gradient(135deg, #83aaf4 0%, #6f90df 48%, #6b85d6 100%);
+      box-shadow: 0 22px 54px rgba(106, 134, 203, 0.3);
+    }
+
+    .button-secondary {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.58);
+      border-color: rgba(140, 165, 204, 0.18);
+      box-shadow: 0 18px 42px rgba(121, 144, 178, 0.1);
+    }
+
+    .scroll-cue {
+      justify-self: center;
+      align-self: end;
+      border: 0;
+      padding: 18px 24px 0;
+      background: transparent;
+      color: #647da1;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      animation: cueFloat 4s ease-in-out infinite;
+    }
+
+    .scroll-cue::before {
+      content: "";
+      display: block;
+      width: 1px;
+      height: 66px;
+      margin: 0 auto 14px;
+      background: linear-gradient(180deg, rgba(122, 150, 191, 0), rgba(122, 150, 191, 0.7), rgba(122, 150, 191, 0.04));
+    }
+
+    .section {
+      position: relative;
+      padding: 104px 0 14px;
+    }
+
+    .section::before {
+      content: "";
+      position: absolute;
+      inset: 36px 0 auto;
+      width: min(520px, 72%);
+      height: 1px;
+      background: linear-gradient(90deg, rgba(126, 153, 200, 0), rgba(126, 153, 200, 0.2), rgba(126, 153, 200, 0));
+      pointer-events: none;
+    }
+
+    .section-heading {
+      max-width: 760px;
+      margin-bottom: 36px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(2.1rem, 3.4vw, 3.4rem);
+      letter-spacing: -0.045em;
+      line-height: 1.06;
+      text-wrap: balance;
+    }
+
+    .section-heading p {
+      margin: 20px 0 0;
+      max-width: 640px;
+      color: var(--text-soft);
+      line-height: 1.98;
+      font-size: 1.01rem;
+    }
+
+    .blessing-card {
+      padding: 38px 38px 36px;
+      border-radius: var(--radius-2xl);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.72)),
+        radial-gradient(circle at top right, rgba(228, 239, 255, 0.72), transparent 34%),
+        radial-gradient(circle at bottom left, rgba(255, 238, 214, 0.58), transparent 28%);
+    }
+
+    .blessing-card::before,
+    .story-card::before,
+    .route-node::before,
+    .wish-card::before,
+    .letter-shell::before,
+    .easter-card::before,
+    .wish-preview::before,
+    .easter-console::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: inherit;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      pointer-events: none;
+    }
+
+    .blessing-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 6% 10%;
+      height: 46px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 235, 205, 0.7), rgba(194, 220, 255, 0.5), rgba(255, 255, 255, 0));
+      filter: blur(16px);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .blessing-card:hover,
+    .story-card:hover,
+    .route-node:hover,
+    .wish-card:hover,
+    .easter-card:hover,
+    .letter-shell:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 34px 92px rgba(123, 145, 179, 0.18);
+    }
+
+    .blessing-card,
+    .story-card,
+    .route-node,
+    .wish-card,
+    .easter-card,
+    .letter-shell {
+      transition:
+        transform var(--ease),
+        box-shadow var(--ease),
+        border-color var(--ease),
+        background-color var(--ease);
+    }
+
+    .blessing-card-top,
+    .blessing-sign,
+    .letter-toolbar,
+    .letter-signature {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .paper-date,
+    .blessing-sign span,
+    .letter-signature span {
+      color: var(--text-faint);
+      font-size: 0.95rem;
+    }
+
+    .blessing-copy {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 18px;
+      margin: 30px 0 34px;
+      max-width: 820px;
+    }
+
+    .blessing-copy p,
+    .letter-content p {
+      margin: 0;
+      color: #405267;
+      line-height: 2.08;
+      font-size: 1.04rem;
+      letter-spacing: 0.01em;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.24fr 0.94fr 1.04fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .story-card {
+      border-radius: 32px;
+      min-height: 446px;
+      padding: 18px;
+      display: grid;
+      grid-template-rows: minmax(270px, 1fr) auto;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.66)),
+        radial-gradient(circle at top right, rgba(236, 244, 255, 0.68), transparent 32%);
+    }
+
+    .story-card:nth-child(2) {
+      transform: translateY(44px);
+    }
+
+    .story-card:nth-child(3) {
+      min-height: 496px;
+    }
+
+    .story-media {
+      position: relative;
+      min-height: 280px;
+      border-radius: 24px;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      transition:
+        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48);
+    }
+
+    .story-media::before,
+    .story-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .story-media::before {
+      background:
+        radial-gradient(circle at 72% 20%, rgba(255, 255, 255, 0.5), transparent 20%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 32%, rgba(31, 46, 70, 0.16) 100%);
+    }
+
+    .story-media::after {
+      inset: auto 10% 10%;
+      height: 48px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 248, 234, 0.82), rgba(206, 226, 255, 0.52), rgba(255, 255, 255, 0));
+      filter: blur(14px);
+    }
+
+    .story-card:hover .story-media {
+      transform: scale(1.045);
+      filter: saturate(1.05);
+    }
+
+    .story-content {
+      padding: 20px 8px 8px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .story-topline,
+    .route-node-year {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--text-faint);
+      font-size: 0.88rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .story-content h3,
+    .route-node h3,
+    .wish-card h3 {
+      margin: 0;
+      font-size: 1.34rem;
+      letter-spacing: -0.03em;
+      line-height: 1.24;
+    }
+
+    .story-content p,
+    .route-node p,
+    .wish-card p,
+    .easter-card p,
+    .ending-copy,
+    .easter-console p {
+      margin: 0;
+      color: var(--text-soft);
+      line-height: 1.9;
+    }
+
+    .story-tag {
+      justify-self: start;
+      min-height: 42px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 999px;
+      color: #5b75a8;
+      background: rgba(244, 248, 255, 0.96);
+      box-shadow: 0 14px 30px rgba(112, 134, 172, 0.12);
+      cursor: pointer;
+      transition:
+        transform var(--ease),
+        box-shadow var(--ease),
+        background-color var(--ease);
+    }
+
+    .story-tag:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(112, 134, 172, 0.18);
+      background: rgba(255, 255, 255, 0.98);
+    }
+
+    .route-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+      padding-top: 30px;
+    }
+
+    .route-track::before {
+      content: "";
+      position: absolute;
+      left: 54px;
+      right: 54px;
+      top: 126px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(129, 157, 206, 0.08), rgba(129, 157, 206, 0.5), rgba(239, 200, 155, 0.48), rgba(129, 157, 206, 0.08));
+    }
+
+    .route-track::after {
+      content: "";
+      position: absolute;
+      left: 40px;
+      top: 114px;
+      width: clamp(180px, 26%, 320px);
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 243, 224, 0.94), rgba(207, 228, 255, 0.76), rgba(255, 255, 255, 0));
+      filter: blur(18px);
+      animation: routeScan 7s linear infinite;
+    }
+
+    .route-node {
+      min-height: 268px;
+      padding: 24px;
+      border-radius: 30px;
+      display: grid;
+      align-content: start;
+      gap: 14px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.68)),
+        radial-gradient(circle at top right, rgba(233, 242, 255, 0.66), transparent 34%);
+    }
+
+    .route-node::after {
+      content: "";
+      position: absolute;
+      top: 76px;
+      left: 24px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ffffff, #f2d7ad);
+      box-shadow:
+        0 0 0 10px rgba(255, 247, 236, 0.46),
+        0 0 24px rgba(255, 227, 181, 0.34);
+    }
+
+    .route-node:nth-child(even) {
+      margin-top: 64px;
+    }
+
+    .route-badge,
+    .letter-stamp {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: rgba(231, 239, 255, 0.78);
+      color: #5f79a6;
+      font-size: 0.9rem;
+      border: 1px solid rgba(180, 199, 231, 0.24);
+      box-shadow: 0 12px 30px rgba(118, 139, 175, 0.08);
+    }
+
+    .wish-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .wish-card {
+      border: 0;
+      text-align: left;
+      min-height: 246px;
+      padding: 22px 22px 24px;
+      border-radius: 28px;
+      cursor: pointer;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7)),
+        radial-gradient(circle at top left, rgba(255, 241, 225, 0.72), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(231, 241, 255, 0.56), transparent 32%);
+    }
+
+    .wish-card::after {
+      content: "";
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.44);
+      border: 1px solid rgba(176, 196, 229, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+
+    .wish-card.is-active {
+      transform: translateY(-8px) rotate(-0.35deg);
+      box-shadow: 0 34px 88px rgba(123, 145, 179, 0.19);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.76)),
+        radial-gradient(circle at top left, rgba(255, 243, 228, 0.9), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(221, 236, 255, 0.76), transparent 38%);
+    }
+
+    .wish-index {
+      display: block;
+      margin-bottom: 22px;
+      color: #788ba9;
+      font-size: 0.88rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .wish-preview {
+      margin-top: 20px;
+      padding: 24px 26px;
+      border-radius: 28px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.72)),
+        radial-gradient(circle at right center, rgba(233, 241, 255, 0.7), transparent 28%);
+    }
+
+    .wish-preview-text {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.92;
+      color: #485b72;
+    }
+
+    .letter-shell {
+      padding: 20px;
+      border-radius: 34px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.68)),
+        radial-gradient(circle at top right, rgba(232, 241, 255, 0.72), transparent 30%);
+    }
+
+    .letter-toolbar {
+      padding: 6px 6px 14px;
+    }
+
+    .letter-toggle {
+      min-width: 150px;
+    }
+
+    .letter-fold {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(-16px);
+      transition:
+        max-height 1s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-shell.is-open .letter-fold {
+      max-height: 1800px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-paper {
+      margin-top: 12px;
+      padding: 38px;
+      border-radius: 30px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(251, 249, 245, 0.94)),
+        repeating-linear-gradient(180deg, rgba(118, 141, 176, 0.055), rgba(118, 141, 176, 0.055) 1px, transparent 1px, transparent 28px);
+      border: 1px solid rgba(224, 230, 239, 0.9);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        0 20px 52px rgba(126, 148, 182, 0.08);
+    }
+
+    .letter-content {
+      display: grid;
+      gap: 18px;
+    }
+
+    .letter-signature {
+      margin-top: 30px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(128, 151, 185, 0.12);
+    }
+
+    .easter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .easter-card {
+      min-height: 220px;
+      padding: 24px;
+      border: 0;
+      border-radius: 28px;
+      text-align: left;
+      cursor: pointer;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.7)),
+        radial-gradient(circle at top right, rgba(255, 242, 224, 0.68), transparent 32%),
+        radial-gradient(circle at bottom left, rgba(232, 242, 255, 0.52), transparent 34%);
+    }
+
+    .easter-index {
+      display: inline-flex;
+      margin-bottom: 22px;
+      color: #7b8faa;
+      letter-spacing: 0.14em;
+    }
+
+    .easter-card strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 1.18rem;
+      letter-spacing: -0.02em;
+    }
+
+    .easter-console {
+      margin-top: 20px;
+      padding: 24px 26px;
+      border-radius: 28px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.72)),
+        radial-gradient(circle at 85% 24%, rgba(232, 241, 255, 0.72), transparent 24%);
+    }
+
+    .ending {
+      position: relative;
+      padding: 114px 0 126px;
+      text-align: center;
+    }
+
+    .ending::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 34px;
+      width: min(560px, 82%);
+      height: 160px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, rgba(255, 248, 236, 0.86), rgba(255, 248, 236, 0.08) 56%, rgba(255, 248, 236, 0) 72%),
+        linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(204, 226, 255, 0.42), rgba(255, 238, 212, 0.46), rgba(255, 255, 255, 0));
+      filter: blur(18px);
+      pointer-events: none;
+    }
+
+    .ending-line {
+      width: min(560px, 90%);
+      height: 1px;
+      margin: 0 auto 34px;
+      background: linear-gradient(90deg, rgba(124, 152, 200, 0), rgba(124, 152, 200, 0.7), rgba(241, 201, 156, 0.68), rgba(124, 152, 200, 0));
+    }
+
+    .ending-title {
+      margin: 0;
+      font-size: clamp(1.94rem, 3.4vw, 3.4rem);
+      line-height: 1.18;
+      letter-spacing: -0.04em;
+      text-wrap: balance;
+    }
+
+    .ending-copy {
+      max-width: 760px;
+      margin: 18px auto 0;
+    }
+
+    .ending-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      margin-top: 30px;
+      padding: 0 18px;
+      color: #6080b5;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(179, 200, 233, 0.22);
+      box-shadow: 0 16px 34px rgba(119, 142, 177, 0.08);
+      transition: transform var(--ease), box-shadow var(--ease);
+    }
+
+    .ending-link:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(119, 142, 177, 0.14);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      filter: blur(14px);
+      transition:
+        opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .flash-route .hero-route::after,
+    .flash-route .route-track::after {
+      animation-duration: 1.5s;
+    }
+
+    .wind-wave::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0) 28%, rgba(255, 255, 255, 0.82) 50%, rgba(255, 255, 255, 0) 72%, transparent 100%);
+      transform: translateX(-120%);
+      animation: windSweep 1.55s ease forwards;
+      z-index: 20;
+    }
+
+    @keyframes floatGlow {
+      from {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      to {
+        transform: translate3d(18px, -18px, 0) scale(1.06);
+      }
+    }
+
+    @keyframes particleRise {
+      0% {
+        transform: translate3d(0, 18px, 0) scale(0.88);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.44;
+      }
+      100% {
+        transform: translate3d(20px, -108px, 0) scale(1.26);
+        opacity: 0;
+      }
+    }
+
+    @keyframes pulsePoint {
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.92;
+      }
+      50% {
+        transform: scale(1.34);
+        opacity: 1;
+      }
+    }
+
+    @keyframes routeScan {
+      0% {
+        transform: translateX(0);
+        opacity: 0;
+      }
+      12%,
+      70% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(320%);
+        opacity: 0;
+      }
+    }
+
+    @keyframes cueFloat {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(8px);
+      }
+    }
+
+    @keyframes windSweep {
+      from {
+        transform: translateX(-120%);
+        opacity: 0.24;
+      }
+      40% {
+        opacity: 0.84;
+      }
+      to {
+        transform: translateX(120%);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .story-grid,
+      .route-track,
+      .wish-grid,
+      .easter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .story-card:nth-child(2),
+      .route-node:nth-child(even) {
+        transform: none;
+        margin-top: 0;
+      }
+
+      .route-track::before,
+      .route-track::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .hero,
+      .section,
+      .ending {
+        width: min(calc(100% - 20px), var(--max-width));
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 10px 0 22px;
+      }
+
+      .hero-backdrop {
+        inset: 6px 0 0;
+        border-radius: 30px;
+      }
+
+      .hero-backdrop::before {
+        inset: 10px;
+        border-radius: 24px;
+      }
+
+      .hero-glow-a {
+        width: 260px;
+        height: 260px;
+        left: -4%;
+      }
+
+      .hero-glow-b {
+        width: 300px;
+        height: 300px;
+        right: -6%;
+      }
+
+      .hero-route {
+        left: 6%;
+        right: 4%;
+        bottom: 8%;
+        height: 180px;
+      }
+
+      .hero-bar {
+        margin: 0 14px auto;
+        padding-top: 8px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-content {
+        padding: 102px 22px 94px;
+      }
+
+      .hero-title {
+        font-size: clamp(2.8rem, 14vw, 4.4rem);
+        gap: 8px;
+      }
+
+      .hero-subtitle {
+        font-size: 0.98rem;
+        line-height: 1.9;
+      }
+
+      .hero-meta {
+        gap: 10px;
+      }
+
+      .hero-chip {
+        min-height: 42px;
+        font-size: 0.92rem;
+      }
+
+      .hero-actions {
+        width: 100%;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .scroll-cue {
+        padding-top: 6px;
+        padding-bottom: 12px;
+      }
+
+      .section {
+        padding-top: 68px;
+      }
+
+      .section::before {
+        inset: 24px 0 auto;
+      }
+
+      .section-heading h2 {
+        font-size: clamp(1.9rem, 8vw, 2.6rem);
+      }
+
+      .blessing-card,
+      .wish-preview,
+      .letter-shell,
+      .easter-console,
+      .letter-paper {
+        padding: 22px;
+      }
+
+      .story-grid,
+      .route-track,
+      .wish-grid,
+      .easter-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story-card,
+      .story-card:nth-child(3),
+      .wish-card,
+      .route-node,
+      .easter-card {
+        min-height: auto;
+      }
+
+      .story-media {
+        min-height: 224px;
+      }
+
+      .blessing-card-top,
+      .blessing-sign,
+      .letter-toolbar,
+      .letter-signature {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .ending {
+        padding: 86px 0 96px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        filter: none;
+      }
+
+      .letter-fold {
+        max-height: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="global-orb global-orb-a"></div>
+    <div class="global-orb global-orb-b"></div>
+    <div class="global-grid"></div>
+
+    <header class="hero" id="top">
+      <div class="hero-backdrop">
+        <div class="hero-glow hero-glow-a"></div>
+        <div class="hero-glow hero-glow-b"></div>
+        <div class="hero-route"></div>
+        <div class="hero-particles" id="heroParticles" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-bar">
+        <span class="hero-brand">Next Chapter Archive</span>
+        <span class="hero-season" id="heroSeason">Graduation Season 2026</span>
+      </div>
+
+      <div class="hero-content reveal">
+        <p class="hero-eyebrow" id="heroEyebrow">For The Bright Road Ahead</p>
+        <h1 class="hero-title">
+          <span id="heroTitleLine1">向下一站出发</span>
+          <span id="heroTitleLine2">愿你奔赴更远的光</span>
+        </h1>
+        <p class="hero-subtitle" id="heroSubtitle">
+          毕业不是故事的结尾，而是你终于带着整页青春，走向更辽阔的世界。
+        </p>
+
+        <div class="hero-meta">
+          <span class="hero-chip" id="recipientChip">For 林知夏</span>
+          <span class="hero-chip" id="senderChip">From 一起走过这段路的人</span>
+          <span class="hero-chip" id="classChip">Class of 2026</span>
+        </div>
+
+        <div class="hero-actions">
+          <button class="button button-primary" id="nextLineButton" type="button">
+            继续前往
+          </button>
+          <a class="button button-secondary" href="#letter">打开下一页</a>
+        </div>
+      </div>
+
+      <button class="scroll-cue" id="scrollCue" type="button" aria-label="滚动查看">
+        <span>向前出发</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="section blessing-section reveal" id="blessing">
+        <div class="section-heading">
+          <span class="section-tag">A Page To Keep</span>
+          <h2>写在启程之前的几句话</h2>
+          <p>
+            不是告别式的煽情，而是认真把一句祝福放在这里，让它陪你走到新的章节里。
+          </p>
+        </div>
+
+        <article class="blessing-card">
+          <div class="blessing-card-top">
+            <span class="paper-mark">To The Future</span>
+            <span class="paper-date" id="paperDate">2026 / 06 / 18</span>
+          </div>
+
+          <div class="blessing-copy" id="blessingCopy"></div>
+
+          <div class="blessing-sign">
+            <span>愿此去，风正好，天也亮。</span>
+            <strong id="signName">To 林知夏</strong>
+          </div>
+        </article>
+      </section>
+
+      <section class="section memories-section reveal" id="memories">
+        <div class="section-heading">
+          <span class="section-tag">Past x Future</span>
+          <h2>带着青春，继续向前</h2>
+          <p>
+            这一段路不会停在毕业这天。你会把它收进行囊里，再带去更大的世界。
+          </p>
+        </div>
+
+        <div class="story-grid" id="storyGrid"></div>
+      </section>
+
+      <section class="section route-section reveal" id="route">
+        <div class="section-heading">
+          <span class="section-tag">Milestones</span>
+          <h2>从校园到未来的成长轨迹</h2>
+          <p>
+            原来那些一起走过的日子，早就把这一程，铺成了值得出发的路。
+          </p>
+        </div>
+
+        <div class="route-track" id="routeTrack"></div>
+      </section>
+
+      <section class="section wishes-section reveal" id="wishes">
+        <div class="section-heading">
+          <span class="section-tag">Wish Notes</span>
+          <h2>写给未来的短句祝福</h2>
+          <p>
+            每一句都很短，但都是真心希望你往后走的时候，能一直被明亮的事物照见。
+          </p>
+        </div>
+
+        <div class="wish-grid" id="wishGrid"></div>
+
+        <aside class="wish-preview" id="wishPreview">
+          <p class="wish-preview-label">Hidden Line</p>
+          <p class="wish-preview-text" id="wishPreviewText">
+            点开任意一张寄语卡，会在这里出现一句只留给下一站的附赠祝福。
+          </p>
+        </aside>
+      </section>
+
+      <section class="section letter-section reveal" id="letter">
+        <div class="section-heading">
+          <span class="section-tag">Letter For Next Stop</span>
+          <h2>写给下一站的一封信</h2>
+          <p>
+            这一页不为了伤感停留，只是想在出发之前，把最郑重的一句祝福交给你。
+          </p>
+        </div>
+
+        <div class="letter-shell" id="letterShell">
+          <div class="letter-toolbar">
+            <span class="letter-stamp" id="letterStamp">Next Stop / 未来启程</span>
+            <button class="button button-primary letter-toggle" id="letterToggle" type="button">
+              展开这封信
+            </button>
+          </div>
+
+          <div class="letter-fold" id="letterFold">
+            <div class="letter-paper">
+              <div class="letter-content" id="letterContent"></div>
+              <div class="letter-signature">
+                <span id="letterDate">2026.06.18</span>
+                <strong id="letterSignature">与你并肩走过青春的人</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section easter-section reveal" id="easter">
+        <div class="section-heading">
+          <span class="section-tag">Gift Details</span>
+          <h2>藏在这一页里的小彩蛋</h2>
+          <p>
+            不是小游戏，而是一些轻轻被发现的心意。点开它们，会有一点像收到礼物时的小惊喜。
+          </p>
+        </div>
+
+        <div class="easter-grid">
+          <button class="easter-card" id="openLuggage" type="button">
+            <span class="easter-index">01</span>
+            <strong>打开行囊</strong>
+            <p>看看这一路被认真放进去的一句祝福。</p>
+          </button>
+
+          <button class="easter-card" id="routeMemory" type="button">
+            <span class="easter-index">02</span>
+            <strong>点亮下一站</strong>
+            <p>随机弹出一片共同记忆，像路标一样亮一下。</p>
+          </button>
+
+          <button class="easter-card" id="windButton" type="button">
+            <span class="easter-index">03</span>
+            <strong>风吹过这一页</strong>
+            <p>让光和微粒轻轻掠过，像一次真正的出发提示。</p>
+          </button>
+
+          <button class="easter-card" id="giftButton" type="button">
+            <span class="easter-index">04</span>
+            <strong>打开附赠寄语</strong>
+            <p>再收到一句只在这一页出现的小小回响。</p>
+          </button>
+        </div>
+
+        <div class="easter-console" id="easterConsole" aria-live="polite">
+          <span class="console-label">Gift Message</span>
+          <p id="consoleText">这里会出现被你点亮的那一句话。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ending reveal">
+      <div class="ending-line"></div>
+      <p class="ending-title" id="endingTitle">愿此去前程似锦，下一页比这一页更精彩。</p>
+      <p class="ending-copy" id="endingCopy">
+        愿你奔赴山海，也始终带着自己的光。故事没有停在毕业，而是在今天，正式翻到更辽阔的一页。
+      </p>
+      <a class="ending-link" href="#top">Back To The Bright Beginning</a>
+    </footer>
+  </div>
+
+  <script>
+    /*
+      =========================
+      内容配置区（后续主要改这里）
+      可修改：
+      1. 页面标题 / 名字 / 班级 / 日期
+      2. Hero 标题与副标题
+      3. 主祝福文案
+      4. 照片卡片内容与图片地址
+      5. 里程碑内容
+      6. 未来留言卡文案
+      7. 长信内容
+      8. 彩蛋文字
+      =========================
+    */
+
+    const PAGE_CONFIG = {
+      meta: {
+        pageTitle: "未来启程 | 送给林知夏的毕业祝福",
+        heroSeason: "Graduation Season 2026",
+        recipientName: "林知夏",
+        senderName: "一起走过这段路的人",
+        className: "Class of 2026",
+        dateText: "2026 / 06 / 18",
+        letterDate: "2026.06.18"
+      },
+      hero: {
+        eyebrow: "For The Bright Road Ahead",
+        titleLine1: "向下一站出发",
+        titleLine2: "愿你奔赴更远的光",
+        subtitle:
+          "毕业不是故事的结尾，而是你终于带着整页青春，走向更辽阔的世界。",
+        rotatingLines: [
+          "下一站会很远，但也会很值得。",
+          "愿你带着这一页青春，走向更辽阔的世界。",
+          "这不是结束，而是你的人生终于开始向更远处发亮。",
+          "去更大的世界里，继续做那个会认真发光的人。"
+        ]
+      },
+      blessing: {
+        paragraphs: [
+          "如果要给毕业这天留下一个最贴切的注脚，我想它不是告别，而是出发。那些一起上课、赶路、熬夜、说笑的日子，并没有停在这里，它们只是换了一种方式，继续陪你往前走。",
+          "你会去见新的城市、新的风景、新的人群，也会慢慢遇见更完整的自己。愿你在每一个需要勇气的时刻，都记得自己曾经认真地走过这一段，所以也一定能认真地走好后面的路。",
+          "以后的人生不会永远平坦，但我还是很想祝你，始终保有喜欢世界的能力，保有选择自己的勇气，也保有在清晨出发时，对远方依然期待的心。",
+          "愿你不是被时间推着向前，而是真正朝着自己想去的地方，一步一步走过去。"
+        ]
+      },
+      memories: [
+        {
+          stage: "Route 01",
+          stamp: "First Hello",
+          title: "从初次认识，到后来无话不谈",
+          note:
+            "有些关系并不是突然变得重要的，而是在一天天相处里，慢慢长成了会被记很久的部分。",
+          tag: "回忆碎片",
+          hidden:
+            "原来最值得纪念的，从来不是某一天，而是我们一起把很多普通日子过成了会想念的样子。",
+          image: ""
+        },
+        {
+          stage: "Route 02",
+          stamp: "Long Days",
+          title: "一起经过忙碌、赶路、也一起笑过",
+          note:
+            "那些赶作业、走回宿舍、在傍晚风里说未来的时候，已经悄悄把青春写得很完整了。",
+          tag: "Next Stop",
+          hidden:
+            "以后回头看，会发现那时并不轻松，但因为有人并肩，所以每一步都显得明亮。",
+          image: ""
+        },
+        {
+          stage: "Route 03",
+          stamp: "Open Sky",
+          title: "现在终于走到，适合出发的这一页",
+          note:
+            "毕业不是把过去放下，而是把它收好。你不是在离开青春，而是在带着它，继续往前。",
+          tag: "新章节",
+          hidden:
+            "愿你以后去过很多地方，也仍然会喜欢那段让你变得更勇敢的旧时光。",
+          image: ""
+        }
+      ],
+      milestones: [
+        {
+          year: "2022",
+          badge: "Beginning",
+          title: "第一声招呼",
+          text: "那时候还不知道，这句平常的你好，会变成后来很多段共同记忆的起点。"
+        },
+        {
+          year: "2023",
+          badge: "Together",
+          title: "一起适应、一起成长",
+          text: "在重复的课程、作业和日常里，大家都慢慢学会了怎样更稳地面对生活。"
+        },
+        {
+          year: "2024",
+          badge: "Turning Point",
+          title: "开始认真想象未来",
+          text: "从讨论今天要做什么，到开始讨论以后想成为什么样的人，这条路开始真正向前延伸。"
+        },
+        {
+          year: "2025",
+          badge: "Brave Steps",
+          title: "学会在不确定里出发",
+          text: "不是所有答案都已经准备好，但你已经有了向前走的底气，也有了把未知走成风景的勇气。"
+        },
+        {
+          year: "2026",
+          badge: "Next Chapter",
+          title: "毕业，和更辽阔的下一站",
+          text: "这一程并没有停在这里，它只是换了一个更大的坐标，等你继续把自己写得更精彩。"
+        }
+      ],
+      wishes: [
+        {
+          title: "愿你去到更大的世界",
+          text: "愿你走向更大的世界，也始终保留自己的光。",
+          hidden: "希望你见过很多风景之后，依然觉得做自己这件事最珍贵。"
+        },
+        {
+          title: "愿你越来越靠近自己",
+          text: "愿你以后做的每个决定，都越来越接近自己想成为的人。",
+          hidden: "不是急着证明什么，而是慢慢活成自己真正喜欢的样子。"
+        },
+        {
+          title: "愿你拥有热爱的清晨",
+          text: "愿你以后的人生，有很多值得期待的清晨。",
+          hidden: "愿每一次早起奔赴的地方，都是你真心想去的远方。"
+        },
+        {
+          title: "愿你不怕重新开始",
+          text: "愿你在新的城市、新的生活里，也能很快找到自己的节奏。",
+          hidden: "你已经走过很多第一次，所以接下来的第一次，也一定可以。"
+        }
+      ],
+      letter: {
+        stamp: "Next Stop / 未来启程",
+        signature: "与你并肩走过青春的人",
+        paragraphs: [
+          "写这封信的时候，我一直在想，毕业这一天到底该说什么，才不会显得太轻，也不会显得太满。后来我觉得，也许最好的方式，就是认真祝你出发。",
+          "祝你以后遇见的世界，比想象里更开阔；祝你在很多新的环境里，依然能很快找到自己的方向；祝你在面对选择的时候，不会因为害怕而停下，而是因为相信自己，继续往前走。",
+          "如果未来有哪一天会累，会迷茫，会怀疑自己走得够不够好，也希望你记得，你早就不是只能站在原地等答案的人了。你已经在过去这些年里，一点点把自己练成了一个可以向前的人。",
+          "所以请放心去下一站吧。去认识更大的世界，去做更多想做的事，去拥有新的热爱，也去慢慢长成那个你真正喜欢的大人模样。愿你以后走过很多路，再回头看今天，依然会觉得，这是一场值得期待的出发。",
+          "而我会把这页留在这里，当作一份小小的毕业礼物。愿它在某个未来的时刻，仍然能提醒你一句：你的人生，才刚刚翻到很亮的一页。"
+        ]
+      },
+      ending: {
+        title: "愿此去前程似锦，下一页比这一页更精彩。",
+        copy:
+          "愿你奔赴山海，也始终带着自己的光。故事没有停在毕业，而是在今天，正式翻到更辽阔的一页。"
+      },
+      easterEggs: {
+        luggage: [
+          "你真正带走的，不只是回忆，还有这几年慢慢长出来的勇气。",
+          "行囊里最珍贵的那一格，应该装着你一直认真生活过的证据。",
+          "愿你轻装上路，但所有重要的温度，都能稳稳带在身边。"
+        ],
+        routeMessages: [
+          "回忆不是把人留在原地，而是在往前走的时候，悄悄给你底气。",
+          "如果把青春画成路线图，你们已经一起走过了最亮的一段。",
+          "有些日子当时只觉得普通，后来才知道，那已经是很好的时光。"
+        ],
+        giftMessages: [
+          "附赠一句：愿你以后的每一步，都越来越像你真正想走的路。",
+          "附赠一句：愿你在新的环境里，也能很快遇见新的光。",
+          "附赠一句：愿你永远保有重新出发时，那种清澈的期待。"
+        ]
+      }
+    };
+
+    function createPlaceholderImage(label, colors) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${colors[0]}" />
+              <stop offset="52%" stop-color="${colors[1]}" />
+              <stop offset="100%" stop-color="${colors[2]}" />
+            </linearGradient>
+          </defs>
+          <rect width="800" height="1000" rx="48" fill="url(#bg)" />
+          <circle cx="610" cy="220" r="128" fill="rgba(255,255,255,0.34)" />
+          <path d="M80 730 C210 620, 332 572, 500 520 C602 488, 684 434, 760 330" stroke="rgba(255,255,255,0.74)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M0 838 C146 760, 262 734, 390 716 C540 692, 680 642, 800 536 L800 1000 L0 1000 Z" fill="rgba(255,255,255,0.2)" />
+          <text x="72" y="124" fill="rgba(58,76,110,0.65)" font-size="34" font-family="Segoe UI, Arial">Next Chapter</text>
+          <text x="72" y="182" fill="rgba(58,76,110,0.82)" font-size="50" font-family="Segoe UI, Arial">${label}</text>
+        </svg>
+      `;
+
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    const memoryPalettes = [
+      ["#dcecff", "#edf4ff", "#fff1df"],
+      ["#dff3ec", "#eef8ff", "#fff4e4"],
+      ["#ebe8ff", "#eff5ff", "#ffeedd"]
+    ];
+
+    const $ = (selector) => document.querySelector(selector);
+
+    function setText(selector, text) {
+      const node = $(selector);
+      if (node) {
+        node.textContent = text;
+      }
+    }
+
+    function populateHero() {
+      document.title = PAGE_CONFIG.meta.pageTitle;
+      setText("#heroSeason", PAGE_CONFIG.meta.heroSeason);
+      setText("#heroEyebrow", PAGE_CONFIG.hero.eyebrow);
+      setText("#heroTitleLine1", PAGE_CONFIG.hero.titleLine1);
+      setText("#heroTitleLine2", PAGE_CONFIG.hero.titleLine2);
+      setText("#heroSubtitle", PAGE_CONFIG.hero.subtitle);
+      setText("#recipientChip", `For ${PAGE_CONFIG.meta.recipientName}`);
+      setText("#senderChip", `From ${PAGE_CONFIG.meta.senderName}`);
+      setText("#classChip", PAGE_CONFIG.meta.className);
+      setText("#paperDate", PAGE_CONFIG.meta.dateText);
+      setText("#signName", `To ${PAGE_CONFIG.meta.recipientName}`);
+      setText("#letterDate", PAGE_CONFIG.meta.letterDate);
+      setText("#letterSignature", PAGE_CONFIG.letter.signature);
+      setText("#letterStamp", PAGE_CONFIG.letter.stamp);
+      setText("#endingTitle", PAGE_CONFIG.ending.title);
+      setText("#endingCopy", PAGE_CONFIG.ending.copy);
+    }
+
+    function populateBlessing() {
+      const container = $("#blessingCopy");
+      container.innerHTML = "";
+      PAGE_CONFIG.blessing.paragraphs.forEach((paragraph) => {
+        const p = document.createElement("p");
+        p.textContent = paragraph;
+        container.appendChild(p);
+      });
+    }
+
+    function populateMemories() {
+      const grid = $("#storyGrid");
+      grid.innerHTML = "";
+
+      PAGE_CONFIG.memories.forEach((item, index) => {
+        const article = document.createElement("article");
+        article.className = "story-card";
+
+        const imageUrl =
+          item.image ||
+          createPlaceholderImage(item.title, memoryPalettes[index % memoryPalettes.length]);
+
+        const media = document.createElement("div");
+        media.className = "story-media";
+        media.style.backgroundImage = `url("${imageUrl}")`;
+
+        const content = document.createElement("div");
+        content.className = "story-content";
+
+        const topline = document.createElement("div");
+        topline.className = "story-topline";
+
+        const stage = document.createElement("span");
+        stage.textContent = item.stage;
+
+        const stamp = document.createElement("span");
+        stamp.textContent = item.stamp;
+
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+
+        const note = document.createElement("p");
+        note.textContent = item.note;
+
+        const tag = document.createElement("button");
+        tag.className = "story-tag";
+        tag.type = "button";
+        tag.dataset.hidden = item.hidden;
+        tag.textContent = item.tag;
+
+        topline.append(stage, stamp);
+        content.append(topline, title, note, tag);
+        article.append(media, content);
+        grid.appendChild(article);
+      });
+    }
+
+    function populateMilestones() {
+      const track = $("#routeTrack");
+      track.innerHTML = "";
+
+      PAGE_CONFIG.milestones.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "route-node";
+
+        const yearRow = document.createElement("div");
+        yearRow.className = "route-node-year";
+
+        const year = document.createElement("span");
+        year.textContent = item.year;
+
+        const badgeTop = document.createElement("span");
+        badgeTop.textContent = item.badge;
+
+        const badge = document.createElement("span");
+        badge.className = "route-badge";
+        badge.textContent = item.badge;
+
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+
+        const text = document.createElement("p");
+        text.textContent = item.text;
+
+        yearRow.append(year, badgeTop);
+        card.append(yearRow, badge, title, text);
+        track.appendChild(card);
+      });
+    }
+
+    function populateWishes() {
+      const grid = $("#wishGrid");
+      grid.innerHTML = "";
+
+      PAGE_CONFIG.wishes.forEach((item, index) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "wish-card";
+        card.dataset.hidden = item.hidden;
+
+        const wishIndex = document.createElement("span");
+        wishIndex.className = "wish-index";
+        wishIndex.textContent = `Wish 0${index + 1}`;
+
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+
+        const text = document.createElement("p");
+        text.textContent = item.text;
+
+        card.append(wishIndex, title, text);
+        grid.appendChild(card);
+      });
+    }
+
+    function populateLetter() {
+      const container = $("#letterContent");
+      container.innerHTML = "";
+      PAGE_CONFIG.letter.paragraphs.forEach((paragraph) => {
+        const p = document.createElement("p");
+        p.textContent = paragraph;
+        container.appendChild(p);
+      });
+    }
+
+    function createParticles() {
+      const heroParticles = $("#heroParticles");
+      heroParticles.innerHTML = "";
+
+      for (let i = 0; i < 22; i += 1) {
+        const dot = document.createElement("span");
+        dot.style.setProperty("--size", `${Math.random() * 11 + 4}px`);
+        dot.style.setProperty("--left", `${Math.random() * 100}%`);
+        dot.style.setProperty("--top", `${Math.random() * 100}%`);
+        dot.style.setProperty("--duration", `${Math.random() * 11 + 10}s`);
+        dot.style.setProperty("--delay", `${Math.random() * -14}s`);
+        heroParticles.appendChild(dot);
+      }
+    }
+
+    function setupReveal() {
+      const elements = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.14
+        }
+      );
+
+      elements.forEach((element) => observer.observe(element));
+    }
+
+    function flashRoute() {
+      document.body.classList.add("flash-route");
+      window.setTimeout(() => {
+        document.body.classList.remove("flash-route");
+      }, 1500);
+    }
+
+    function showConsole(message) {
+      const consoleText = $("#consoleText");
+      const consoleBox = $("#easterConsole");
+      consoleText.textContent = message;
+      if (consoleBox && typeof consoleBox.animate === "function") {
+        consoleBox.animate(
+          [
+            { transform: "translateY(0)", opacity: 0.84 },
+            { transform: "translateY(-5px)", opacity: 1 },
+            { transform: "translateY(0)", opacity: 1 }
+          ],
+          {
+            duration: 560,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)"
+          }
+        );
+      }
+    }
+
+    function randomFrom(list) {
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function setupInteractions() {
+      let lineIndex = 0;
+      const subtitle = $("#heroSubtitle");
+      const nextLineButton = $("#nextLineButton");
+
+      nextLineButton.addEventListener("click", () => {
+        lineIndex = (lineIndex + 1) % PAGE_CONFIG.hero.rotatingLines.length;
+        subtitle.textContent = PAGE_CONFIG.hero.rotatingLines[lineIndex];
+        flashRoute();
+        showConsole(`出发提示已更新：${subtitle.textContent}`);
+      });
+
+      $("#scrollCue").addEventListener("click", () => {
+        $("#blessing").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      document.querySelectorAll(".story-tag").forEach((button) => {
+        button.addEventListener("click", () => {
+          showConsole(button.dataset.hidden);
+          flashRoute();
+        });
+      });
+
+      const wishPreviewText = $("#wishPreviewText");
+      document.querySelectorAll(".wish-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          document
+            .querySelectorAll(".wish-card")
+            .forEach((node) => node.classList.remove("is-active"));
+          card.classList.add("is-active");
+          wishPreviewText.textContent = card.dataset.hidden;
+          showConsole(`未来寄语已点亮：${card.dataset.hidden}`);
+        });
+      });
+
+      const letterShell = $("#letterShell");
+      const letterToggle = $("#letterToggle");
+      letterToggle.setAttribute("aria-expanded", "false");
+      letterToggle.addEventListener("click", () => {
+        const isOpen = letterShell.classList.toggle("is-open");
+        letterToggle.textContent = isOpen ? "收起这封信" : "展开这封信";
+        letterToggle.setAttribute("aria-expanded", String(isOpen));
+        if (isOpen) {
+          showConsole("这封写给下一站的信，已经为你展开。");
+        }
+      });
+
+      $("#openLuggage").addEventListener("click", () => {
+        showConsole(randomFrom(PAGE_CONFIG.easterEggs.luggage));
+      });
+
+      $("#routeMemory").addEventListener("click", () => {
+        showConsole(randomFrom(PAGE_CONFIG.easterEggs.routeMessages));
+        flashRoute();
+      });
+
+      $("#giftButton").addEventListener("click", () => {
+        showConsole(randomFrom(PAGE_CONFIG.easterEggs.giftMessages));
+      });
+
+      $("#windButton").addEventListener("click", () => {
+        document.body.classList.add("wind-wave");
+        flashRoute();
+        showConsole("风吹过这一页。愿你出发的时候，连光都站在你这边。");
+        createParticles();
+        window.setTimeout(() => {
+          document.body.classList.remove("wind-wave");
+        }, 1550);
+      });
+    }
+
+    function init() {
+      populateHero();
+      populateBlessing();
+      populateMemories();
+      populateMilestones();
+      populateWishes();
+      populateLetter();
+      createParticles();
+      setupReveal();
+      setupInteractions();
+
+      if (PAGE_CONFIG.wishes.length > 0) {
+        $("#wishPreviewText").textContent = PAGE_CONFIG.wishes[0].hidden;
+        const firstWishCard = document.querySelector(".wish-card");
+        if (firstWishCard) {
+          firstWishCard.classList.add("is-active");
+        }
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>

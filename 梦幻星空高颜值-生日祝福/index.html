@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>梦幻星空生日祝福</title>
+    <meta
+      name="description"
+      content="一片专属夜空，送给重要的朋友。梦幻星空风生日礼物网页。"
+    />
+    <style>
+      :root {
+        --bg-0: #030615;
+        --bg-1: #08102b;
+        --bg-2: #10163a;
+        --bg-3: #1d1b48;
+        --bg-4: #271f54;
+        --text-main: #eef4ff;
+        --text-soft: #ced9ee;
+        --text-faint: #a9bad8;
+        --card-bg: rgba(16, 22, 52, 0.5);
+        --card-border: rgba(201, 220, 255, 0.28);
+        --card-glow: rgba(164, 194, 255, 0.22);
+        --accent-blue: #a3c8ff;
+        --accent-purple: #c7aeff;
+        --accent-gold: #f2e5bb;
+        --max-w: 1140px;
+        --radius-xl: 30px;
+        --radius-lg: 22px;
+        --radius-md: 16px;
+        --transition-smooth: 900ms cubic-bezier(0.22, 1, 0.36, 1);
+        --transition-soft: 520ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+      }
+
+      body {
+        font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        color: var(--text-main);
+        letter-spacing: 0.022em;
+        overflow-x: hidden;
+        background:
+          radial-gradient(70% 52% at 18% 8%, rgba(105, 120, 255, 0.2), transparent 72%),
+          radial-gradient(48% 42% at 82% 2%, rgba(138, 194, 255, 0.16), transparent 70%),
+          radial-gradient(48% 56% at 50% 40%, rgba(206, 154, 255, 0.09), transparent 72%),
+          linear-gradient(160deg, var(--bg-0), var(--bg-1) 24%, var(--bg-2) 50%, var(--bg-3) 76%, var(--bg-4));
+        background-attachment: fixed;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at 50% 120%, rgba(7, 12, 28, 0), rgba(5, 8, 20, 0.26) 48%, rgba(4, 6, 17, 0.54));
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      body.stars-amplified .star-layer .star {
+        opacity: 0.96 !important;
+        animation-duration: 2.9s !important;
+      }
+
+      body.stars-amplified .floating-dust {
+        opacity: 0.72;
+      }
+
+      body.moonlit .moon-glow {
+        opacity: 1;
+        filter: blur(0);
+      }
+
+      body.moonlit .hero-core {
+        box-shadow:
+          0 38px 110px rgba(2, 8, 30, 0.72),
+          0 0 86px rgba(177, 205, 255, 0.17),
+          inset 0 0 28px rgba(182, 206, 255, 0.14);
+      }
+
+      .sky {
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .sky::before {
+        content: "";
+        position: absolute;
+        inset: -8%;
+        background:
+          repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.02) 0 1px, rgba(255, 255, 255, 0) 2px 44px);
+        opacity: 0.2;
+        transform: scale(1.2);
+      }
+
+      .galaxy-band {
+        position: absolute;
+        left: -14vw;
+        top: 24vh;
+        width: 132vw;
+        height: 18vh;
+        background:
+          linear-gradient(100deg, rgba(175, 190, 255, 0), rgba(175, 190, 255, 0.1), rgba(221, 176, 255, 0.14), rgba(169, 204, 255, 0.08), rgba(161, 184, 255, 0));
+        filter: blur(16px);
+        transform: rotate(-8deg);
+        opacity: 0.5;
+      }
+
+      .nebula {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(9px);
+        opacity: 0.52;
+        transition: transform 450ms ease-out;
+      }
+
+      .nebula.n1 {
+        width: 45vw;
+        height: 45vw;
+        top: -16vw;
+        left: -12vw;
+        background: radial-gradient(circle, rgba(143, 147, 255, 0.4), transparent 68%);
+      }
+
+      .nebula.n2 {
+        width: 36vw;
+        height: 36vw;
+        right: -6vw;
+        top: 16vh;
+        background: radial-gradient(circle, rgba(140, 204, 255, 0.36), transparent 70%);
+      }
+
+      .nebula.n3 {
+        width: 48vw;
+        height: 48vw;
+        left: 20vw;
+        bottom: -23vw;
+        background: radial-gradient(circle, rgba(212, 162, 255, 0.3), transparent 73%);
+      }
+
+      .nebula.n4 {
+        width: 32vw;
+        height: 32vw;
+        right: 22vw;
+        bottom: -8vw;
+        background: radial-gradient(circle, rgba(152, 176, 255, 0.24), transparent 72%);
+      }
+
+      .moon-glow {
+        position: absolute;
+        width: min(44vw, 390px);
+        aspect-ratio: 1;
+        right: 5vw;
+        top: 5vh;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 42% 45%, rgba(255, 255, 255, 0.34), rgba(220, 238, 255, 0.12) 38%, rgba(220, 238, 255, 0.03) 58%, transparent 78%);
+        box-shadow: 0 0 70px rgba(170, 203, 255, 0.2);
+        opacity: 0.68;
+        filter: blur(1.5px);
+        animation: moonPulse 8s ease-in-out infinite alternate;
+        transition: opacity 1.3s ease, filter 1.3s ease;
+      }
+
+      .star-layer {
+        position: absolute;
+        inset: 0;
+      }
+
+      .star {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(190, 221, 255, 0.64) 66%, rgba(190, 221, 255, 0));
+        animation: twinkle 6.2s ease-in-out infinite alternate;
+      }
+
+      .floating-dust {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: rgba(225, 237, 255, 0.5);
+        filter: blur(0.3px);
+        animation: drift 16s linear infinite;
+      }
+
+      .mist-layer {
+        position: absolute;
+        inset: -8%;
+        background:
+          radial-gradient(circle at 16% 72%, rgba(190, 170, 255, 0.15), transparent 38%),
+          radial-gradient(circle at 82% 34%, rgba(139, 196, 255, 0.14), transparent 34%),
+          radial-gradient(circle at 60% 102%, rgba(213, 171, 255, 0.1), transparent 38%);
+        mix-blend-mode: screen;
+        animation: mistWave 24s ease-in-out infinite alternate;
+      }
+
+      .meteor {
+        position: fixed;
+        width: 160px;
+        height: 2px;
+        background: linear-gradient(90deg, rgba(253, 248, 230, 0.94), rgba(213, 232, 255, 0));
+        border-radius: 999px;
+        transform: rotate(-22deg);
+        box-shadow: 0 0 20px rgba(205, 229, 255, 0.7);
+        pointer-events: none;
+        z-index: 40;
+        animation: meteorFly 1.55s ease-out forwards;
+      }
+
+      .container {
+        width: min(var(--max-w), 92vw);
+        margin: 0 auto;
+      }
+
+      section {
+        position: relative;
+        padding: 108px 0 86px;
+      }
+
+      .hero {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 80px 0 56px;
+        text-align: center;
+      }
+
+      .hero-core {
+        position: relative;
+        width: min(930px, 92vw);
+        padding: clamp(42px, 6vw, 70px) clamp(20px, 4vw, 38px) clamp(36px, 5vw, 52px);
+        border-radius: var(--radius-xl);
+        background:
+          linear-gradient(162deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.01) 42%),
+          radial-gradient(circle at 10% 10%, rgba(191, 213, 255, 0.1), transparent 42%),
+          rgba(9, 14, 38, 0.48);
+        border: 1px solid rgba(217, 232, 255, 0.24);
+        box-shadow:
+          0 34px 100px rgba(1, 5, 25, 0.72),
+          0 0 80px rgba(155, 184, 255, 0.13),
+          inset 0 0 34px rgba(168, 196, 255, 0.11);
+        backdrop-filter: blur(18px) saturate(120%);
+        transform: translateY(22px);
+        opacity: 0;
+        overflow: hidden;
+        animation: heroReveal 1.8s var(--transition-smooth) forwards;
+      }
+
+      .hero-core::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        background:
+          linear-gradient(135deg, rgba(229, 239, 255, 0.2), rgba(229, 239, 255, 0), rgba(210, 188, 255, 0.16));
+        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+        padding: 1px;
+        pointer-events: none;
+      }
+
+      .hero-core::after {
+        content: "";
+        position: absolute;
+        width: 66%;
+        height: 28%;
+        left: 17%;
+        top: -10%;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(204, 223, 255, 0.24), transparent 68%);
+        filter: blur(8px);
+        pointer-events: none;
+      }
+
+      .hero-kicker {
+        color: #d4e0f6;
+        font-size: clamp(0.8rem, 1.4vw, 0.96rem);
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        margin: 0 0 14px;
+        opacity: 0.92;
+      }
+
+      .hero-title {
+        margin: 0;
+        font-size: clamp(2.4rem, 8vw, 5.5rem);
+        font-weight: 700;
+        line-height: 1.04;
+        letter-spacing: 0.06em;
+        text-shadow:
+          0 8px 42px rgba(176, 204, 255, 0.38),
+          0 0 16px rgba(220, 230, 255, 0.22);
+      }
+
+      .hero-subtitle {
+        margin: 18px auto 0;
+        max-width: 760px;
+        color: #d3def3;
+        line-height: 1.92;
+        font-size: clamp(1.01rem, 2.2vw, 1.22rem);
+      }
+
+      .hero-name {
+        margin-top: 24px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #f5f8ff;
+        font-size: clamp(1rem, 2.2vw, 1.28rem);
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: linear-gradient(120deg, rgba(161, 193, 255, 0.2), rgba(196, 167, 255, 0.14));
+        border: 1px solid rgba(230, 239, 255, 0.34);
+        box-shadow: 0 10px 30px rgba(9, 15, 39, 0.5);
+      }
+
+      .hero-name::before,
+      .hero-name::after {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: rgba(248, 230, 179, 0.95);
+        box-shadow: 0 0 10px rgba(248, 229, 177, 0.8);
+      }
+
+      .scroll-hint {
+        margin-top: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        border: 1px solid rgba(208, 227, 255, 0.36);
+        border-radius: 999px;
+        min-height: 42px;
+        padding: 9px 18px;
+        background: rgba(170, 200, 255, 0.1);
+        color: #eaf2ff;
+        cursor: pointer;
+        transition: transform var(--transition-soft), box-shadow var(--transition-soft), background var(--transition-soft), border-color var(--transition-soft);
+      }
+
+      .scroll-hint:hover {
+        transform: translateY(-2px);
+        background: rgba(176, 207, 255, 0.18);
+        border-color: rgba(234, 243, 255, 0.5);
+        box-shadow: 0 10px 26px rgba(110, 153, 236, 0.32);
+      }
+
+      .section-title {
+        margin: 0 0 14px;
+        font-size: clamp(1.7rem, 3.4vw, 2.55rem);
+        letter-spacing: 0.08em;
+        text-shadow: 0 6px 28px rgba(145, 176, 240, 0.24);
+      }
+
+      .section-lead {
+        margin: 0;
+        max-width: 790px;
+        color: var(--text-soft);
+        line-height: 1.9;
+        font-size: clamp(0.95rem, 1.7vw, 1.05rem);
+      }
+
+      .star-card-wrap {
+        margin-top: 42px;
+        display: grid;
+        place-items: center;
+      }
+
+      .blessing-card {
+        width: min(860px, 100%);
+        position: relative;
+        padding: clamp(26px, 5vw, 48px);
+        border-radius: 26px;
+        background:
+          linear-gradient(145deg, rgba(250, 255, 255, 0.11), rgba(183, 207, 255, 0.03)),
+          rgba(17, 24, 56, 0.52);
+        border: 1px solid rgba(208, 226, 255, 0.3);
+        box-shadow:
+          0 30px 80px rgba(2, 8, 28, 0.64),
+          0 0 56px rgba(166, 194, 255, 0.14),
+          inset 0 0 30px rgba(174, 203, 255, 0.12);
+        backdrop-filter: blur(18px) saturate(128%);
+        overflow: hidden;
+        transition: transform var(--transition-soft), box-shadow var(--transition-soft), border-color var(--transition-soft);
+      }
+
+      .blessing-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 22% 8%, rgba(227, 236, 255, 0.22), transparent 36%),
+          radial-gradient(circle at 82% 92%, rgba(195, 158, 255, 0.2), transparent 40%);
+        pointer-events: none;
+      }
+
+      .blessing-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+        pointer-events: none;
+      }
+
+      .blessing-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(233, 242, 255, 0.46);
+        box-shadow:
+          0 36px 92px rgba(3, 10, 30, 0.72),
+          0 0 62px rgba(188, 206, 255, 0.18),
+          inset 0 0 34px rgba(174, 203, 255, 0.16);
+      }
+
+      .blessing-card p {
+        position: relative;
+        margin: 0 0 14px;
+        color: #e7eeff;
+        line-height: 2.02;
+        font-size: 1.03rem;
+      }
+
+      .blessing-card p:last-child {
+        margin-bottom: 0;
+      }
+
+      .memory-grid {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 18px;
+      }
+
+      .memory-card {
+        position: relative;
+        min-height: 228px;
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(207, 226, 255, 0.28);
+        background:
+          linear-gradient(162deg, rgba(24, 37, 81, 0.82), rgba(10, 17, 45, 0.82));
+        overflow: hidden;
+        box-shadow:
+          0 20px 50px rgba(3, 7, 24, 0.52),
+          inset 0 0 20px rgba(161, 191, 255, 0.08);
+        transform-style: preserve-3d;
+        transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 500ms cubic-bezier(0.22, 1, 0.36, 1), border-color 500ms ease;
+      }
+
+      .memory-card:nth-child(1) {
+        grid-column: span 5;
+      }
+      .memory-card:nth-child(2) {
+        grid-column: span 4;
+      }
+      .memory-card:nth-child(3) {
+        grid-column: span 3;
+      }
+      .memory-card:nth-child(4) {
+        grid-column: span 4;
+      }
+      .memory-card:nth-child(5) {
+        grid-column: span 3;
+      }
+      .memory-card:nth-child(6) {
+        grid-column: span 5;
+      }
+
+      .memory-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.78;
+        transform: scale(1.03);
+        transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1), opacity 680ms ease, filter 680ms ease;
+      }
+
+      .memory-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 14% 14%, rgba(230, 238, 255, 0.14), transparent 38%),
+          radial-gradient(circle at 86% 20%, rgba(225, 188, 255, 0.24), transparent 36%);
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      .memory-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(0deg, rgba(7, 10, 26, 0.9) 4%, rgba(9, 13, 31, 0.2) 58%, rgba(255, 255, 255, 0.03));
+      }
+
+      .memory-meta {
+        position: absolute;
+        z-index: 2;
+        left: 18px;
+        right: 18px;
+        bottom: 15px;
+      }
+
+      .memory-title {
+        margin: 0;
+        line-height: 1.62;
+        font-size: 1rem;
+      }
+
+      .memory-date {
+        margin-top: 6px;
+        color: #cfdcf7;
+        font-size: 0.83rem;
+        letter-spacing: 0.06em;
+      }
+
+      .memory-card:hover {
+        transform: translateY(-8px) scale(1.015);
+        box-shadow:
+          0 26px 62px rgba(7, 13, 39, 0.7),
+          0 0 48px rgba(173, 194, 255, 0.15),
+          inset 0 0 22px rgba(193, 214, 255, 0.14);
+        border-color: rgba(233, 241, 255, 0.46);
+      }
+
+      .memory-card:hover .memory-image {
+        transform: scale(1.09);
+        opacity: 0.9;
+        filter: saturate(1.12) contrast(1.04);
+      }
+
+      .wish-grid {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 16px;
+      }
+
+      .wish-note {
+        position: relative;
+        min-height: 150px;
+        padding: 20px 18px;
+        border-radius: 18px;
+        border: 1px solid rgba(206, 227, 255, 0.3);
+        background:
+          linear-gradient(150deg, rgba(173, 196, 255, 0.12), rgba(192, 160, 255, 0.11)),
+          rgba(14, 22, 52, 0.56);
+        box-shadow:
+          0 16px 34px rgba(5, 9, 30, 0.48),
+          inset 0 0 14px rgba(173, 200, 255, 0.1);
+        transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1), border-color 460ms ease, box-shadow 460ms ease, background 460ms ease;
+        cursor: pointer;
+      }
+
+      .wish-note::before {
+        content: "";
+        position: absolute;
+        top: -20px;
+        right: 12px;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(239, 236, 191, 0.45), rgba(169, 198, 255, 0));
+        pointer-events: none;
+      }
+
+      .wish-note::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(130deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0));
+        opacity: 0;
+        transition: opacity 420ms ease;
+        pointer-events: none;
+      }
+
+      .wish-note p {
+        margin: 0;
+        line-height: 1.86;
+        color: #e8efff;
+      }
+
+      .wish-note:hover,
+      .wish-note:focus-visible,
+      .wish-note.active {
+        transform: translateY(-6px);
+        border-color: rgba(233, 242, 255, 0.5);
+        background:
+          linear-gradient(150deg, rgba(183, 209, 255, 0.18), rgba(199, 168, 255, 0.17)),
+          rgba(14, 22, 52, 0.62);
+        box-shadow:
+          0 22px 46px rgba(9, 15, 41, 0.64),
+          0 0 36px rgba(174, 196, 255, 0.16),
+          inset 0 0 18px rgba(187, 212, 255, 0.14);
+      }
+
+      .wish-note:hover::after,
+      .wish-note:focus-visible::after,
+      .wish-note.active::after {
+        opacity: 1;
+      }
+
+      .wish-note small {
+        margin-top: 12px;
+        display: block;
+        color: #c8d5f0;
+        opacity: 0.94;
+        letter-spacing: 0.08em;
+      }
+
+      .letter-shell {
+        margin-top: 40px;
+        border-radius: 26px;
+        border: 1px solid rgba(210, 226, 255, 0.3);
+        background:
+          linear-gradient(152deg, rgba(21, 30, 67, 0.82), rgba(14, 22, 52, 0.86));
+        box-shadow:
+          0 22px 60px rgba(4, 8, 24, 0.62),
+          0 0 56px rgba(164, 193, 255, 0.12),
+          inset 0 0 22px rgba(176, 205, 255, 0.12);
+        overflow: hidden;
+        transition: box-shadow var(--transition-soft), border-color var(--transition-soft);
+      }
+
+      .letter-shell.open {
+        border-color: rgba(230, 239, 255, 0.44);
+        box-shadow:
+          0 30px 70px rgba(5, 11, 31, 0.74),
+          0 0 64px rgba(176, 201, 255, 0.16),
+          inset 0 0 24px rgba(182, 211, 255, 0.16);
+      }
+
+      .letter-head {
+        padding: 23px clamp(18px, 4vw, 30px);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        background:
+          linear-gradient(90deg, rgba(179, 156, 255, 0.12), rgba(157, 197, 255, 0.14));
+        border-bottom: 1px solid rgba(212, 228, 255, 0.14);
+      }
+
+      .letter-tag {
+        margin: 0;
+        color: #e8f0ff;
+        font-size: 0.98rem;
+        letter-spacing: 0.14em;
+      }
+
+      .letter-btn {
+        border: 1px solid rgba(217, 229, 255, 0.4);
+        border-radius: 999px;
+        background: rgba(172, 197, 255, 0.14);
+        color: #eef4ff;
+        min-height: 40px;
+        padding: 9px 18px;
+        cursor: pointer;
+        transition: transform var(--transition-soft), background var(--transition-soft), box-shadow var(--transition-soft), border-color var(--transition-soft);
+      }
+
+      .letter-btn:hover {
+        transform: translateY(-2px);
+        background: rgba(184, 208, 255, 0.22);
+        border-color: rgba(234, 243, 255, 0.52);
+        box-shadow: 0 10px 26px rgba(114, 152, 236, 0.3);
+      }
+
+      .letter-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 1200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 780ms ease;
+        opacity: 0;
+      }
+
+      .letter-shell.open .letter-content {
+        max-height: 940px;
+        opacity: 1;
+      }
+
+      .letter-paper {
+        margin: 16px;
+        border-radius: 18px;
+        border: 1px solid rgba(211, 229, 255, 0.24);
+        background:
+          radial-gradient(circle at 85% 16%, rgba(233, 246, 255, 0.13), transparent 28%),
+          linear-gradient(145deg, rgba(23, 34, 72, 0.92), rgba(16, 25, 58, 0.9));
+        padding: clamp(18px, 3.2vw, 30px);
+        line-height: 2.02;
+        color: #e4edff;
+        box-shadow: inset 0 0 18px rgba(188, 214, 255, 0.1);
+      }
+
+      .letter-paper p {
+        margin: 0 0 14px;
+      }
+
+      .letter-paper p:last-child {
+        margin-bottom: 0;
+      }
+
+      .egg-grid {
+        margin-top: 36px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 12px;
+      }
+
+      .egg-btn {
+        border: 1px solid rgba(204, 226, 255, 0.34);
+        background:
+          linear-gradient(155deg, rgba(171, 194, 255, 0.15), rgba(203, 164, 255, 0.14)),
+          rgba(15, 22, 50, 0.6);
+        color: #eaf1ff;
+        border-radius: 14px;
+        min-height: 44px;
+        padding: 10px 14px;
+        cursor: pointer;
+        transition: transform var(--transition-soft), box-shadow var(--transition-soft), border-color var(--transition-soft), background var(--transition-soft);
+      }
+
+      .egg-btn:hover {
+        transform: translateY(-2px);
+        border-color: rgba(236, 243, 255, 0.5);
+        background:
+          linear-gradient(155deg, rgba(187, 210, 255, 0.2), rgba(211, 177, 255, 0.18)),
+          rgba(15, 22, 50, 0.66);
+        box-shadow: 0 14px 26px rgba(15, 24, 53, 0.44);
+      }
+
+      .egg-feedback {
+        margin-top: 16px;
+        min-height: 58px;
+        padding: 14px 16px;
+        border-radius: 12px;
+        border: 1px solid rgba(203, 224, 255, 0.29);
+        background: rgba(18, 26, 56, 0.46);
+        color: #deebff;
+        line-height: 1.78;
+        display: flex;
+        align-items: center;
+      }
+
+      .gift-hidden {
+        margin-top: 14px;
+        padding: 0 14px;
+        max-height: 0;
+        overflow: hidden;
+        border-radius: 12px;
+        background:
+          linear-gradient(120deg, rgba(180, 204, 255, 0.18), rgba(203, 167, 255, 0.14)),
+          rgba(20, 28, 58, 0.5);
+        border: 1px solid rgba(209, 229, 255, 0.3);
+        line-height: 1.78;
+        color: #e7f0ff;
+        transition: max-height 760ms var(--transition-smooth), padding 760ms var(--transition-smooth);
+      }
+
+      .gift-hidden.show {
+        max-height: 150px;
+        padding: 14px;
+      }
+
+      footer {
+        padding: 110px 0 86px;
+        text-align: center;
+      }
+
+      .final-line {
+        margin: 0 auto;
+        max-width: 820px;
+        color: #e8f0ff;
+        font-size: clamp(1.08rem, 2.4vw, 1.34rem);
+        line-height: 2.02;
+      }
+
+      .final-sign {
+        margin-top: 17px;
+        color: var(--text-faint);
+        font-size: 0.92rem;
+        letter-spacing: 0.12em;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(34px) scale(0.987);
+        filter: blur(6px);
+        transition:
+          opacity 1.15s var(--transition-smooth),
+          transform 1.15s var(--transition-smooth),
+          filter 1.15s var(--transition-smooth);
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+
+      @keyframes twinkle {
+        0% {
+          transform: scale(0.8);
+          opacity: 0.2;
+        }
+        100% {
+          transform: scale(1.22);
+          opacity: 0.9;
+        }
+      }
+
+      @keyframes drift {
+        0% {
+          transform: translate3d(0, 0, 0);
+          opacity: 0.08;
+        }
+        22% {
+          opacity: 0.52;
+        }
+        100% {
+          transform: translate3d(26px, -260px, 0);
+          opacity: 0;
+        }
+      }
+
+      @keyframes mistWave {
+        0% {
+          transform: translateX(-1%) translateY(0) scale(1);
+        }
+        100% {
+          transform: translateX(1.8%) translateY(-1%) scale(1.04);
+        }
+      }
+
+      @keyframes moonPulse {
+        0% {
+          transform: scale(0.98);
+          opacity: 0.58;
+        }
+        100% {
+          transform: scale(1.03);
+          opacity: 0.78;
+        }
+      }
+
+      @keyframes heroReveal {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes meteorFly {
+        0% {
+          opacity: 0;
+          transform: translate3d(0, 0, 0) rotate(-22deg);
+        }
+        16% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: translate3d(-60vw, 48vh, 0) rotate(-22deg);
+        }
+      }
+
+      @media (max-width: 980px) {
+        section {
+          padding: 84px 0 66px;
+        }
+
+        .hero {
+          padding-top: 72px;
+        }
+
+        .hero-core {
+          border-radius: 24px;
+        }
+
+        .memory-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .memory-card {
+          grid-column: span 1 !important;
+          min-height: 214px;
+        }
+      }
+
+      @media (max-width: 620px) {
+        :root {
+          --max-w: 1080px;
+        }
+
+        section {
+          padding: 66px 0 54px;
+        }
+
+        .hero {
+          min-height: 95vh;
+          padding: 64px 0 34px;
+        }
+
+        .hero-core {
+          width: 94vw;
+          padding: 34px 16px 26px;
+          border-radius: 20px;
+          backdrop-filter: blur(16px) saturate(118%);
+        }
+
+        .hero-kicker {
+          letter-spacing: 0.22em;
+          margin-bottom: 10px;
+        }
+
+        .hero-title {
+          letter-spacing: 0.05em;
+          line-height: 1.08;
+          font-size: clamp(2rem, 11vw, 3.2rem);
+        }
+
+        .hero-subtitle {
+          margin-top: 14px;
+          font-size: 0.98rem;
+          line-height: 1.76;
+          max-width: 92%;
+        }
+
+        .hero-name {
+          margin-top: 16px;
+          font-size: 0.95rem;
+          padding: 8px 12px;
+        }
+
+        .scroll-hint {
+          margin-top: 20px;
+          padding: 8px 13px;
+          min-height: 38px;
+        }
+
+        .section-title {
+          font-size: clamp(1.44rem, 6.4vw, 1.9rem);
+          margin-bottom: 12px;
+        }
+
+        .section-lead {
+          line-height: 1.82;
+          font-size: 0.95rem;
+        }
+
+        .star-card-wrap,
+        .memory-grid,
+        .wish-grid,
+        .letter-shell,
+        .egg-grid {
+          margin-top: 28px;
+        }
+
+        .blessing-card {
+          border-radius: 18px;
+          padding: 22px 16px;
+        }
+
+        .blessing-card p {
+          line-height: 1.88;
+          font-size: 0.96rem;
+        }
+
+        .wish-grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .wish-note {
+          min-height: 126px;
+        }
+
+        .letter-head {
+          padding: 16px;
+        }
+
+        .letter-paper {
+          margin: 10px;
+          border-radius: 14px;
+          line-height: 1.86;
+        }
+
+        .egg-feedback {
+          min-height: 72px;
+          align-items: flex-start;
+        }
+
+        .galaxy-band {
+          top: 18vh;
+          height: 13vh;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+          filter: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true">
+      <div class="galaxy-band" data-parallax="6"></div>
+      <div class="nebula n1" data-parallax="8"></div>
+      <div class="nebula n2" data-parallax="12"></div>
+      <div class="nebula n3" data-parallax="16"></div>
+      <div class="nebula n4" data-parallax="20"></div>
+      <div class="moon-glow" id="moonGlow"></div>
+      <div class="star-layer" id="starLayerBack"></div>
+      <div class="star-layer" id="starLayerMid"></div>
+      <div class="star-layer" id="starLayerFront"></div>
+      <div class="mist-layer" data-parallax="24"></div>
+    </div>
+
+    <header class="hero container">
+      <div class="hero-core" data-parallax="10">
+        <p class="hero-kicker" id="heroKicker">A Sky Made For You</p>
+        <h1 class="hero-title" id="heroTitle">Happy Birthday</h1>
+        <p class="hero-subtitle" id="heroSubtitle">
+          把今夜的星光，悄悄送给你。
+        </p>
+        <p class="hero-name" id="friendName">For 你的名字</p>
+        <button class="scroll-hint" id="scrollHint" type="button">
+          进入这片夜空 ↓
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="container reveal">
+        <h2 class="section-title">星光生日祝福</h2>
+        <p class="section-lead">
+          在这片安静的夜空里，留下一张只属于你的发光卡片。愿它替我认真地说一声：生日快乐。
+        </p>
+        <div class="star-card-wrap">
+          <article class="blessing-card" id="blessingCard"></article>
+        </div>
+      </section>
+
+      <section class="container reveal">
+        <h2 class="section-title">回忆星图</h2>
+        <p class="section-lead">
+          把一起走过的时刻，连成一条温柔星轨。每一次抬头，都能看见那些值得珍藏的光点。
+        </p>
+        <div class="memory-grid" id="memoryGrid"></div>
+      </section>
+
+      <section class="container reveal">
+        <h2 class="section-title">星语便签</h2>
+        <p class="section-lead">
+          这些碎片般的小愿望，会在你往后的日子里慢慢发光，陪你走过每个平凡夜晚。
+        </p>
+        <div class="wish-grid" id="wishGrid"></div>
+      </section>
+
+      <section class="container reveal">
+        <h2 class="section-title">专属宇宙信件</h2>
+        <p class="section-lead">
+          这是一封只写给你的夜空来信。慢一点打开，让今天的仪式感完整落下。
+        </p>
+        <article class="letter-shell" id="letterShell">
+          <div class="letter-head">
+            <p class="letter-tag">THE MIDNIGHT LETTER</p>
+            <button class="letter-btn" type="button" id="toggleLetterBtn">展开信件</button>
+          </div>
+          <div class="letter-content" id="letterContent">
+            <div class="letter-paper" id="letterPaper"></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="container reveal">
+        <h2 class="section-title">小彩蛋互动</h2>
+        <p class="section-lead">
+          点一点这几颗按钮，会有一些轻轻的惊喜。今晚的星空，愿意配合你的每一个愿望。
+        </p>
+        <div class="egg-grid">
+          <button class="egg-btn" type="button" data-egg="lightStars">点亮星空</button>
+          <button class="egg-btn" type="button" data-egg="makeWish">许个愿</button>
+          <button class="egg-btn" type="button" data-egg="openGift">打开宇宙礼盒</button>
+          <button class="egg-btn" type="button" data-egg="lightMoon">点亮月亮</button>
+        </div>
+        <div class="egg-feedback" id="eggFeedback">点击任意一个彩蛋按钮，领取今晚的专属小惊喜。</div>
+        <div class="gift-hidden" id="giftHidden"></div>
+      </section>
+    </main>
+
+    <footer class="container reveal">
+      <p class="final-line" id="finalLine">愿你永远在自己的宇宙里发光。</p>
+      <p class="final-sign" id="finalSign">From your starlight friend</p>
+    </footer>
+
+    <script>
+      /* ===========================
+       * 内容配置区（常改内容都在这里）
+       * 你后续只需要修改 CONFIG
+       * =========================== */
+      const CONFIG = {
+        pageTitle: "梦幻星空生日祝福",
+        heroKicker: "A Sky Made For You",
+        heroTitle: "Happy Birthday",
+        heroSubtitle: "愿这一页夜空，替我说生日快乐。",
+        friendName: "For Lin",
+        scrollHintText: "进入这片夜空 ↓",
+        finalLine: "愿每一个平凡夜晚，都有星光替你温柔。",
+        finalSign: "With love and warm light",
+        blessingParagraphs: [
+          "你值得被认真庆祝，不只是今天，而是每一个你努力生活的时刻。",
+          "愿新的一岁里，你的勇气比过去更笃定，心里的光比从前更明亮。",
+          "如果偶尔感到疲惫，也希望你记得：抬头的时候，总有一片星空在偏向你。",
+          "生日快乐。愿你被温柔托住，也被自由照亮。"
+        ],
+        memories: [
+          {
+            image: "https://picsum.photos/id/1011/900/700",
+            text: "那天晚风很轻，我们把烦恼都交给了夜色。",
+            date: "2024.03"
+          },
+          {
+            image: "https://picsum.photos/id/1015/900/700",
+            text: "一起追过的日落，后来都变成了发光的回忆。",
+            date: "2024.06"
+          },
+          {
+            image: "https://picsum.photos/id/1025/900/700",
+            text: "笑到停不下来的那一刻，像星星突然亮了一整片。",
+            date: "2024.08"
+          },
+          {
+            image: "https://picsum.photos/id/1035/900/700",
+            text: "在陌生城市并肩走过的路，也慢慢成了熟悉坐标。",
+            date: "2024.10"
+          },
+          {
+            image: "https://picsum.photos/id/1043/900/700",
+            text: "那些认真聊天的夜晚，像安静银河一直延伸。",
+            date: "2025.01"
+          },
+          {
+            image: "https://picsum.photos/id/1050/900/700",
+            text: "谢谢你总能把普通的一天，变成值得纪念的光点。",
+            date: "2025.03"
+          }
+        ],
+        wishFragments: [
+          "愿你在自己的轨道里闪闪发光。",
+          "愿你所期待的，都慢慢靠近。",
+          "愿这一岁的你，比星光更明亮。",
+          "愿你永远拥有被偏爱的勇气。",
+          "愿你的努力都被世界温柔看见。",
+          "愿你每一次出发，都能靠近真正想去的远方。"
+        ],
+        letterParagraphs: [
+          "亲爱的你：",
+          "今天把一整片夜空都借来，想认真地对你说一声生日快乐。很多时候，我都觉得你像一颗很安静的星，平时不喧哗，却一直稳定地发着光。",
+          "谢谢你出现在我的生活里。你认真、真诚，也总能在别人低落的时候给出温柔回应。那些看似平常的陪伴，回头看时都很珍贵。",
+          "新的一岁，愿你继续被热爱包围，也继续拥有说走就走的勇气。愿你想做的事有回响，想见的人常相见，想去的远方都能抵达。",
+          "如果某个夜晚你觉得有点累，就把这封信当作一盏小灯。记得你一直很好，也一直值得被世界温柔对待。",
+          "生日快乐。愿你未来的每一年，都比星光更自由、更明亮。"
+        ],
+        eggs: {
+          lightStars: "星空亮度已提升。今晚有更多微光，正在悄悄向你靠近。",
+          makeWish: "愿望已投递。刚刚有一颗流星替你签收了。",
+          openGift: "宇宙礼盒已开启：愿你所爱之事，都如约而至。",
+          lightMoon: "月光已点亮。愿它在你经过的每条路上，留下柔软的光。"
+        },
+        hiddenGiftText:
+          "隐藏祝福：愿你保持天真，也保持锋芒；愿你被爱，也有爱人的底气。"
+      };
+
+      document.title = CONFIG.pageTitle;
+      document.getElementById("heroKicker").textContent = CONFIG.heroKicker;
+      document.getElementById("heroTitle").textContent = CONFIG.heroTitle;
+      document.getElementById("heroSubtitle").textContent = CONFIG.heroSubtitle;
+      document.getElementById("friendName").textContent = CONFIG.friendName;
+      document.getElementById("scrollHint").textContent = CONFIG.scrollHintText;
+      document.getElementById("finalLine").textContent = CONFIG.finalLine;
+      document.getElementById("finalSign").textContent = CONFIG.finalSign;
+
+      const blessingCard = document.getElementById("blessingCard");
+      blessingCard.innerHTML = CONFIG.blessingParagraphs.map((text) => `<p>${text}</p>`).join("");
+
+      const memoryGrid = document.getElementById("memoryGrid");
+      memoryGrid.innerHTML = CONFIG.memories
+        .map(
+          (item) => `
+            <article class="memory-card reveal">
+              <img class="memory-image" src="${item.image}" alt="回忆照片占位图" loading="lazy" />
+              <div class="memory-meta">
+                <p class="memory-title">${item.text}</p>
+                <p class="memory-date">${item.date}</p>
+              </div>
+            </article>
+          `
+        )
+        .join("");
+
+      const wishGrid = document.getElementById("wishGrid");
+      wishGrid.innerHTML = CONFIG.wishFragments
+        .map(
+          (text, idx) => `
+            <article class="wish-note reveal" tabindex="0" role="button" aria-label="星语便签 ${idx + 1}">
+              <p>${text}</p>
+              <small>星语碎片 · ${String(idx + 1).padStart(2, "0")}</small>
+            </article>
+          `
+        )
+        .join("");
+
+      const letterPaper = document.getElementById("letterPaper");
+      letterPaper.innerHTML = CONFIG.letterParagraphs.map((p) => `<p>${p}</p>`).join("");
+
+      const giftHidden = document.getElementById("giftHidden");
+      giftHidden.textContent = CONFIG.hiddenGiftText;
+
+      function createStars(layerId, count, minSize, maxSize, opacityRange, speedRange) {
+        const layer = document.getElementById(layerId);
+        const fragment = document.createDocumentFragment();
+        for (let i = 0; i < count; i += 1) {
+          const star = document.createElement("span");
+          star.className = "star";
+          const size = (Math.random() * (maxSize - minSize) + minSize).toFixed(2);
+          const top = (Math.random() * 100).toFixed(2);
+          const left = (Math.random() * 100).toFixed(2);
+          const opacity = (Math.random() * (opacityRange[1] - opacityRange[0]) + opacityRange[0]).toFixed(2);
+          const duration = (Math.random() * (speedRange[1] - speedRange[0]) + speedRange[0]).toFixed(2);
+          const delay = (Math.random() * 7).toFixed(2);
+
+          star.style.width = `${size}px`;
+          star.style.height = `${size}px`;
+          star.style.top = `${top}%`;
+          star.style.left = `${left}%`;
+          star.style.opacity = opacity;
+          star.style.animationDuration = `${duration}s`;
+          star.style.animationDelay = `${delay}s`;
+          fragment.appendChild(star);
+        }
+        layer.appendChild(fragment);
+      }
+
+      function createDustParticles(amount = 34) {
+        const sky = document.querySelector(".sky");
+        for (let i = 0; i < amount; i += 1) {
+          const dot = document.createElement("span");
+          dot.className = "floating-dust";
+          dot.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+          dot.style.top = `${(Math.random() * 100).toFixed(2)}%`;
+          dot.style.animationDelay = `${(Math.random() * 10).toFixed(2)}s`;
+          dot.style.animationDuration = `${(12 + Math.random() * 16).toFixed(2)}s`;
+          sky.appendChild(dot);
+        }
+      }
+
+      createStars("starLayerBack", 210, 0.7, 1.8, [0.08, 0.45], [5.6, 10.8]);
+      createStars("starLayerMid", 130, 1.1, 2.6, [0.2, 0.75], [4.4, 9]);
+      createStars("starLayerFront", 62, 1.6, 3.7, [0.34, 0.96], [3.8, 7.4]);
+      createDustParticles();
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+      );
+
+      document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+      const parallaxTargets = document.querySelectorAll("[data-parallax]");
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!prefersReduced) {
+        window.addEventListener("mousemove", (event) => {
+          const { innerWidth, innerHeight } = window;
+          const offsetX = event.clientX / innerWidth - 0.5;
+          const offsetY = event.clientY / innerHeight - 0.5;
+          parallaxTargets.forEach((el) => {
+            const depth = Number(el.getAttribute("data-parallax")) || 10;
+            const x = (offsetX * depth).toFixed(2);
+            const y = (offsetY * depth).toFixed(2);
+            el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+          });
+        });
+      }
+
+      document.getElementById("scrollHint").addEventListener("click", () => {
+        const nextSection = document.querySelector("main section");
+        nextSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      const letterShell = document.getElementById("letterShell");
+      const toggleLetterBtn = document.getElementById("toggleLetterBtn");
+      toggleLetterBtn.addEventListener("click", () => {
+        const isOpen = letterShell.classList.toggle("open");
+        toggleLetterBtn.textContent = isOpen ? "收起信件" : "展开信件";
+      });
+
+      document.querySelectorAll(".wish-note").forEach((note) => {
+        note.addEventListener("click", () => note.classList.toggle("active"));
+        note.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            note.classList.toggle("active");
+          }
+        });
+      });
+
+      function spawnMeteor() {
+        const meteor = document.createElement("span");
+        meteor.className = "meteor";
+        meteor.style.top = `${(8 + Math.random() * 28).toFixed(2)}vh`;
+        meteor.style.right = `${(8 + Math.random() * 48).toFixed(2)}vw`;
+        document.body.appendChild(meteor);
+        window.setTimeout(() => meteor.remove(), 1600);
+      }
+
+      function scheduleAmbientMeteor() {
+        if (prefersReduced) return;
+        const next = 9000 + Math.random() * 15000;
+        window.setTimeout(() => {
+          spawnMeteor();
+          scheduleAmbientMeteor();
+        }, next);
+      }
+
+      scheduleAmbientMeteor();
+
+      const eggFeedback = document.getElementById("eggFeedback");
+      document.querySelectorAll(".egg-btn").forEach((button) => {
+        button.addEventListener("click", () => {
+          const action = button.dataset.egg;
+          if (action === "lightStars") {
+            document.body.classList.toggle("stars-amplified");
+          } else if (action === "makeWish") {
+            spawnMeteor();
+          } else if (action === "openGift") {
+            giftHidden.classList.toggle("show");
+          } else if (action === "lightMoon") {
+            document.body.classList.toggle("moonlit");
+          }
+          eggFeedback.textContent = CONFIG.eggs[action] || "一颗星星正在回应你。";
+        });
+      });
+    </script>
+  </body>
+</html>

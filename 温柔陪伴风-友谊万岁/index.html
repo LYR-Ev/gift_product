@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>谢谢你一直都在 | 友谊礼物网页</title>
+  <style>
+    :root {
+      --bg: #f6f2eb;
+      --bg-soft: #eef2f4;
+      --paper: rgba(255, 252, 247, 0.76);
+      --paper-strong: rgba(255, 250, 244, 0.92);
+      --glass: rgba(255, 255, 255, 0.52);
+      --line: rgba(120, 122, 128, 0.16);
+      --line-strong: rgba(126, 128, 136, 0.28);
+      --text: #4e555d;
+      --text-soft: #6d747c;
+      --title: #2f3c46;
+      --title-soft: rgba(47, 60, 70, 0.76);
+      --accent: #8da9b2;
+      --accent-2: #b0bfa8;
+      --accent-3: #d7b7ae;
+      --gold: #bda98a;
+      --shadow: 0 24px 60px rgba(95, 102, 111, 0.12);
+      --shadow-soft: 0 18px 38px rgba(110, 114, 124, 0.08);
+      --shadow-elevated: 0 36px 90px rgba(91, 98, 109, 0.16);
+      --glow-soft: 0 0 0 1px rgba(255, 255, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+      --radius-xl: 36px;
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-sm: 14px;
+      --container: min(1160px, calc(100vw - 40px));
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --section-gap: clamp(92px, 12vw, 144px);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 14% 8%, rgba(255, 255, 255, 0.96), transparent 28%),
+        radial-gradient(circle at 82% 16%, rgba(210, 226, 230, 0.5), transparent 24%),
+        radial-gradient(circle at 62% 74%, rgba(221, 210, 200, 0.34), transparent 24%),
+        radial-gradient(circle at 30% 100%, rgba(220, 228, 223, 0.2), transparent 22%),
+        linear-gradient(180deg, #fbf7f2 0%, #f2f3f5 28%, #fbf7f2 58%, #eef1f4 100%);
+      overflow-x: hidden;
+      min-height: 100vh;
+      letter-spacing: 0.015em;
+      text-rendering: optimizeLegibility;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    body::before {
+      opacity: 0.18;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.56) 0.9px, transparent 0.9px),
+        linear-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.24) 1px, transparent 1px);
+      background-size: 18px 18px, 40px 40px, 40px 40px;
+      mask-image: radial-gradient(circle at center, black 44%, transparent 100%);
+    }
+
+    body::after {
+      z-index: -1;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.66), transparent 16%),
+        radial-gradient(circle at 85% 28%, rgba(255, 255, 255, 0.44), transparent 14%),
+        radial-gradient(circle at 70% 75%, rgba(234, 224, 215, 0.36), transparent 22%);
+      filter: blur(46px);
+    }
+
+    a,
+    button {
+      font: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .page-shell {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(20px);
+      opacity: 0.26;
+      pointer-events: none;
+      z-index: -1;
+      animation: drift 20s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb.orb-a {
+      width: 240px;
+      height: 240px;
+      top: 12%;
+      left: -60px;
+      background: rgba(209, 225, 230, 0.82);
+    }
+
+    .ambient-orb.orb-b {
+      width: 190px;
+      height: 190px;
+      top: 52%;
+      right: -40px;
+      animation-duration: 24s;
+      background: rgba(227, 212, 208, 0.72);
+    }
+
+    .ambient-orb.orb-c {
+      width: 170px;
+      height: 170px;
+      bottom: 7%;
+      left: 14%;
+      animation-duration: 28s;
+      background: rgba(219, 227, 214, 0.7);
+    }
+
+    .section {
+      width: var(--container);
+      margin: 0 auto;
+      padding: 0 0 var(--section-gap);
+    }
+
+    .section-head {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 40px;
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--gold);
+      font-size: 0.78rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      margin: 0;
+      color: var(--title);
+      font-size: clamp(2rem, 4vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: 0.015em;
+      font-weight: 650;
+      text-wrap: balance;
+    }
+
+    .section-desc {
+      margin: 0;
+      max-width: 60ch;
+      font-size: 1rem;
+      line-height: 2;
+      color: var(--text-soft);
+    }
+
+    .hero {
+      min-height: 100vh;
+      width: var(--container);
+      margin: 0 auto;
+      padding: 30px 0 62px;
+      display: grid;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-card {
+      position: relative;
+      min-height: calc(100vh - 80px);
+      border-radius: 48px;
+      overflow: hidden;
+      padding: clamp(30px, 4.4vw, 52px);
+      background:
+        linear-gradient(135deg, rgba(255, 253, 249, 0.88), rgba(244, 247, 249, 0.6)),
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.95), transparent 33%),
+        radial-gradient(circle at 84% 20%, rgba(210, 226, 230, 0.24), transparent 22%),
+        linear-gradient(180deg, rgba(232, 238, 241, 0.5), rgba(246, 240, 236, 0.22));
+      border: 1px solid rgba(255, 255, 255, 0.74);
+      box-shadow:
+        var(--shadow-elevated),
+        inset 0 1px 0 rgba(255, 255, 255, 0.76),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(24px) saturate(108%);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      isolation: isolate;
+    }
+
+    .hero-card::before,
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .hero-card::before {
+      width: 520px;
+      height: 520px;
+      top: -220px;
+      right: -100px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.94), transparent 68%);
+      opacity: 0.92;
+      animation: breathe 7s ease-in-out infinite;
+    }
+
+    .hero-card::after {
+      width: 440px;
+      height: 440px;
+      bottom: -220px;
+      left: -110px;
+      background: radial-gradient(circle, rgba(215, 229, 232, 0.62), transparent 68%);
+      opacity: 0.84;
+      animation: breathe 9s ease-in-out infinite reverse;
+    }
+
+    .hero-card > *:not(.hero-particles) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: clamp(20px, 4vh, 40px);
+    }
+
+    .brand-chip,
+    .date-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(145, 151, 160, 0.16);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.36));
+      color: var(--text-soft);
+      font-size: 0.84rem;
+      letter-spacing: 0.12em;
+      backdrop-filter: blur(10px);
+      box-shadow: var(--glow-soft);
+    }
+
+    .brand-chip::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #d2bd9f, #a7c4cd);
+      box-shadow: 0 0 0 6px rgba(210, 226, 230, 0.2);
+    }
+
+    .hero-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.75fr);
+      align-items: end;
+      gap: clamp(30px, 4vw, 54px);
+      position: relative;
+    }
+
+    .hero-main::before {
+      content: "";
+      position: absolute;
+      right: min(5%, 40px);
+      top: -6%;
+      width: min(36vw, 390px);
+      height: min(36vw, 390px);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, rgba(255, 255, 255, 0.32), transparent 54%),
+        radial-gradient(circle, rgba(197, 214, 219, 0.18), transparent 68%);
+      filter: blur(10px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-copy {
+      align-self: center;
+      max-width: 760px;
+      position: relative;
+      padding: clamp(20px, 3vw, 34px) 0;
+    }
+
+    .hero-copy::before {
+      content: "";
+      position: absolute;
+      left: -34px;
+      top: 10px;
+      width: clamp(120px, 14vw, 180px);
+      height: 1px;
+      background: linear-gradient(90deg, rgba(189, 169, 138, 0.46), rgba(189, 169, 138, 0));
+      opacity: 0.85;
+    }
+
+    .kicker {
+      margin: 0 0 22px;
+      color: var(--gold);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.34em;
+    }
+
+    .hero-title {
+      margin: 0;
+      color: var(--title);
+      font-size: clamp(3.35rem, 8vw, 6.4rem);
+      line-height: 0.94;
+      letter-spacing: 0.015em;
+      font-weight: 650;
+      text-wrap: balance;
+      text-shadow: 0 10px 36px rgba(255, 255, 255, 0.3);
+    }
+
+    .hero-title .soft-line {
+      display: block;
+      font-size: clamp(1.45rem, 3vw, 2.25rem);
+      line-height: 1.4;
+      color: var(--title-soft);
+      font-weight: 500;
+      margin-top: 22px;
+      max-width: 14ch;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-meta {
+      margin-top: 34px;
+      display: grid;
+      gap: 16px;
+      max-width: 560px;
+    }
+
+    .hero-for {
+      margin: 0;
+      color: var(--title);
+      font-size: 1rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.94;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      font-size: 1.06rem;
+      line-height: 2;
+      color: var(--text-soft);
+      max-width: 36ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 38px;
+    }
+
+    .button {
+      position: relative;
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 15px 24px;
+      letter-spacing: 0.03em;
+      transition:
+        transform 0.48s var(--ease),
+        box-shadow 0.48s var(--ease),
+        background 0.4s ease,
+        border-color 0.4s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+    }
+
+    .button:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(157, 181, 188, 0.22);
+    }
+
+    .button-primary {
+      color: #fdfcf9;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 38%),
+        linear-gradient(135deg, #8faab4, #a8bbad);
+      box-shadow:
+        0 18px 40px rgba(145, 168, 176, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .button-secondary {
+      color: var(--title);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.46));
+      border: 1px solid rgba(140, 146, 154, 0.16);
+      box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .hero-side {
+      align-self: stretch;
+      display: grid;
+      gap: 20px;
+    }
+
+    .cover-note,
+    .cover-mini {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.4));
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+    }
+
+    .cover-note {
+      padding: 28px;
+      min-height: 292px;
+      display: grid;
+      align-content: space-between;
+    }
+
+    .cover-note::before,
+    .cover-mini::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.56), transparent 55%),
+        linear-gradient(180deg, transparent, rgba(242, 236, 229, 0.22));
+      pointer-events: none;
+    }
+
+    .cover-note::after,
+    .cover-mini::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(170, 174, 181, 0.12);
+      pointer-events: none;
+    }
+
+    .cover-note small,
+    .cover-mini small {
+      position: relative;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(78, 85, 93, 0.6);
+    }
+
+    .cover-note p,
+    .cover-mini p {
+      position: relative;
+      margin: 0;
+      line-height: 1.95;
+      color: var(--title);
+    }
+
+    .cover-mini {
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .hero-scroll {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: rgba(79, 86, 94, 0.76);
+      font-size: 0.92rem;
+      padding-top: 18px;
+      border-top: 1px solid rgba(140, 146, 154, 0.12);
+    }
+
+    .scroll-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .scroll-line {
+      width: 72px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(121, 131, 140, 0.14), rgba(121, 131, 140, 0.62), rgba(121, 131, 140, 0.14));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-line::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+      animation: shimmer 2.8s linear infinite;
+    }
+
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0));
+      filter: blur(0.2px);
+      opacity: 0;
+      animation: floatParticle linear infinite;
+    }
+
+    .message-card {
+      position: relative;
+      border-radius: 36px;
+      padding: clamp(30px, 4vw, 48px);
+      background:
+        linear-gradient(180deg, rgba(255, 253, 250, 0.92), rgba(247, 249, 250, 0.76)),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.58), transparent 54%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        var(--shadow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.82),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.68fr);
+      gap: 30px;
+      transition: transform 0.65s var(--ease), box-shadow 0.65s var(--ease), border-color 0.45s ease;
+    }
+
+    .message-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 34px 74px rgba(102, 108, 118, 0.18);
+      border-color: rgba(255, 255, 255, 0.84);
+    }
+
+    .message-card::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border-radius: 28px;
+      border: 1px solid rgba(180, 178, 174, 0.14);
+      pointer-events: none;
+    }
+
+    .message-card::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      top: -100px;
+      right: -54px;
+      background: radial-gradient(circle, rgba(214, 227, 231, 0.46), transparent 68%);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .message-body {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 22px;
+    }
+
+    .message-sign {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-soft);
+      font-size: 0.94rem;
+    }
+
+    .message-sign::before {
+      content: "";
+      width: 36px;
+      height: 1px;
+      background: rgba(135, 141, 149, 0.3);
+    }
+
+    .message-aside {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 18px;
+      align-content: center;
+    }
+
+    .badge-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .soft-badge {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(140, 146, 154, 0.16);
+      color: var(--text-soft);
+      font-size: 0.84rem;
+      letter-spacing: 0.07em;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+    }
+
+    .aside-quote {
+      margin: 0;
+      color: var(--title);
+      font-size: 1rem;
+      line-height: 1.95;
+      padding: 20px 22px;
+      border-radius: 24px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.38));
+      border: 1px solid rgba(140, 146, 154, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.84);
+    }
+
+    .memories-layout {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .memory-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 280px;
+      border-radius: 30px;
+      padding: 22px;
+      display: flex;
+      align-items: flex-end;
+      border: 1px solid rgba(255, 255, 255, 0.56);
+      box-shadow:
+        0 24px 52px rgba(92, 100, 109, 0.13),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      transition: transform 0.65s var(--ease), box-shadow 0.65s var(--ease), border-color 0.45s ease;
+      background:
+        linear-gradient(180deg, rgba(64, 74, 84, 0.02), rgba(44, 48, 56, 0.5)),
+        var(--memory-bg, linear-gradient(135deg, #d9e4e8, #f1e8e0));
+      background-size: cover;
+      background-position: center;
+      isolation: isolate;
+    }
+
+    .memory-card:hover {
+      transform: translateY(-9px) scale(1.012);
+      box-shadow: 0 34px 74px rgba(94, 100, 110, 0.2);
+      border-color: rgba(188, 194, 202, 0.42);
+    }
+
+    .memory-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(25, 30, 36, 0.5)),
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.24), transparent 40%);
+      transition: opacity 0.5s ease;
+      z-index: 0;
+    }
+
+    .memory-card:hover::before {
+      opacity: 0.88;
+    }
+
+    .memory-card::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .memory-card:nth-child(1) { grid-column: span 7; min-height: 420px; }
+    .memory-card:nth-child(2) { grid-column: span 5; }
+    .memory-card:nth-child(3) { grid-column: span 4; }
+    .memory-card:nth-child(4) { grid-column: span 4; }
+    .memory-card:nth-child(5) { grid-column: span 4; }
+    .memory-card:nth-child(6) { grid-column: span 6; min-height: 330px; }
+    .memory-card:nth-child(7) { grid-column: span 6; min-height: 330px; }
+
+    .memory-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .memory-tag {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(12px);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.4s ease, background 0.35s ease, box-shadow 0.35s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .memory-tag:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.24);
+      box-shadow: 0 10px 22px rgba(24, 28, 32, 0.12);
+    }
+
+    .memory-title {
+      margin: 0;
+      color: #fffdf9;
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+      line-height: 1.28;
+      font-weight: 620;
+      text-shadow: 0 8px 26px rgba(22, 27, 32, 0.22);
+    }
+
+    .memory-text {
+      margin: 0;
+      color: rgba(255, 250, 244, 0.84);
+      line-height: 1.9;
+      max-width: 34ch;
+      transform: translateY(6px);
+      opacity: 0.88;
+      transition: transform 0.5s var(--ease), opacity 0.5s ease;
+    }
+
+    .memory-card:hover .memory-text {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .timeline-shell {
+      position: relative;
+      padding: 18px 0 10px;
+    }
+
+    .timeline-line {
+      position: absolute;
+      left: calc(50% - 1px);
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(190, 196, 202, 0.06), rgba(160, 172, 179, 0.56), rgba(190, 196, 202, 0.06));
+      box-shadow: 0 0 24px rgba(160, 172, 179, 0.18);
+    }
+
+    .timeline-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 120px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .timeline-card {
+      position: relative;
+      border-radius: 26px;
+      padding: 26px 24px 22px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.44));
+      border: 1px solid rgba(255, 255, 255, 0.64);
+      box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      transition: transform 0.55s var(--ease), box-shadow 0.55s var(--ease), border-color 0.4s ease;
+    }
+
+    .timeline-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 28px 56px rgba(101, 109, 118, 0.16);
+      border-color: rgba(255, 255, 255, 0.8);
+    }
+
+    .timeline-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(172, 176, 182, 0.1);
+      pointer-events: none;
+    }
+
+    .timeline-item:nth-child(even) .timeline-card:first-child {
+      grid-column: 3;
+    }
+
+    .timeline-item:nth-child(even) .timeline-empty {
+      grid-column: 1;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-card:first-child {
+      grid-column: 1;
+    }
+
+    .timeline-anchor {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 100%;
+      z-index: 1;
+    }
+
+    .timeline-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #d5c2a2, #93aeb8);
+      box-shadow:
+        0 0 0 10px rgba(255, 255, 255, 0.48),
+        0 0 0 24px rgba(255, 255, 255, 0.14),
+        0 8px 22px rgba(141, 169, 178, 0.22);
+    }
+
+    .timeline-date {
+      margin-top: 12px;
+      display: inline-flex;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--text-soft);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+    }
+
+    .timeline-title {
+      margin: 0 0 10px;
+      color: var(--title);
+      font-size: 1.2rem;
+      font-weight: 620;
+    }
+
+    .timeline-text {
+      margin: 0;
+      color: var(--text-soft);
+      line-height: 1.92;
+    }
+
+    .praise-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .praise-card {
+      position: relative;
+      padding: 24px 22px;
+      min-height: 220px;
+      border-radius: 26px;
+      background:
+        linear-gradient(180deg, rgba(255, 252, 248, 0.92), rgba(245, 248, 249, 0.76));
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.58s var(--ease), box-shadow 0.58s var(--ease), border-color 0.35s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .praise-card:hover,
+    .praise-card.is-open {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 54px rgba(102, 110, 120, 0.16);
+      border-color: rgba(182, 188, 196, 0.35);
+    }
+
+    .praise-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.42), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(210, 225, 229, 0.3), transparent 34%);
+      pointer-events: none;
+    }
+
+    .praise-index,
+    .praise-label,
+    .praise-main,
+    .praise-hidden {
+      position: relative;
+      z-index: 1;
+    }
+
+    .praise-index {
+      color: var(--gold);
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .praise-main,
+    .praise-hidden {
+      margin: 16px 0 0;
+      line-height: 1.92;
+      font-size: 1rem;
+    }
+
+    .praise-main {
+      color: var(--title);
+    }
+
+    .praise-hidden {
+      color: var(--text-soft);
+      max-height: 0;
+      overflow: hidden;
+      margin-top: 0;
+      transition: max-height 0.45s var(--ease), margin-top 0.45s var(--ease), opacity 0.4s ease;
+      opacity: 0;
+    }
+
+    .praise-card.is-open .praise-hidden {
+      max-height: 140px;
+      margin-top: 16px;
+      opacity: 1;
+    }
+
+    .praise-label {
+      position: absolute;
+      right: 18px;
+      bottom: 16px;
+      font-size: 0.8rem;
+      color: rgba(111, 117, 125, 0.68);
+    }
+
+    .letter-shell {
+      position: relative;
+      border-radius: 38px;
+      padding: clamp(22px, 3vw, 32px);
+      background:
+        linear-gradient(180deg, rgba(255, 252, 248, 0.95), rgba(244, 247, 249, 0.82));
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow:
+        var(--shadow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .letter-shell::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 30px;
+      border: 1px solid rgba(169, 170, 174, 0.14);
+      pointer-events: none;
+    }
+
+    .letter-shell::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(189, 169, 138, 0.03), transparent 12%, transparent 88%, rgba(141, 169, 178, 0.04)),
+        repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0 2px, transparent 2px 6px);
+      pointer-events: none;
+      opacity: 0.64;
+    }
+
+    .letter-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      padding: 12px 10px 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-soft);
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+    }
+
+    .letter-date::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: rgba(128, 135, 143, 0.32);
+    }
+
+    .letter-toggle {
+      min-width: 184px;
+    }
+
+    .letter-preview,
+    .letter-content {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .letter-preview {
+      display: grid;
+      gap: 12px;
+      padding: 16px 10px 10px;
+    }
+
+    .letter-preview p {
+      margin: 0;
+      color: var(--text-soft);
+      line-height: 2;
+    }
+
+    .letter-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.9s var(--ease);
+    }
+
+    .letter-panel-inner {
+      overflow: hidden;
+    }
+
+    .letter-shell.is-open .letter-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .letter-content {
+      display: grid;
+      gap: 16px;
+      padding: 24px 10px 16px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.65s ease, transform 0.65s var(--ease);
+    }
+
+    .letter-shell.is-open .letter-content {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.2s;
+    }
+
+    .letter-content p {
+      margin: 0;
+      line-height: 2.06;
+      color: var(--title);
+    }
+
+    .letter-sign {
+      margin-top: 6px;
+      display: grid;
+      gap: 6px;
+      justify-items: end;
+      color: var(--text-soft);
+    }
+
+    .egg-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .egg-card {
+      position: relative;
+      padding: 24px 22px;
+      border-radius: 26px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.64), rgba(255, 255, 255, 0.42));
+      border: 1px solid rgba(255, 255, 255, 0.64);
+      box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      cursor: pointer;
+      transition: transform 0.52s var(--ease), box-shadow 0.52s var(--ease), border-color 0.35s ease;
+      overflow: hidden;
+    }
+
+    .egg-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 28px 52px rgba(101, 109, 118, 0.16);
+      border-color: rgba(255, 255, 255, 0.82);
+    }
+
+    .egg-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top right, rgba(210, 226, 230, 0.26), transparent 34%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.3), transparent 65%);
+      pointer-events: none;
+    }
+
+    .egg-meta,
+    .egg-title {
+      position: relative;
+      z-index: 1;
+    }
+
+    .egg-meta {
+      margin: 0 0 14px;
+      color: var(--gold);
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .egg-title {
+      margin: 0;
+      color: var(--title);
+      line-height: 1.9;
+      font-size: 1rem;
+    }
+
+    .keepsake-footer {
+      width: min(980px, calc(100vw - 40px));
+      margin: 0 auto 32px;
+      padding: 56px 26px 76px;
+      text-align: center;
+      position: relative;
+    }
+
+    .keepsake-footer::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 0;
+      width: min(720px, 72vw);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(128, 135, 143, 0.32), transparent);
+    }
+
+    .footer-line {
+      margin: 0 auto 22px;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, rgba(255, 255, 255, 0.9), rgba(222, 232, 235, 0.24) 56%, transparent 75%);
+      filter: blur(0.3px);
+      animation: breathe 6s ease-in-out infinite;
+    }
+
+    .footer-title {
+      margin: 0 0 14px;
+      color: var(--title);
+      font-size: clamp(1.7rem, 3.4vw, 2.7rem);
+      line-height: 1.3;
+      font-weight: 620;
+      text-wrap: balance;
+    }
+
+    .footer-text,
+    .footer-sign {
+      margin: 0;
+      color: var(--text-soft);
+      line-height: 1.95;
+    }
+
+    .footer-sign {
+      margin-top: 16px;
+      font-size: 0.92rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(18px);
+      min-width: min(92vw, 460px);
+      max-width: min(92vw, 520px);
+      padding: 16px 20px;
+      border-radius: 20px;
+      background:
+        linear-gradient(180deg, rgba(49, 56, 64, 0.88), rgba(39, 46, 53, 0.84));
+      color: rgba(255, 252, 248, 0.96);
+      box-shadow: 0 20px 40px rgba(39, 46, 53, 0.25);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s var(--ease);
+      z-index: 30;
+      line-height: 1.85;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .light-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at center, rgba(255, 255, 255, 0.28), transparent 38%),
+        radial-gradient(circle at 50% 36%, rgba(229, 237, 240, 0.44), transparent 24%);
+      opacity: 0;
+      transition: opacity 1s ease;
+      z-index: 10;
+      mix-blend-mode: screen;
+    }
+
+    .light-overlay.active {
+      opacity: 1;
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(32px) scale(0.985);
+      filter: blur(14px);
+      transition: opacity 1s var(--ease), transform 1s var(--ease), filter 1s ease;
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    @keyframes drift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(18px, -24px, 0) scale(1.06); }
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); opacity: 0.82; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(120%); }
+    }
+
+    @keyframes floatParticle {
+      0% {
+        transform: translate3d(0, 24px, 0) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.58;
+      }
+      85% {
+        opacity: 0.2;
+      }
+      100% {
+        transform: translate3d(var(--x-shift), calc(-1 * var(--travel)), 0) scale(1.12);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .hero-main,
+      .message-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-main::before {
+        right: auto;
+        left: 48%;
+        top: -2%;
+      }
+
+      .memories-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .memory-card,
+      .memory-card:nth-child(n) {
+        grid-column: span 1;
+        min-height: 320px;
+      }
+
+      .praise-grid,
+      .egg-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .timeline-item {
+        grid-template-columns: 90px 1fr;
+      }
+
+      .timeline-line {
+        left: 44px;
+      }
+
+      .timeline-item .timeline-card:first-child,
+      .timeline-item:nth-child(even) .timeline-card:first-child {
+        grid-column: 2;
+      }
+
+      .timeline-anchor {
+        grid-column: 1;
+        justify-items: center;
+      }
+
+      .timeline-empty {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --container: min(100vw - 24px, 100vw - 24px);
+        --section-gap: 76px;
+      }
+
+      body {
+        font-size: 15px;
+      }
+
+      .hero {
+        padding-top: 14px;
+        padding-bottom: 34px;
+      }
+
+      .hero-card {
+        min-height: auto;
+        padding: 22px 18px;
+        border-radius: 32px;
+      }
+
+      .hero-top {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 18px;
+      }
+
+      .hero-title {
+        font-size: clamp(2.65rem, 12.5vw, 4.1rem);
+        line-height: 0.98;
+      }
+
+      .hero-title .soft-line {
+        max-width: 100%;
+        font-size: 1.12rem;
+        margin-top: 16px;
+      }
+
+      .hero-copy {
+        padding: 8px 0 0;
+      }
+
+      .hero-copy::before {
+        left: 0;
+        width: 96px;
+      }
+
+      .hero-meta {
+        margin-top: 24px;
+        gap: 12px;
+      }
+
+      .hero-subtitle {
+        max-width: 100%;
+        font-size: 1rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        margin-top: 28px;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .cover-note {
+        min-height: 220px;
+        padding: 22px;
+      }
+
+      .cover-mini {
+        padding: 18px;
+      }
+
+      .section-head {
+        margin-bottom: 26px;
+      }
+
+      .section-title {
+        font-size: clamp(1.8rem, 7vw, 2.45rem);
+      }
+
+      .message-card,
+      .letter-shell {
+        border-radius: 28px;
+      }
+
+      .memories-layout,
+      .praise-grid,
+      .egg-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .memory-card,
+      .memory-card:nth-child(n) {
+        min-height: 300px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 66px 1fr;
+        gap: 12px;
+      }
+
+      .timeline-line {
+        left: 32px;
+      }
+
+      .timeline-card {
+        padding: 20px;
+      }
+
+      .letter-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .letter-toggle {
+        width: 100%;
+      }
+
+      .hero-scroll {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .footer-title {
+        font-size: 1.68rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+
+      [data-reveal] {
+        opacity: 1;
+        transform: none;
+        filter: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="ambient-orb orb-a"></div>
+    <div class="ambient-orb orb-b"></div>
+    <div class="ambient-orb orb-c"></div>
+    <div class="light-overlay" id="lightOverlay" aria-hidden="true"></div>
+
+    <header class="hero">
+      <section class="hero-card" data-reveal>
+        <div class="hero-particles" id="heroParticles" aria-hidden="true"></div>
+
+        <div class="hero-top">
+          <div class="brand-chip">A friendship keepsake</div>
+          <div class="date-chip" id="heroDate">Spring Notes</div>
+        </div>
+
+        <div class="hero-main">
+          <div class="hero-copy">
+            <p class="kicker" id="heroKicker">For the one who makes ordinary days softer</p>
+            <h1 class="hero-title" id="heroTitle">
+              Thank you
+              <span class="soft-line" id="heroSoftLine">for always being here.</span>
+            </h1>
+
+            <div class="hero-meta">
+              <p class="hero-for" id="heroFor">For Aster</p>
+              <p class="hero-subtitle" id="heroSubtitle">
+                不是为了某个节日，只是想认真把“谢谢你一直在”做成一页礼物送给你。
+              </p>
+            </div>
+
+            <div class="hero-actions">
+              <button class="button button-primary" id="openBlessing" type="button">打开这份友谊</button>
+              <button class="button button-secondary" id="jumpLetter" type="button">读到最后一页</button>
+            </div>
+          </div>
+
+          <aside class="hero-side">
+            <article class="cover-note">
+              <small>Quiet keepsake</small>
+              <p id="coverNote">
+                有些关系并不喧闹，却会在很多普通时刻里，悄悄把日子变得更柔软一点。
+              </p>
+            </article>
+
+            <article class="cover-mini">
+              <div>
+                <small>收藏关键词</small>
+                <p id="coverMini">陪伴、轻松、放心、被理解、一起慢慢变重要。</p>
+              </div>
+            </article>
+          </aside>
+        </div>
+
+        <div class="hero-scroll">
+          <div class="scroll-indicator">
+            <span class="scroll-line"></span>
+            <span>向下翻，看这份认真整理好的友谊小画册</span>
+          </div>
+          <span id="scrollBlessing">Some friendships deserve their own page.</span>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="section" id="card">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Main Card</p>
+          <h2 class="section-title">有些话不想随便说，所以想认真写给你。</h2>
+          <p class="section-desc">
+            这一页不是给“谁都可以”的泛泛表达，而是留给那个让我觉得，相处原来可以这么轻松、安心、自然的人。
+          </p>
+        </div>
+
+        <article class="message-card" data-reveal>
+          <div class="message-body" id="mainCardText"></div>
+          <aside class="message-aside">
+            <div class="badge-stack" id="mainCardBadges"></div>
+            <p class="aside-quote" id="mainCardAside">
+              有些陪伴太习惯了，反而更值得被记住。
+            </p>
+            <div class="message-sign" id="mainCardSign">留给你的一张友情卡片</div>
+          </aside>
+        </article>
+      </section>
+
+      <section class="section" id="memories">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Collected Days</p>
+          <h2 class="section-title">原来那些很普通的日子，拼在一起会这么值得珍藏。</h2>
+          <p class="section-desc">
+            不是为了展示“我们有多热闹”，而是想认真把那些看似平常、其实很有分量的相处时刻收好。
+          </p>
+        </div>
+
+        <div class="memories-layout" id="memoryGrid"></div>
+      </section>
+
+      <section class="section" id="timeline">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Timeline</p>
+          <h2 class="section-title">有些关系不是突然重要的，是很多很多普通日子慢慢堆出来的。</h2>
+          <p class="section-desc">
+            从“只是认识”到“变成会放在心上的人”，中间没有盛大的转场，只有一点一点累积出来的信任和默契。
+          </p>
+        </div>
+
+        <div class="timeline-shell" data-reveal>
+          <div class="timeline-line" aria-hidden="true"></div>
+          <div class="timeline-grid" id="timelineGrid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="praise">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Little Notes</p>
+          <h2 class="section-title">有些平时说不出口的话，想一张一张写给你。</h2>
+          <p class="section-desc">
+            每一张都像一枚被收藏起来的小卡片，不夸张，也不热烈，只是很真诚地在夸你、谢谢你、记得你。
+          </p>
+        </div>
+
+        <div class="praise-grid" id="praiseGrid"></div>
+      </section>
+
+      <section class="section" id="letter">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">A Letter</p>
+          <h2 class="section-title">最后这一页，想认真告诉你：谢谢你在我的生活里。</h2>
+          <p class="section-desc">
+            不是一句“我们关系很好”就能概括完的心情，所以把它留在这里，像一封会被保留下来的信。
+          </p>
+        </div>
+
+        <article class="letter-shell" id="letterShell" data-reveal>
+          <div class="letter-head">
+            <div class="letter-date" id="letterDate">写于一段很普通、但我很珍惜的日子里</div>
+            <button class="button button-primary letter-toggle" id="toggleLetter" type="button">展开这封长信</button>
+          </div>
+
+          <div class="letter-preview" id="letterPreview"></div>
+
+          <div class="letter-panel">
+            <div class="letter-panel-inner">
+              <div class="letter-content" id="letterContent"></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" id="eggs">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Small Surprises</p>
+          <h2 class="section-title">留一点点发现感，让这页更像一份真正送出去的礼物。</h2>
+          <p class="section-desc">
+            彩蛋不是为了热闹，而是想让“被认真做给你”这件事，再多一点细节上的温柔回应。
+          </p>
+        </div>
+
+        <div class="egg-grid" id="eggGrid"></div>
+      </section>
+    </main>
+
+    <footer class="keepsake-footer" data-reveal>
+      <div class="footer-line"></div>
+      <h2 class="footer-title" id="footerTitle">愿以后还有很多很多普通、但很好的一起。</h2>
+      <p class="footer-text" id="footerText">
+        不是因为某个节日才想起你，而是因为你本来就很值得被认真记住。
+      </p>
+      <p class="footer-sign" id="footerSign">With love, always in a soft corner of my heart</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /*
+      ================================
+      内容配置区：这里是后续最常修改的内容
+      ================================
+      你可以优先改这里：
+      - 名字 / 昵称
+      - 首页标题与副标题
+      - 主友情文案
+      - 回忆卡片的标题 / 图片 / 描述
+      - 时间线
+      - 夸夸卡
+      - 长信内容
+      - 彩蛋文字
+    */
+    const pageConfig = {
+      meta: {
+        pageTitle: "谢谢你一直都在 | 友谊礼物网页",
+        heroDate: "Spring Notes / 2026",
+        heroKicker: "For the one who makes ordinary days softer",
+        heroTitleMain: "Thank you",
+        heroTitleSoft: "for always being here.",
+        heroFor: "For Aster",
+        heroSubtitle: "不是为了某个节日，只是想认真把“谢谢你一直在”做成一页礼物送给你。",
+        coverNote: "有些关系并不喧闹，却会在很多普通时刻里，悄悄把日子变得更柔软一点。",
+        coverMini: "陪伴、轻松、放心、被理解、一起慢慢变重要。",
+        scrollBlessing: "Some friendships deserve their own page."
+      },
+      mainCard: {
+        paragraphs: [
+          "如果要认真说一件事，那就是：你的存在真的把很多日子都变得不一样。可能平时并不会时时刻刻把这种感觉说出口，但它一直都在，安静地留在很多相处的瞬间里。",
+          "你会让我觉得，关系原来可以不用费力证明，也可以很自然地靠近。很多时候只是一起说话、一起走路、一起吐槽一点琐事，心情就会慢慢变轻。",
+          "我很喜欢我们之间那种不需要刻意维持的舒服感。不是所有关系都能这样，所以也更让我觉得珍贵。那些看起来很普通的时刻，因为有你在，就会自动变成值得收藏的片段。",
+          "这页不是想把友情说得多盛大，而是想很认真地告诉你：谢谢你一直都在，也谢谢你让很多日子有了被记住的理由。"
+        ],
+        badges: ["Soft Company", "Favorite Human", "Long-term Warmth", "With You"],
+        aside: "有些陪伴太习惯了，反而更值得被记住。",
+        sign: "写给那个让我觉得“相处很轻松”很难得的人"
+      },
+      memories: [
+        {
+          tag: "Favorite Day",
+          title: "那次一起走了很久的路",
+          text: "其实也没有发生什么特别惊天动地的事，但光是边走边聊、随便说说日常，就足够让我记很久。",
+          image: "",
+          gradient: "linear-gradient(135deg, rgba(143, 171, 181, 0.92), rgba(227, 220, 211, 0.78), rgba(248, 242, 236, 0.72))",
+          hidden: "有你在的时候，连赶路都更像在过日子。"
+        },
+        {
+          tag: "Tiny Memory",
+          title: "一张很想保留下来的聊天截图",
+          text: "也许只是很普通的一段对话，但它会让我反复觉得：有人认真接住我的情绪，真的很难得。",
+          image: "",
+          gradient: "linear-gradient(135deg, rgba(220, 205, 198, 0.94), rgba(248, 242, 236, 0.78), rgba(206, 221, 226, 0.72))",
+          hidden: "谢谢你总能把“我在听”这件事做得很有分量。"
+        },
+        {
+          tag: "Soft Moment",
+          title: "一起吃过的某顿很普通的饭",
+          text: "如果当时的菜单我已经记不清了，那我大概记住的是一起吃饭时那种很安心的感觉。",
+          image: "",
+          gradient: "linear-gradient(135deg, rgba(221, 210, 198, 0.9), rgba(242, 235, 229, 0.84), rgba(173, 197, 188, 0.72))",
+          hidden: "有些记忆不是因为盛大，而是因为那天和你一起。"
+        },
+        {
+          tag: "Good Day",
+          title: "一起做事的时候很默契",
+          text: "那种不用解释太多、就知道彼此在想什么的时刻，会让我觉得关系真的已经变得很熟很稳了。",
+          image: "",
+          gradient: "linear-gradient(135deg, rgba(191, 207, 210, 0.9), rgba(246, 241, 236, 0.82), rgba(223, 212, 204, 0.78))",
+          hidden: "默契不是突然有的，是一点点相处出来的。"
+        },
+        {
+          tag: "With You",
+          title: "某个有点累、但你刚好在的日子",
+          text: "也许你并没有做什么夸张的事，只是陪我说了几句话，就让那天没那么难过。",
+          image: "",
+          gradient: "linear-gradient(135deg, rgba(165, 187, 195, 0.92), rgba(242, 238, 232, 0.84), rgba(216, 198, 192, 0.76))",
+          hidden: "你不是刚好出现，你是总会让我觉得可以依靠。"
+        },
+        {
+          tag: "Collected",
+          title: "几张日常合在一起，变成了友谊画册",
+          text: "后来回头看才发现，原来我们已经一起走过了这么多看似普通、其实很温柔的片段。",
+          image: "",
+          gradient: "linear-gradient(135deg, rgba(199, 215, 220, 0.92), rgba(248, 244, 239, 0.78), rgba(220, 206, 198, 0.76))",
+          hidden: "原来值得珍藏的，常常就是这些平平常常。"
+        },
+        {
+          tag: "Still Here",
+          title: "现在的我们，已经是会放在心上的人",
+          text: "不是因为关系有多夸张，而是因为你真的在很多时刻里，让我觉得生活被温柔照顾过。",
+          image: "",
+          gradient: "linear-gradient(135deg, rgba(219, 207, 201, 0.9), rgba(244, 247, 248, 0.78), rgba(177, 196, 204, 0.72))",
+          hidden: "有些朋友，不是阶段性的，是会一直记在心上的。"
+        }
+      ],
+      timeline: [
+        {
+          date: "初次认识",
+          title: "那时候还只是知道彼此的名字",
+          text: "没有想到后来的很多日子里，会慢慢习惯有你在，会开始把一些想法、琐事和情绪都想先和你分享。"
+        },
+        {
+          date: "慢慢熟起来",
+          title: "聊天开始变得自然，关系开始变得柔软",
+          text: "从客气到轻松，从偶尔说话到什么都能聊一点，很多关系就是这样，在不知不觉里悄悄靠近。"
+        },
+        {
+          date: "一起经历某段日子",
+          title: "有过忙碌、疲惫，也有很多好笑的小事",
+          text: "正因为一起经过了很多具体的生活片段，所以这段关系才不只是“认识”，而是真的有了重量。"
+        },
+        {
+          date: "某个被记住的瞬间",
+          title: "我意识到：你已经是很重要的人了",
+          text: "可能是在某次被接住情绪的时候，也可能是在某个很普通的傍晚。重要这件事，常常不是轰轰烈烈才出现。"
+        },
+        {
+          date: "现在",
+          title: "变成了我会认真珍惜、也想好好表达的人",
+          text: "所以才会想把这段关系做成一页礼物。不是为了纪念结束，而是因为现在和以后，都值得继续收藏。"
+        }
+      ],
+      praise: [
+        {
+          title: "谢谢你总是让我觉得，相处可以这么轻松。",
+          hidden: "很多关系需要小心翼翼，但和你在一起的时候，我常常只需要做自己。"
+        },
+        {
+          title: "有你在，很多原本普通的日子都会变好一点。",
+          hidden: "不是因为发生了什么大事，而是因为你让很多瞬间自带了一层温柔滤镜。"
+        },
+        {
+          title: "你不是刚好在，而是真的一直都在。",
+          hidden: "这句话看起来很简单，但对我来说，分量其实很重。"
+        },
+        {
+          title: "不是每段关系都这么舒服，所以更值得珍惜。",
+          hidden: "舒服不是平淡，是一种很难得的默契和被理解。"
+        },
+        {
+          title: "你会让我觉得，被认真回应是一件很温柔的事。",
+          hidden: "哪怕只是几句简单的话，也会让我觉得自己被放在心上。"
+        },
+        {
+          title: "和你相处的时候，我常常会有一种很安心的松弛感。",
+          hidden: "像是不需要逞强，也不需要刻意找话题，就已经很好。"
+        },
+        {
+          title: "有些朋友是热闹型的，而你是会留在心里的那种。",
+          hidden: "不是因为声势很大，而是因为你真的在很多具体时刻里出现过。"
+        },
+        {
+          title: "谢谢你成为我的生活里，很柔软也很可靠的一部分。",
+          hidden: "我会认真记得这件事，也会认真珍惜你。"
+        }
+      ],
+      letter: {
+        date: "写于 2026 / 一段我很想保留下来的相处时光",
+        preview: [
+          "如果要把这封信概括成一句话，那大概就是：谢谢你出现在我的生活里，而且一直都在。",
+          "很多感受平时并不会特别正式地说出来，所以想把它们留在这页里，慢慢讲给你听。"
+        ],
+        paragraphs: [
+          "其实我一直都觉得，人与人之间能遇见已经很难得了，而能慢慢变成这样舒服、自然、值得依赖的关系，就更难得。我们之间没有什么刻意安排好的剧情，可偏偏是在那些最普通的相处里，我越来越清楚地感觉到：你对我来说，已经是很重要的人。",
+          "我喜欢我们聊天时那种没有负担的感觉，喜欢很多话不用铺垫太久就可以说出口，也喜欢你总能在一些细小的时刻里给出很刚好的回应。可能你自己并不会把这些看得多特别，但它们对我来说真的很温柔。因为不是所有关系都能让人这样放心，所以我也会格外记得。",
+          "很多被珍惜的关系，并不一定要靠热闹来证明。它可能只是一起走过几个傍晚、一起吃过几顿饭、一起讲过很多无意义但很好笑的话、一起撑过一些有点累的日子。可也正是这些琐碎，慢慢把“你是我很重要的朋友”这件事，一点点写得很具体。",
+          "如果以后我们还会一起经历更多新的日子，我希望那些日子里也依然会有轻松、默契、坦然和陪伴。就算生活会变忙、节奏会变化，我也还是想认真地把这段关系放在心上。因为有些朋友，不只是某个阶段刚好同行，而是真的会让人想一直珍惜下去。",
+          "所以这页送给你，不是为了制造一个盛大的时刻，而是想很安静地告诉你：谢谢你。谢谢你让很多原本普通的日子都有了被记住的理由，也谢谢你成为我生活里那一部分稳定、柔软、值得依靠的存在。希望以后我们还会有很多很多看似平常、其实很好的“一起”。"
+        ],
+        signoff: "To my favorite human",
+        name: "一直很珍惜你的我"
+      },
+      eggs: [
+        {
+          label: "Hidden Blessing",
+          title: "点一下，看看这一页藏着的第一句祝福",
+          message: "愿你以后遇到很多很多好天气，也总有人愿意认真接住你的情绪。"
+        },
+        {
+          label: "Tiny Envelope",
+          title: "打开这个小信封，会掉出一句特别想告诉你的话",
+          message: "如果友情也有“礼物感”，那大概就是：想到你，就会想认真一点。"
+        },
+        {
+          label: "Soft Light",
+          title: "点亮这一页，让这份礼物多一点温柔微光",
+          message: "已经替你把这一页悄悄点亮了。希望你被很多温柔看见。"
+        },
+        {
+          label: "Extra Note",
+          title: "最后一个彩蛋，留给愿意慢慢读到这里的人",
+          message: "能被你读到这里，本身就像把这份心意稳稳送达了。"
+        }
+      ],
+      footer: {
+        title: "愿以后还有很多很多普通、但很好的一起。",
+        text: "谢谢你一直在，也希望我们以后还会有很多值得记住的日子。",
+        sign: "Not for a special day. Just because you are special."
+      },
+      blessingPool: [
+        "不是为了某个节日，只是想认真谢谢你。",
+        "有你在，很多日子都会自动变柔软一点。",
+        "被你好好放在心上的感觉，我会一直记得。",
+        "谢谢你把普通日子也陪成了值得收藏的样子。"
+      ]
+    };
+
+    const toast = document.getElementById("toast");
+    const lightOverlay = document.getElementById("lightOverlay");
+    const letterShell = document.getElementById("letterShell");
+    const toggleLetterButton = document.getElementById("toggleLetter");
+    const blessingButton = document.getElementById("openBlessing");
+
+    document.title = pageConfig.meta.pageTitle;
+
+    function setText(id, value) {
+      const target = document.getElementById(id);
+      if (target) target.textContent = value;
+    }
+
+    function fillStaticContent() {
+      setText("heroDate", pageConfig.meta.heroDate);
+      setText("heroKicker", pageConfig.meta.heroKicker);
+      setText("heroFor", pageConfig.meta.heroFor);
+      setText("heroSubtitle", pageConfig.meta.heroSubtitle);
+      setText("coverNote", pageConfig.meta.coverNote);
+      setText("coverMini", pageConfig.meta.coverMini);
+      setText("scrollBlessing", pageConfig.meta.scrollBlessing);
+      setText("mainCardAside", pageConfig.mainCard.aside);
+      setText("mainCardSign", pageConfig.mainCard.sign);
+      setText("letterDate", pageConfig.letter.date);
+      setText("footerTitle", pageConfig.footer.title);
+      setText("footerText", pageConfig.footer.text);
+      setText("footerSign", pageConfig.footer.sign);
+
+      document.getElementById("heroTitle").innerHTML =
+        `${pageConfig.meta.heroTitleMain}<span class="soft-line">${pageConfig.meta.heroTitleSoft}</span>`;
+    }
+
+    function renderMainCard() {
+      const body = document.getElementById("mainCardText");
+      const badges = document.getElementById("mainCardBadges");
+
+      body.innerHTML = pageConfig.mainCard.paragraphs
+        .map((paragraph) => `<p class="section-desc">${paragraph}</p>`)
+        .join("") + `<span class="message-sign">谢谢你，把很多平常都陪成了会发光的日子。</span>`;
+
+      badges.innerHTML = pageConfig.mainCard.badges
+        .map((badge) => `<span class="soft-badge">${badge}</span>`)
+        .join("");
+    }
+
+    function renderMemories() {
+      const memoryGrid = document.getElementById("memoryGrid");
+      memoryGrid.innerHTML = pageConfig.memories.map((item, index) => {
+        const backgroundStyle = item.image
+          ? `linear-gradient(180deg, rgba(60, 67, 75, 0.02), rgba(33, 39, 47, 0.45)), url('${item.image}')`
+          : item.gradient;
+
+        return `
+          <article class="memory-card" data-reveal style="--memory-bg: ${backgroundStyle};">
+            <div class="memory-content">
+              <button class="memory-tag" type="button" data-hidden-message="${item.hidden}">
+                ${item.tag}
+              </button>
+              <h3 class="memory-title">${item.title}</h3>
+              <p class="memory-text">${item.text}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderTimeline() {
+      const timelineGrid = document.getElementById("timelineGrid");
+      timelineGrid.innerHTML = pageConfig.timeline.map((item) => `
+        <article class="timeline-item" data-reveal>
+          <div class="timeline-card">
+            <h3 class="timeline-title">${item.title}</h3>
+            <p class="timeline-text">${item.text}</p>
+            <span class="timeline-date">${item.date}</span>
+          </div>
+          <div class="timeline-anchor" aria-hidden="true">
+            <span class="timeline-dot"></span>
+          </div>
+          <div class="timeline-empty"></div>
+        </article>
+      `).join("");
+    }
+
+    function renderPraise() {
+      const praiseGrid = document.getElementById("praiseGrid");
+      praiseGrid.innerHTML = pageConfig.praise.map((item, index) => `
+        <article class="praise-card" tabindex="0" role="button" aria-expanded="false" data-hidden="${item.hidden}" data-reveal>
+          <div class="praise-index">Note ${String(index + 1).padStart(2, "0")}</div>
+          <p class="praise-main">${item.title}</p>
+          <p class="praise-hidden">${item.hidden}</p>
+          <span class="praise-label">点一下展开</span>
+        </article>
+      `).join("");
+    }
+
+    function renderLetter() {
+      const preview = document.getElementById("letterPreview");
+      const content = document.getElementById("letterContent");
+
+      preview.innerHTML = pageConfig.letter.preview
+        .map((line) => `<p>${line}</p>`)
+        .join("");
+
+      content.innerHTML = `
+        ${pageConfig.letter.paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("")}
+        <div class="letter-sign">
+          <span>${pageConfig.letter.signoff}</span>
+          <strong>${pageConfig.letter.name}</strong>
+        </div>
+      `;
+    }
+
+    function renderEggs() {
+      const eggGrid = document.getElementById("eggGrid");
+      eggGrid.innerHTML = pageConfig.eggs.map((item, index) => `
+        <article class="egg-card" data-egg-index="${index}" data-reveal>
+          <p class="egg-meta">${item.label}</p>
+          <h3 class="egg-title">${item.title}</h3>
+        </article>
+      `).join("");
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3200);
+    }
+
+    function triggerLight() {
+      lightOverlay.classList.add("active");
+      clearTimeout(triggerLight.timer);
+      triggerLight.timer = setTimeout(() => {
+        lightOverlay.classList.remove("active");
+      }, 1500);
+    }
+
+    function createParticles() {
+      const container = document.getElementById("heroParticles");
+      const particleCount = window.innerWidth < 720 ? 12 : 22;
+      container.innerHTML = "";
+
+      for (let i = 0; i < particleCount; i += 1) {
+        const particle = document.createElement("span");
+        const size = Math.random() * 7 + 3;
+        const left = Math.random() * 100;
+        const delay = Math.random() * 10;
+        const duration = Math.random() * 14 + 12;
+        const shift = `${(Math.random() - 0.5) * 44}px`;
+        const travel = `${Math.random() * 220 + 120}px`;
+
+        particle.className = "particle";
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${left}%`;
+        particle.style.bottom = `${Math.random() * 18 - 4}%`;
+        particle.style.animationDelay = `${delay}s`;
+        particle.style.animationDuration = `${duration}s`;
+        particle.style.setProperty("--x-shift", shift);
+        particle.style.setProperty("--travel", travel);
+        container.appendChild(particle);
+      }
+    }
+
+    function setupReveal() {
+      const targets = document.querySelectorAll("[data-reveal]");
+      targets.forEach((target, index) => {
+        target.style.transitionDelay = `${(index % 6) * 0.06}s`;
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.16,
+        rootMargin: "0px 0px -8% 0px"
+      });
+
+      targets.forEach((target) => observer.observe(target));
+    }
+
+    function setupPraiseCards() {
+      const cards = document.querySelectorAll(".praise-card");
+      cards.forEach((card) => {
+        const toggle = () => {
+          const opened = card.classList.toggle("is-open");
+          card.setAttribute("aria-expanded", String(opened));
+        };
+
+        card.addEventListener("click", toggle);
+        card.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            toggle();
+          }
+        });
+      });
+    }
+
+    function setupMemoryTags() {
+      document.querySelectorAll(".memory-tag").forEach((tag) => {
+        tag.addEventListener("click", () => {
+          showToast(tag.dataset.hiddenMessage || "这一页藏着一句很温柔的话。");
+        });
+      });
+    }
+
+    function setupEggs() {
+      document.querySelectorAll(".egg-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const index = Number(card.dataset.eggIndex);
+          const egg = pageConfig.eggs[index];
+          if (!egg) return;
+
+          if (egg.label === "Soft Light") {
+            triggerLight();
+          }
+          showToast(egg.message);
+        });
+      });
+    }
+
+    function setupHeroActions() {
+      blessingButton.addEventListener("click", () => {
+        const pool = pageConfig.blessingPool;
+        const line = pool[Math.floor(Math.random() * pool.length)];
+        setText("scrollBlessing", line);
+        showToast(line);
+        document.getElementById("card").scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("jumpLetter").addEventListener("click", () => {
+        document.getElementById("letter").scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    function setupLetter() {
+      toggleLetterButton.addEventListener("click", () => {
+        const opened = letterShell.classList.toggle("is-open");
+        toggleLetterButton.textContent = opened ? "轻轻合上这封信" : "展开这封长信";
+        if (opened) {
+          showToast("这封信已经为你展开了。");
+        }
+      });
+    }
+
+    function init() {
+      fillStaticContent();
+      renderMainCard();
+      renderMemories();
+      renderTimeline();
+      renderPraise();
+      renderLetter();
+      renderEggs();
+      createParticles();
+      setupReveal();
+      setupPraiseCards();
+      setupMemoryTags();
+      setupEggs();
+      setupHeroActions();
+      setupLetter();
+    }
+
+    init();
+    window.addEventListener("resize", createParticles);
+  </script>
+</body>
+</html>

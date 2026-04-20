@@ -1,0 +1,2578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>圣诞温暖礼物网页</title>
+  <style>
+    :root {
+      --bg: #0f1916;
+      --bg-deep: #09100e;
+      --bg-soft: #172521;
+      --panel: rgba(18, 34, 29, 0.72);
+      --panel-strong: rgba(24, 42, 36, 0.88);
+      --paper: rgba(245, 237, 223, 0.93);
+      --paper-soft: rgba(241, 231, 214, 0.82);
+      --text: #f6efe4;
+      --text-soft: rgba(246, 239, 228, 0.78);
+      --text-faint: rgba(246, 239, 228, 0.56);
+      --heading: #fff7ec;
+      --gold: #dfc291;
+      --gold-soft: rgba(223, 194, 145, 0.32);
+      --gold-line: rgba(242, 218, 180, 0.14);
+      --wine: #8b4347;
+      --berry: #a65d64;
+      --glow: rgba(255, 223, 170, 0.3);
+      --glow-strong: rgba(255, 219, 156, 0.52);
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+      --shadow-soft: 0 26px 80px rgba(4, 8, 7, 0.34);
+      --shadow-lift: 0 30px 90px rgba(0, 0, 0, 0.36);
+      --radius-xl: 30px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --container: min(1180px, calc(100vw - 32px));
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-soft: cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(212, 167, 109, 0.15), transparent 24%),
+        radial-gradient(circle at 82% 14%, rgba(117, 45, 53, 0.25), transparent 24%),
+        radial-gradient(circle at 50% 120%, rgba(225, 194, 148, 0.13), transparent 32%),
+        linear-gradient(180deg, #162620 0%, #0e1714 34%, #0a100f 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      letter-spacing: 0.02em;
+      text-rendering: optimizeLegibility;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.024), transparent 22%),
+        linear-gradient(90deg, rgba(255, 240, 214, 0.018), transparent 20%, transparent 80%, rgba(255, 240, 214, 0.018));
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      opacity: 0.18;
+      background-image:
+        radial-gradient(rgba(255, 244, 227, 0.06) 0.7px, transparent 0.7px),
+        radial-gradient(rgba(255, 226, 178, 0.04) 0.7px, transparent 0.7px);
+      background-position: 0 0, 14px 14px;
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: -2;
+      mix-blend-mode: soft-light;
+    }
+
+    body.lit {
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255, 214, 141, 0.22), transparent 28%),
+        radial-gradient(circle at 80% 18%, rgba(153, 66, 74, 0.3), transparent 28%),
+        radial-gradient(circle at 50% 120%, rgba(255, 223, 167, 0.16), transparent 36%),
+        linear-gradient(180deg, #193027 0%, #101916 36%, #0c1110 100%);
+    }
+
+    a,
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .page-shell {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .page-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top, rgba(255, 239, 213, 0.06), transparent 40%),
+        radial-gradient(circle at bottom, rgba(196, 109, 82, 0.05), transparent 36%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      width: var(--container);
+      margin: 0 auto;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section {
+      position: relative;
+      padding: 112px 0;
+    }
+
+    .section::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: min(940px, calc(100vw - 56px));
+      height: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, transparent, rgba(255, 237, 205, 0.12), transparent);
+      opacity: 0.75;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 42px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(223, 194, 145, 0.18);
+      background: linear-gradient(180deg, rgba(255, 248, 236, 0.08), rgba(255, 248, 236, 0.03));
+      color: var(--gold);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      margin-bottom: 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .section-kicker::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffe5b7, #e0b97b 72%);
+      box-shadow: 0 0 16px rgba(255, 221, 168, 0.32);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--heading);
+      font-size: clamp(2rem, 4.6vw, 3.95rem);
+      line-height: 1.06;
+      letter-spacing: 0.035em;
+      text-wrap: balance;
+    }
+
+    .section-desc {
+      margin: 18px 0 0;
+      color: var(--text-soft);
+      font-size: 1.03rem;
+      line-height: 2;
+      max-width: 680px;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 34px 0 62px;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 580px;
+      height: 580px;
+      top: -160px;
+      right: -120px;
+      background: radial-gradient(circle, rgba(255, 214, 145, 0.2), transparent 64%);
+      animation: breathe 8s ease-in-out infinite;
+    }
+
+    .hero::after {
+      width: 420px;
+      height: 420px;
+      left: -120px;
+      bottom: -160px;
+      background: radial-gradient(circle, rgba(157, 70, 78, 0.18), transparent 68%);
+      animation: breathe 10.5s ease-in-out infinite reverse;
+    }
+
+    .hero .container {
+      position: relative;
+    }
+
+    .hero .container::before {
+      content: "";
+      position: absolute;
+      inset: 14px 12px 14px 12px;
+      border-radius: 42px;
+      border: 1px solid rgba(255, 239, 212, 0.08);
+      background:
+        linear-gradient(180deg, rgba(255, 246, 231, 0.02), transparent 16%, transparent 84%, rgba(255, 235, 203, 0.02)),
+        linear-gradient(90deg, rgba(255, 246, 231, 0.015), transparent 22%, transparent 78%, rgba(255, 235, 203, 0.015));
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .hero-lights {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      width: min(1100px, calc(100vw - 18px));
+      height: 150px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      opacity: 0.92;
+    }
+
+    .hero-lights::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 8% 44%, rgba(255, 234, 194, 0.92) 0 6px, transparent 7px),
+        radial-gradient(circle at 18% 70%, rgba(255, 217, 165, 0.85) 0 5px, transparent 6px),
+        radial-gradient(circle at 29% 46%, rgba(255, 241, 216, 0.92) 0 5px, transparent 6px),
+        radial-gradient(circle at 42% 76%, rgba(242, 197, 120, 0.82) 0 5px, transparent 6px),
+        radial-gradient(circle at 57% 39%, rgba(255, 229, 176, 0.92) 0 6px, transparent 7px),
+        radial-gradient(circle at 69% 72%, rgba(255, 237, 201, 0.92) 0 5px, transparent 6px),
+        radial-gradient(circle at 81% 46%, rgba(255, 215, 148, 0.82) 0 5px, transparent 6px),
+        radial-gradient(circle at 93% 66%, rgba(255, 241, 220, 0.9) 0 6px, transparent 7px);
+      filter: drop-shadow(0 0 14px rgba(255, 223, 161, 0.48));
+      animation: twinkle 4.8s ease-in-out infinite alternate;
+    }
+
+    .hero-lights::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 8% 44%, rgba(255, 233, 187, 0.3) 0 16px, transparent 17px),
+        radial-gradient(circle at 18% 70%, rgba(255, 218, 170, 0.24) 0 14px, transparent 15px),
+        radial-gradient(circle at 29% 46%, rgba(255, 241, 216, 0.28) 0 16px, transparent 17px),
+        radial-gradient(circle at 42% 76%, rgba(242, 197, 120, 0.22) 0 16px, transparent 17px),
+        radial-gradient(circle at 57% 39%, rgba(255, 229, 176, 0.28) 0 18px, transparent 19px),
+        radial-gradient(circle at 69% 72%, rgba(255, 237, 201, 0.24) 0 15px, transparent 16px),
+        radial-gradient(circle at 81% 46%, rgba(255, 215, 148, 0.22) 0 15px, transparent 16px),
+        radial-gradient(circle at 93% 66%, rgba(255, 241, 220, 0.24) 0 18px, transparent 19px);
+      opacity: 0.7;
+      filter: blur(8px);
+    }
+
+    .hero-lights svg {
+      width: 100%;
+      height: 100%;
+      opacity: 0.42;
+      filter: drop-shadow(0 0 14px rgba(255, 226, 176, 0.18));
+    }
+
+    .hero-snow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .snow {
+      position: absolute;
+      top: -20px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.18));
+      opacity: 0.65;
+      animation: snowFall linear infinite;
+      filter: blur(0.2px);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .hero-inner::before {
+      content: "";
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      top: 16%;
+      bottom: 8%;
+      background: radial-gradient(circle at center, rgba(255, 219, 160, 0.08), transparent 56%);
+      filter: blur(18px);
+      pointer-events: none;
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 42px 42px 38px;
+      border-radius: 40px;
+      background:
+        radial-gradient(circle at top left, rgba(255, 225, 170, 0.12), transparent 34%),
+        linear-gradient(180deg, rgba(31, 49, 42, 0.84), rgba(15, 25, 22, 0.82)),
+        rgba(16, 27, 23, 0.58);
+      border: 1px solid rgba(255, 236, 203, 0.14);
+      box-shadow: 0 38px 120px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 240, 217, 0.08);
+      pointer-events: none;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(140deg, rgba(255, 255, 255, 0.08), transparent 18%, transparent 82%, rgba(255, 255, 255, 0.04)),
+        radial-gradient(circle at 18% 22%, rgba(255, 226, 177, 0.1), transparent 20%);
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 243, 224, 0.11), rgba(255, 243, 224, 0.05));
+      color: #f2d7b4;
+      border: 1px solid rgba(255, 234, 203, 0.15);
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-title {
+      margin: 28px 0 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3rem, 6.8vw, 6.2rem);
+      line-height: 0.94;
+      color: var(--heading);
+      letter-spacing: 0.045em;
+      text-wrap: balance;
+      max-width: 9ch;
+      text-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
+    }
+
+    .hero-subtitle {
+      max-width: 640px;
+      margin: 0;
+      color: rgba(246, 239, 228, 0.82);
+      font-size: clamp(1.02rem, 1.9vw, 1.16rem);
+      line-height: 2;
+    }
+
+    .recipient {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+      color: #f3e6cf;
+      font-size: 0.98rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 10px 0;
+    }
+
+    .recipient::before,
+    .recipient::after {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: rgba(255, 238, 211, 0.28);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font: inherit;
+      transition: transform 0.42s var(--ease), box-shadow 0.42s var(--ease), background 0.42s var(--ease), color 0.42s var(--ease), border-color 0.42s var(--ease), filter 0.42s var(--ease);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 16%, rgba(255, 255, 255, 0.18) 30%, transparent 44%);
+      transform: translateX(-140%);
+      transition: transform 0.72s var(--ease-soft);
+      pointer-events: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn:hover::before {
+      transform: translateX(140%);
+    }
+
+    .btn-primary {
+      color: #201a16;
+      background: linear-gradient(135deg, #f0d2a3, #e6bc7a);
+      box-shadow: 0 14px 34px rgba(230, 188, 122, 0.24), inset 0 1px 0 rgba(255, 250, 242, 0.5);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: linear-gradient(180deg, rgba(255, 246, 230, 0.07), rgba(255, 246, 230, 0.04));
+      border: 1px solid rgba(255, 236, 205, 0.12);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.015), 0 14px 34px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-whisper {
+      margin-top: 22px;
+      color: rgba(246, 239, 228, 0.64);
+      font-size: 0.94rem;
+      line-height: 1.9;
+      max-width: 560px;
+    }
+
+    .hero-side {
+      position: relative;
+      min-height: 520px;
+      display: grid;
+      gap: 20px;
+      align-content: end;
+    }
+
+    .hero-side::before {
+      content: "";
+      position: absolute;
+      inset: 24px 20px 58px 20px;
+      border-radius: 36px;
+      border: 1px dashed rgba(255, 232, 194, 0.08);
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .gift-box {
+      position: relative;
+      min-height: 460px;
+      padding: 30px;
+      border-radius: 38px;
+      background:
+        radial-gradient(circle at 20% 16%, rgba(255, 227, 175, 0.16), transparent 24%),
+        linear-gradient(180deg, rgba(248, 235, 214, 0.1), rgba(255, 255, 255, 0.02)),
+        linear-gradient(155deg, rgba(49, 72, 63, 0.94), rgba(19, 31, 28, 0.92));
+      border: 1px solid rgba(255, 240, 214, 0.13);
+      box-shadow: var(--shadow-lift);
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.65s var(--ease-soft), box-shadow 0.65s var(--ease-soft), filter 0.65s var(--ease-soft);
+    }
+
+    .gift-box::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at top, rgba(255, 224, 170, 0.18), transparent 28%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.045), transparent 54%);
+      border: 1px solid rgba(255, 241, 213, 0.09);
+    }
+
+    .gift-box::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 26px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, rgba(161, 65, 75, 0.88), rgba(121, 46, 55, 0.92));
+      box-shadow: 0 0 40px rgba(140, 55, 63, 0.22), inset 0 0 16px rgba(255, 230, 222, 0.14);
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: 76px;
+      left: 50%;
+      width: 220px;
+      height: 58px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(170, 71, 82, 0.96), rgba(121, 45, 56, 0.98));
+      filter: drop-shadow(0 16px 28px rgba(87, 23, 31, 0.22));
+      box-shadow: inset 0 1px 0 rgba(255, 225, 229, 0.16);
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: 36px;
+      left: 50%;
+      width: 180px;
+      height: 120px;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .gift-bow::before,
+    .gift-bow::after {
+      content: "";
+      position: absolute;
+      top: 16px;
+      width: 78px;
+      height: 78px;
+      border: 10px solid rgba(179, 76, 88, 0.95);
+      border-radius: 70% 30% 62% 38% / 54% 61% 39% 46%;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .gift-bow::before {
+      left: 12px;
+      transform: rotate(-14deg);
+    }
+
+    .gift-bow::after {
+      right: 12px;
+      transform: rotate(14deg) scaleX(-1);
+    }
+
+    .gift-core {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+      text-align: center;
+      padding: 150px 22px 38px;
+    }
+
+    .gift-core::before {
+      content: "";
+      position: absolute;
+      top: 116px;
+      left: 50%;
+      width: 210px;
+      height: 110px;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(255, 220, 165, 0.24), transparent 68%);
+      filter: blur(12px);
+      pointer-events: none;
+    }
+
+    .gift-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 246, 232, 0.11), rgba(255, 246, 232, 0.05));
+      color: #f1d6b6;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: 12px;
+      border: 1px solid rgba(255, 239, 214, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .gift-line {
+      margin: 0;
+      max-width: 320px;
+      color: rgba(246, 239, 228, 0.85);
+      font-size: 1.04rem;
+      line-height: 1.95;
+    }
+
+    .gift-secret {
+      min-height: 66px;
+      margin: 0;
+      color: rgba(255, 240, 220, 0.7);
+      font-size: 0.95rem;
+      line-height: 1.9;
+      transition: opacity 0.45s var(--ease), transform 0.45s var(--ease), filter 0.45s var(--ease);
+    }
+
+    .gift-secret.swap {
+      opacity: 0;
+      transform: translateY(8px);
+      filter: blur(4px);
+    }
+
+    .gift-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 42px 110px rgba(0, 0, 0, 0.34), 0 0 40px rgba(255, 223, 170, 0.06);
+      filter: saturate(1.03);
+    }
+
+    .floating-badge {
+      position: absolute;
+      padding: 13px 17px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255, 248, 233, 0.08), rgba(255, 248, 233, 0.04));
+      color: #f2dfc0;
+      border: 1px solid rgba(255, 237, 208, 0.1);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      font-size: 0.9rem;
+      max-width: 190px;
+      line-height: 1.7;
+      animation: floaty 8s ease-in-out infinite;
+      cursor: pointer;
+      transition: transform 0.45s var(--ease), border-color 0.45s var(--ease), box-shadow 0.45s var(--ease), background 0.45s var(--ease);
+    }
+
+    .floating-badge:nth-child(2) {
+      top: 54px;
+      right: 16px;
+      animation-delay: -2s;
+    }
+
+    .floating-badge:nth-child(3) {
+      bottom: 112px;
+      left: -6px;
+      animation-delay: -4s;
+    }
+
+    .floating-badge strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #fff4df;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1rem;
+    }
+
+    .floating-badge:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 232, 190, 0.18);
+      box-shadow: 0 22px 42px rgba(0, 0, 0, 0.22), 0 0 26px rgba(255, 224, 170, 0.08);
+      background: linear-gradient(180deg, rgba(255, 248, 233, 0.1), rgba(255, 248, 233, 0.05));
+    }
+
+    .blessing-wrap {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .blessing-card,
+    .blessing-side,
+    .timeline-card,
+    .note-card,
+    .letter-shell,
+    .egg-panel,
+    .egg-output,
+    .footer-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .blessing-card {
+      padding: 38px;
+      background:
+        radial-gradient(circle at top right, rgba(255, 221, 162, 0.12), transparent 28%),
+        linear-gradient(180deg, rgba(250, 240, 225, 0.08), rgba(255, 255, 255, 0.03)),
+        linear-gradient(180deg, rgba(27, 44, 37, 0.9), rgba(17, 28, 24, 0.92));
+      border: 1px solid rgba(255, 235, 202, 0.11);
+      transition: transform 0.48s var(--ease), box-shadow 0.48s var(--ease), border-color 0.48s var(--ease);
+    }
+
+    .blessing-card::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 241, 218, 0.08);
+      pointer-events: none;
+    }
+
+    .blessing-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 250, 241, 0.03), transparent 18%);
+      pointer-events: none;
+    }
+
+    .blessing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 30px 74px rgba(0, 0, 0, 0.3);
+      border-color: rgba(255, 226, 178, 0.16);
+    }
+
+    .card-mark {
+      display: inline-block;
+      margin-bottom: 18px;
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .card-title {
+      margin: 0 0 20px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.9rem, 3vw, 2.8rem);
+      color: #fff6e8;
+      line-height: 1.16;
+      letter-spacing: 0.02em;
+      text-wrap: balance;
+    }
+
+    .blessing-text {
+      display: grid;
+      gap: 16px;
+    }
+
+    .blessing-text p {
+      margin: 0;
+      color: rgba(246, 239, 228, 0.84);
+      line-height: 2.05;
+      font-size: 1rem;
+    }
+
+    .blessing-side {
+      padding: 26px;
+      background:
+        radial-gradient(circle at top, rgba(255, 222, 164, 0.1), transparent 36%),
+        linear-gradient(180deg, rgba(241, 226, 204, 0.12), rgba(255, 255, 255, 0.03)),
+        rgba(27, 40, 35, 0.88);
+      border: 1px solid rgba(255, 235, 200, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .blessing-side .mini {
+      padding: 18px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255, 246, 230, 0.06), rgba(255, 246, 230, 0.03));
+      border: 1px solid rgba(255, 235, 201, 0.08);
+      line-height: 1.85;
+      color: rgba(246, 239, 228, 0.78);
+      font-size: 0.96rem;
+      transition: transform 0.42s var(--ease), border-color 0.42s var(--ease), box-shadow 0.42s var(--ease);
+    }
+
+    .blessing-side .mini:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 222, 174, 0.16);
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.16);
+    }
+
+    .blessing-side .mini strong {
+      display: block;
+      color: #fff5e3;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .memory-card {
+      position: relative;
+      grid-column: span 4;
+      min-height: 320px;
+      padding: 20px;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 236, 205, 0.1);
+      background: linear-gradient(180deg, rgba(255, 245, 230, 0.06), rgba(255, 255, 255, 0.02));
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.55s var(--ease), border-color 0.55s var(--ease), box-shadow 0.55s var(--ease), filter 0.55s var(--ease);
+      cursor: pointer;
+      isolation: isolate;
+    }
+
+    .memory-card.large {
+      grid-column: span 7;
+      min-height: 400px;
+    }
+
+    .memory-card.tall {
+      grid-column: span 5;
+      min-height: 400px;
+    }
+
+    .memory-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(8, 13, 12, 0.02), rgba(8, 8, 8, 0.46)),
+        var(--memory-bg, linear-gradient(135deg, #435a50, #25332d));
+      z-index: -2;
+      transition: transform 0.75s var(--ease-soft), filter 0.75s var(--ease-soft);
+    }
+
+    .memory-card::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 243, 225, 0.12);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 24%),
+        linear-gradient(0deg, rgba(0, 0, 0, 0.26), transparent 34%);
+      pointer-events: none;
+    }
+
+    .memory-card:hover {
+      transform: translateY(-8px) scale(1.015);
+      border-color: rgba(255, 224, 177, 0.2);
+      box-shadow: 0 34px 84px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(255, 229, 186, 0.04);
+      filter: saturate(1.03);
+    }
+
+    .memory-card:hover::before {
+      transform: scale(1.06);
+      filter: saturate(1.1);
+    }
+
+    .memory-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .memory-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 246, 230, 0.11), rgba(255, 246, 230, 0.05));
+      color: #f6dec0;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 239, 212, 0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .memory-date {
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(18, 25, 23, 0.42), rgba(12, 16, 15, 0.22));
+      color: rgba(255, 242, 222, 0.78);
+      font-size: 0.86rem;
+      border: 1px solid rgba(255, 235, 201, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .memory-content {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 20px;
+      padding: 20px;
+      border-radius: 24px;
+      background:
+        linear-gradient(180deg, rgba(10, 16, 15, 0.05), rgba(10, 13, 12, 0.58)),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 24%);
+      border: 1px solid rgba(255, 242, 218, 0.08);
+      backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+
+    .memory-title {
+      margin: 0 0 8px;
+      color: #fff6e9;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.18rem, 2vw, 1.88rem);
+      line-height: 1.28;
+    }
+
+    .memory-story {
+      margin: 0;
+      color: rgba(246, 239, 228, 0.84);
+      line-height: 1.95;
+      font-size: 0.96rem;
+    }
+
+    .timeline-shell {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px 58px;
+      padding-top: 18px;
+    }
+
+    .timeline-shell::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, transparent, rgba(223, 194, 145, 0.6), transparent);
+      box-shadow: 0 0 18px rgba(255, 218, 158, 0.12);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 10px 0;
+    }
+
+    .timeline-item:nth-child(odd) {
+      padding-right: 28px;
+    }
+
+    .timeline-item:nth-child(even) {
+      padding-left: 28px;
+      margin-top: 50px;
+    }
+
+    .timeline-card {
+      position: relative;
+      padding: 26px 26px 24px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at top right, rgba(255, 224, 166, 0.1), transparent 28%),
+        linear-gradient(180deg, rgba(255, 241, 220, 0.06), rgba(255, 255, 255, 0.02)),
+        rgba(24, 36, 32, 0.9);
+      border: 1px solid rgba(255, 236, 205, 0.1);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.45s var(--ease);
+    }
+
+    .timeline-card::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 240, 214, 0.08);
+      pointer-events: none;
+    }
+
+    .timeline-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 225, 176, 0.15);
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.25);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      top: 34px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #f4d7ac, #d5a767);
+      box-shadow: 0 0 0 8px rgba(223, 194, 145, 0.08), 0 0 24px rgba(236, 196, 132, 0.3), 0 0 40px rgba(255, 221, 169, 0.12);
+    }
+
+    .timeline-item:nth-child(odd) .timeline-dot {
+      right: -55px;
+    }
+
+    .timeline-item:nth-child(even) .timeline-dot {
+      left: -55px;
+    }
+
+    .timeline-date {
+      display: inline-flex;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: var(--gold);
+      background: rgba(255, 245, 226, 0.06);
+      border: 1px solid rgba(255, 233, 200, 0.08);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .timeline-title {
+      margin: 0 0 10px;
+      color: #fff5e5;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.5rem;
+      line-height: 1.26;
+      letter-spacing: 0.02em;
+    }
+
+    .timeline-desc {
+      margin: 0;
+      color: rgba(246, 239, 228, 0.78);
+      line-height: 1.95;
+      font-size: 0.97rem;
+    }
+
+    .timeline-icon {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      color: rgba(255, 239, 214, 0.36);
+      font-size: 1.3rem;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .note-card {
+      position: relative;
+      min-height: 240px;
+      padding: 24px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at top right, rgba(255, 222, 172, 0.12), transparent 24%),
+        linear-gradient(180deg, rgba(248, 236, 215, 0.1), rgba(255, 255, 255, 0.03)),
+        rgba(35, 49, 43, 0.88);
+      border: 1px solid rgba(255, 235, 202, 0.1);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.5s var(--ease), background 0.5s var(--ease);
+    }
+
+    .note-card:nth-child(odd) {
+      transform: rotate(-1.2deg);
+    }
+
+    .note-card:nth-child(even) {
+      transform: rotate(1.1deg);
+    }
+
+    .note-card:hover,
+    .note-card.active {
+      transform: translateY(-7px) rotate(0deg);
+      box-shadow: 0 30px 72px rgba(0, 0, 0, 0.3);
+      border-color: rgba(255, 223, 176, 0.18);
+    }
+
+    .note-card::before {
+      content: "";
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255, 227, 183, 0.18), rgba(255, 255, 255, 0.02));
+      filter: blur(2px);
+    }
+
+    .note-card::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 243, 224, 0.08);
+      pointer-events: none;
+    }
+
+    .note-label {
+      display: inline-flex;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 247, 232, 0.06);
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 235, 202, 0.08);
+    }
+
+    .note-text {
+      margin: 18px 0 0;
+      color: #fff6e8;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.32rem;
+      line-height: 1.6;
+    }
+
+    .note-secret {
+      margin-top: 18px;
+      color: rgba(246, 239, 228, 0.72);
+      line-height: 1.9;
+      font-size: 0.92rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.45s var(--ease), transform 0.45s var(--ease), filter 0.45s var(--ease);
+      filter: blur(4px);
+    }
+
+    .note-card.active .note-secret {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .letter-shell {
+      position: relative;
+      padding: 34px;
+      border-radius: 36px;
+      background:
+        radial-gradient(circle at top left, rgba(255, 226, 176, 0.12), transparent 28%),
+        linear-gradient(180deg, rgba(249, 236, 212, 0.07), rgba(255, 255, 255, 0.025)),
+        linear-gradient(180deg, rgba(24, 37, 33, 0.95), rgba(16, 24, 22, 0.96));
+      border: 1px solid rgba(255, 237, 205, 0.1);
+      box-shadow: var(--shadow-lift);
+      overflow: hidden;
+      transition: transform 0.55s var(--ease), box-shadow 0.55s var(--ease);
+    }
+
+    .letter-shell::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 243, 218, 0.08);
+      pointer-events: none;
+    }
+
+    .letter-shell.opened {
+      transform: translateY(-2px);
+      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 228, 182, 0.04);
+    }
+
+    .letter-shell:hover {
+      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 228, 182, 0.035);
+    }
+
+    .letter-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+
+    .letter-meta {
+      color: rgba(246, 239, 228, 0.68);
+      font-size: 0.92rem;
+      line-height: 1.9;
+    }
+
+    .letter-paper {
+      position: relative;
+      padding: 30px;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.22), transparent 26%),
+        linear-gradient(180deg, rgba(244, 233, 216, 0.96), rgba(236, 224, 206, 0.92));
+      color: #44352b;
+      border: 1px solid rgba(179, 145, 98, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -24px 40px rgba(160, 125, 89, 0.03), 0 16px 36px rgba(0, 0, 0, 0.16);
+      overflow: hidden;
+    }
+
+    .letter-paper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 18%),
+        repeating-linear-gradient(180deg, rgba(118, 92, 63, 0.03) 0 2px, transparent 2px 36px);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .letter-paper::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(147, 118, 82, 0.12);
+      pointer-events: none;
+    }
+
+    .letter-headline {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      color: #382b23;
+    }
+
+    .letter-preview {
+      margin: 0;
+      color: rgba(66, 53, 42, 0.78);
+      line-height: 2;
+      font-size: 1rem;
+    }
+
+    .letter-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 1.05s var(--ease-soft), margin-top 0.72s var(--ease), opacity 0.72s var(--ease), filter 0.72s var(--ease);
+      opacity: 0;
+      filter: blur(8px);
+    }
+
+    .letter-content.open {
+      max-height: 1400px;
+      margin-top: 28px;
+      opacity: 1;
+      filter: blur(0);
+    }
+
+    .letter-content p {
+      position: relative;
+      margin: 0 0 18px;
+      line-height: 2.08;
+      font-size: 1rem;
+      color: rgba(63, 50, 39, 0.92);
+    }
+
+    .letter-sign {
+      margin-top: 24px;
+      color: #5d4938;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      line-height: 1.9;
+    }
+
+    .eggs-wrap {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .egg-panel,
+    .egg-output {
+      padding: 30px;
+      border-radius: 32px;
+      background:
+        radial-gradient(circle at top right, rgba(255, 222, 164, 0.1), transparent 28%),
+        linear-gradient(180deg, rgba(255, 243, 224, 0.07), rgba(255, 255, 255, 0.025)),
+        rgba(22, 35, 30, 0.92);
+      border: 1px solid rgba(255, 236, 205, 0.1);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .egg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .egg-btn {
+      text-align: left;
+      padding: 18px;
+      border-radius: 24px;
+      color: var(--text);
+      background: linear-gradient(180deg, rgba(255, 246, 230, 0.06), rgba(255, 246, 230, 0.03));
+      border: 1px solid rgba(255, 236, 205, 0.08);
+      line-height: 1.7;
+      min-height: 106px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+
+    .egg-btn strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1rem;
+      color: #fff6e7;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .egg-btn span {
+      color: rgba(246, 239, 228, 0.68);
+      font-size: 0.92rem;
+    }
+
+    .egg-btn:hover,
+    .egg-btn.active {
+      background: linear-gradient(180deg, rgba(255, 248, 236, 0.08), rgba(255, 248, 236, 0.05));
+      border-color: rgba(255, 222, 173, 0.15);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .egg-output {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      overflow: hidden;
+      transition: transform 0.52s var(--ease), box-shadow 0.52s var(--ease), border-color 0.52s var(--ease);
+    }
+
+    .egg-output::before {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      right: -100px;
+      bottom: -120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 220, 158, 0.16), transparent 66%);
+      pointer-events: none;
+    }
+
+    .egg-output.active {
+      transform: translateY(-3px);
+      box-shadow: 0 30px 72px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 227, 184, 0.04);
+      border-color: rgba(255, 226, 180, 0.12);
+    }
+
+    .egg-title {
+      margin: 0;
+      color: #fff4e3;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.9rem;
+    }
+
+    .egg-message {
+      min-height: 180px;
+      margin: 0;
+      color: rgba(246, 239, 228, 0.82);
+      line-height: 2.05;
+      font-size: 1.02rem;
+      transition: opacity 0.45s var(--ease), transform 0.45s var(--ease), filter 0.45s var(--ease);
+    }
+
+    .egg-message.swap {
+      opacity: 0;
+      transform: translateY(8px);
+      filter: blur(6px);
+    }
+
+    .egg-mini {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .egg-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 247, 232, 0.06);
+      border: 1px solid rgba(255, 236, 205, 0.08);
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .footer {
+      position: relative;
+      padding: 132px 0 84px;
+      overflow: hidden;
+    }
+
+    .footer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, transparent, rgba(255, 224, 164, 0.08) 34%, rgba(255, 241, 219, 0.03)),
+        radial-gradient(circle at 50% 110%, rgba(255, 214, 145, 0.2), transparent 34%);
+      pointer-events: none;
+    }
+
+    .footer-card {
+      position: relative;
+      padding: 40px 34px;
+      border-radius: 36px;
+      background:
+        radial-gradient(circle at top, rgba(255, 224, 172, 0.1), transparent 26%),
+        linear-gradient(180deg, rgba(250, 239, 220, 0.06), rgba(255, 255, 255, 0.02)),
+        rgba(17, 28, 24, 0.92);
+      border: 1px solid rgba(255, 237, 205, 0.08);
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .footer-card::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 242, 220, 0.08);
+      pointer-events: none;
+    }
+
+    .footer-line {
+      margin: 0 auto 14px;
+      max-width: 760px;
+      color: #fff7eb;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.95rem, 3.3vw, 3rem);
+      line-height: 1.45;
+    }
+
+    .footer-sub {
+      margin: 0 auto;
+      max-width: 620px;
+      color: rgba(246, 239, 228, 0.68);
+      line-height: 1.95;
+      font-size: 0.98rem;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(18px) scale(0.985);
+      min-width: min(560px, calc(100vw - 30px));
+      max-width: min(680px, calc(100vw - 30px));
+      padding: 16px 18px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at left top, rgba(255, 226, 172, 0.12), transparent 22%),
+        linear-gradient(180deg, rgba(255, 241, 220, 0.14), rgba(255, 255, 255, 0.03)),
+        rgba(19, 30, 26, 0.94);
+      border: 1px solid rgba(255, 237, 206, 0.14);
+      color: #fff2dd;
+      line-height: 1.8;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.26), 0 0 0 1px rgba(255, 226, 178, 0.03);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.42s var(--ease), transform 0.42s var(--ease), filter 0.42s var(--ease);
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      filter: blur(6px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .toast-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 247, 231, 0.06);
+      border: 1px solid rgba(255, 234, 203, 0.08);
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .toast-text {
+      color: #fff2dd;
+      font-size: 0.98rem;
+      line-height: 1.85;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px) scale(0.988);
+      filter: blur(12px);
+      transition: opacity 1s var(--ease-soft), transform 1s var(--ease-soft), filter 1s var(--ease-soft);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .lift:hover {
+      transform: translateY(-5px);
+    }
+
+    @keyframes breathe {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.82;
+      }
+      50% {
+        transform: scale(1.08);
+        opacity: 1;
+      }
+    }
+
+    @keyframes twinkle {
+      0% {
+        opacity: 0.58;
+        transform: translateY(0) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(3px) scale(1.02);
+      }
+    }
+
+    @keyframes floaty {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px) rotate(0.5deg);
+      }
+    }
+
+    @keyframes snowFall {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.8);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.72;
+      }
+      100% {
+        transform: translate3d(18px, 112vh, 0) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255, 222, 170, 0.12);
+      }
+      50% {
+        box-shadow: 0 0 0 14px rgba(255, 222, 170, 0);
+      }
+    }
+
+    .pulse-soft {
+      animation: gentlePulse 0.9s var(--ease);
+    }
+
+    @media (max-width: 1100px) {
+      .hero-inner,
+      .blessing-wrap,
+      .eggs-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-side {
+        min-height: auto;
+      }
+
+      .memory-card.large,
+      .memory-card.tall,
+      .memory-card {
+        grid-column: span 6;
+      }
+
+      .notes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-title {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .section {
+        padding: 82px 0;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 96px;
+        padding-bottom: 46px;
+      }
+
+      .hero-card,
+      .gift-box,
+      .blessing-card,
+      .blessing-side,
+      .letter-shell,
+      .egg-panel,
+      .egg-output,
+      .footer-card {
+        border-radius: 28px;
+      }
+
+      .hero-card,
+      .gift-box,
+      .letter-shell,
+      .egg-panel,
+      .egg-output,
+      .footer-card,
+      .blessing-card {
+        padding: 24px;
+      }
+
+      .hero-title {
+        font-size: clamp(2.8rem, 13vw, 4.2rem);
+        line-height: 0.96;
+      }
+
+      .hero-subtitle {
+        max-width: 100%;
+      }
+
+      .floating-badge {
+        position: static;
+        animation: none;
+        max-width: none;
+      }
+
+      .gift-box {
+        min-height: 400px;
+      }
+
+      .gift-core {
+        padding-top: 138px;
+        padding-bottom: 26px;
+      }
+
+      .hero .container::before,
+      .hero-side::before {
+        display: none;
+      }
+
+      .memory-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .memory-card.large,
+      .memory-card.tall,
+      .memory-card {
+        grid-column: auto;
+        min-height: 310px;
+      }
+
+      .timeline-shell {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .timeline-shell::before {
+        left: 12px;
+        transform: none;
+      }
+
+      .timeline-item:nth-child(odd),
+      .timeline-item:nth-child(even) {
+        padding: 0 0 0 38px;
+        margin-top: 0;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-dot,
+      .timeline-item:nth-child(even) .timeline-dot {
+        left: 6px;
+        right: auto;
+      }
+
+      .notes-grid,
+      .egg-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .letter-top {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(100vw - 22px, 100%);
+      }
+
+      .section-kicker,
+      .ribbon,
+      .recipient,
+      .memory-tag,
+      .timeline-date,
+      .note-label,
+      .egg-pill {
+        letter-spacing: 0.12em;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .gift-box {
+        min-height: 360px;
+      }
+
+      .gift-lid {
+        width: 180px;
+      }
+
+      .gift-bow {
+        width: 150px;
+      }
+
+      .blessing-side,
+      .memory-content,
+      .timeline-card,
+      .note-card,
+      .letter-paper {
+        padding: 18px;
+      }
+
+      .section-title {
+        font-size: clamp(1.9rem, 9vw, 2.4rem);
+      }
+
+      .hero-card {
+        padding: 22px 20px 24px;
+      }
+
+      .hero-subtitle,
+      .section-desc,
+      .egg-message,
+      .footer-sub {
+        font-size: 0.97rem;
+      }
+
+      .note-text {
+        font-size: 1.2rem;
+      }
+
+      .toast {
+        bottom: 18px;
+        min-width: calc(100vw - 20px);
+        max-width: calc(100vw - 20px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-lights" aria-hidden="true">
+        <svg viewBox="0 0 1000 120" preserveAspectRatio="none">
+          <path d="M0,34 C110,88 180,8 300,54 C420,102 540,16 676,62 C780,98 904,20 1000,56" fill="none" stroke="rgba(255,241,220,0.46)" stroke-width="2.6" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="hero-snow" id="heroSnow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-card reveal">
+          <div class="ribbon">Christmas Keepsake</div>
+          <h1 class="hero-title" id="heroTitle"></h1>
+          <p class="hero-subtitle" id="heroSubtitle"></p>
+          <div class="recipient" id="heroRecipient"></div>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="openGiftBtn" type="button">打开这份小礼物</button>
+            <button class="btn btn-secondary" type="button" data-scroll="#blessing">继续往下看</button>
+          </div>
+          <p class="hero-whisper" id="heroWhisper"></p>
+        </div>
+
+        <div class="hero-side reveal">
+          <div class="gift-box">
+            <div class="gift-lid" aria-hidden="true"></div>
+            <div class="gift-bow" aria-hidden="true"></div>
+            <div class="gift-core">
+              <span class="gift-label">Wrapped with warm light</span>
+              <p class="gift-line" id="giftLine"></p>
+              <p class="gift-secret" id="giftSecret"></p>
+            </div>
+          </div>
+          <button class="floating-badge" type="button" id="winterLightTag">
+            <strong>Winter Light</strong>
+            点一下，会有一句悄悄留给你的节日话。
+          </button>
+          <button class="floating-badge" type="button" id="cozyNightTag">
+            <strong>Cozy Night</strong>
+            像把灯光、围巾和一点安静都放进来了一样。
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" id="blessing">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">Main Blessing</span>
+            <h2 class="section-title" id="blessingSectionTitle"></h2>
+            <p class="section-desc" id="blessingSectionDesc"></p>
+          </div>
+
+          <div class="blessing-wrap">
+            <article class="blessing-card reveal">
+              <span class="card-mark">A Card Kept For You</span>
+              <h3 class="card-title" id="blessingCardTitle"></h3>
+              <div class="blessing-text" id="blessingParagraphs"></div>
+            </article>
+
+            <aside class="blessing-side reveal" id="blessingAside"></aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">Winter Memory Album</span>
+            <h2 class="section-title" id="memorySectionTitle"></h2>
+            <p class="section-desc" id="memorySectionDesc"></p>
+          </div>
+          <div class="memory-grid" id="memoryGrid"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">The Story Of This Year</span>
+            <h2 class="section-title" id="timelineSectionTitle"></h2>
+            <p class="section-desc" id="timelineSectionDesc"></p>
+          </div>
+          <div class="timeline-shell" id="timelineShell"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">Little Notes In The Box</span>
+            <h2 class="section-title" id="notesSectionTitle"></h2>
+            <p class="section-desc" id="notesSectionDesc"></p>
+          </div>
+          <div class="notes-grid" id="notesGrid"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">A Longer Letter</span>
+            <h2 class="section-title" id="letterSectionTitle"></h2>
+            <p class="section-desc" id="letterSectionDesc"></p>
+          </div>
+
+          <div class="letter-shell reveal">
+            <div class="letter-top">
+              <div>
+                <div class="card-mark" id="letterDate"></div>
+                <h3 class="card-title" id="letterTitle"></h3>
+              </div>
+              <div class="letter-meta" id="letterMeta"></div>
+            </div>
+
+            <div class="letter-paper">
+              <h4 class="letter-headline" id="letterHeadline"></h4>
+              <p class="letter-preview" id="letterPreview"></p>
+              <button class="btn btn-primary" id="toggleLetterBtn" type="button">展开这封信</button>
+              <div class="letter-content" id="letterContent"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">Little Hidden Delights</span>
+            <h2 class="section-title" id="eggSectionTitle"></h2>
+            <p class="section-desc" id="eggSectionDesc"></p>
+          </div>
+
+          <div class="eggs-wrap">
+            <div class="egg-panel reveal">
+              <div class="egg-grid" id="eggGrid"></div>
+            </div>
+            <div class="egg-output reveal">
+              <div>
+                <h3 class="egg-title">今天掉出来的一点小惊喜</h3>
+                <p class="egg-message" id="eggMessage"></p>
+              </div>
+              <div class="egg-mini">
+                <span class="egg-pill">warmth</span>
+                <span class="egg-pill">gift feeling</span>
+                <span class="egg-pill">winter glow</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-card reveal">
+          <p class="footer-line" id="footerLine"></p>
+          <p class="footer-sub" id="footerSub"></p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /**
+     * ================================
+     * 内容配置区：后续复用时主要改这里
+     * ================================
+     * 你通常只需要修改：
+     * 1. recipientName / hero / blessing / letter
+     * 2. memories 里的标题、说明、图片地址
+     * 3. timeline / notes / easterEggs 的文案
+     * 4. footer 的收尾祝福
+     */
+    const CONTENT = {
+      pageTitle: "圣诞温暖礼物网页",
+      recipientName: "For 星星",
+      hero: {
+        title: "送你一份冬天的小礼物",
+        subtitle: "这不是一张普通的节日页面，而是一份被认真包好、带着暖光和祝福感的小小冬日礼物。",
+        whisper: "愿你打开这一页的时候，会先感受到一点安静、一点灯光、一点节日夜里的温柔，然后再慢慢看见那些我想认真送给你的祝福。",
+        giftLine: "有些礼物不是用手拆开的，而是被一点一点感受到的。",
+        giftSecrets: [
+          "今天这页的第一层包装里，放的是一句很轻的祝福：愿你这一段时间都被温柔对待。",
+          "如果冬夜会发光，我希望那道光刚好落在你喜欢的生活里。",
+          "想把一些不太擅长大声说的话，安静地包进这个节日里送给你。"
+        ],
+        hiddenMessages: [
+          "这个圣诞节，想把一点点安稳、好看和暖意留给你。",
+          "愿你在冬天里遇见的，不只有冷风，也有灯光、热茶和很轻的好运。",
+          "如果这一页像一份礼物，那里面最想送出的，是一句认真准备过的祝福。"
+        ]
+      },
+      blessing: {
+        sectionTitle: "像正式写给你的节日祝福卡",
+        sectionDesc: "比起一句简单的圣诞快乐，我更想把一些柔和的、适合冬天收藏的祝福，好好放在这里。",
+        cardTitle: "愿你在这个冬天，也被温柔、灯光和爱意好好包围",
+        paragraphs: [
+          "有时候我会觉得，真正让人记住的节日，不一定是那些特别热闹的时刻，而是某一盏小灯、某一句轻轻的问候、某个被认真对待的晚上。",
+          "所以这一次，想把祝福做得慢一点，也认真一点。不是匆匆发出的一句问候，而是一份希望你点开以后，会觉得心里暖一下的小礼物。",
+          "希望你最近的疲惫都能被温柔接住，希望你喜欢的日子慢慢变多，希望这个冬天里有很多小事，都能恰好让你觉得生活还是值得期待。",
+          "也希望你知道，在这页被留出来的位置里，确实有一份祝福，是专门为你准备的。"
+        ],
+        sideCards: [
+          {
+            title: "Gift Note",
+            text: "你可以把这里改成昵称、专属称呼，或者一句只有你们彼此才懂的小暗号。"
+          },
+          {
+            title: "Little Reminder",
+            text: "如果后面你想换成自己的照片，只需要把下方相册配置里的 image 地址替换成本地图片路径即可。"
+          },
+          {
+            title: "Tonight's Wish",
+            text: "愿年末所有轻轻闪着光的事情，都慢一点靠近你。"
+          }
+        ]
+      },
+      memories: {
+        sectionTitle: "被认真收藏的冬日小瞬间",
+        sectionDesc: "这一块不想做成普通的照片列表，而更像一本节日礼物画册。那些看起来很平常的小瞬间，换一种方式装起来，也会变得很值得被珍藏。",
+        items: [
+          {
+            size: "large",
+            tag: "Favorite December",
+            date: "12 / 03",
+            title: "一起去看灯的时候，空气都变得很慢",
+            story: "晚风有点冷，可是灯一盏一盏亮起来的时候，会让人想把那天的路都好好记住。后来回想起来，真正留在记忆里的，不是灯有多漂亮，而是那种很安静的陪伴感。",
+            image: "",
+            background: "linear-gradient(135deg, rgba(114, 58, 63, 0.76), rgba(30, 48, 43, 0.96)), radial-gradient(circle at 20% 20%, rgba(255, 214, 144, 0.24), transparent 30%), radial-gradient(circle at 80% 72%, rgba(255, 244, 228, 0.15), transparent 24%)",
+            hidden: "有些冬天的夜晚，会因为身边的人而变得特别值得收藏。"
+          },
+          {
+            size: "tall",
+            tag: "Wrapped Memory",
+            date: "11 / 21",
+            title: "一杯热饮，也很适合被放进礼物盒",
+            story: "有时候温暖不是很大的事情，而是刚好递过来的一杯热饮、刚好被记得的口味，还有刚好被照顾到的心情。",
+            image: "",
+            background: "linear-gradient(155deg, rgba(52, 72, 63, 0.92), rgba(22, 31, 28, 0.96)), radial-gradient(circle at 30% 24%, rgba(255, 226, 176, 0.18), transparent 28%), radial-gradient(circle at 70% 84%, rgba(157, 68, 77, 0.18), transparent 28%)",
+            hidden: "如果一份礼物有温度，那它应该也会像热饮一样，慢慢把人暖起来。"
+          },
+          {
+            size: "",
+            tag: "Cozy Night",
+            date: "10 / 18",
+            title: "某个普通晚饭，也在后来变得很难忘",
+            story: "原来很多值得记住的时刻，并没有多隆重。只是一起坐下来，说了一些今天发生的事，时间就自然变得柔软了。",
+            image: "",
+            background: "linear-gradient(135deg, rgba(45, 58, 52, 0.92), rgba(22, 31, 28, 0.96)), radial-gradient(circle at 70% 20%, rgba(250, 214, 153, 0.16), transparent 28%)",
+            hidden: "真正珍贵的常常不是大场面，而是愿意陪你过普通日子的人。"
+          },
+          {
+            size: "",
+            tag: "Little Holiday Scene",
+            date: "09 / 29",
+            title: "街边的小店、黄昏、和一句随口聊起的话",
+            story: "很多回忆不是当下就知道会珍贵的，是后来某一刻忽然想起来，才发现它们一直在发着一点点光。",
+            image: "",
+            background: "linear-gradient(145deg, rgba(113, 75, 56, 0.82), rgba(28, 40, 35, 0.96)), radial-gradient(circle at 20% 80%, rgba(255, 220, 170, 0.14), transparent 28%)",
+            hidden: "那些随手收下的普通片段，后来会长成特别柔软的回忆。"
+          },
+          {
+            size: "large",
+            tag: "Winter Light",
+            date: "12 / 20",
+            title: "想把这一年的好心情，轻轻打包成礼物",
+            story: "不是每一天都很热闹，但总有一些时刻值得被认真留下。看见照片的时候，会忽然明白，原来已经一起走过了这么多很温柔的小日子。",
+            image: "",
+            background: "linear-gradient(135deg, rgba(33, 49, 44, 0.94), rgba(14, 21, 19, 0.98)), radial-gradient(circle at 18% 20%, rgba(255, 230, 186, 0.18), transparent 24%), radial-gradient(circle at 82% 18%, rgba(147, 52, 64, 0.2), transparent 26%), radial-gradient(circle at 70% 78%, rgba(255, 242, 219, 0.14), transparent 22%)",
+            hidden: "如果把回忆重新排版，它们就像被系上丝带的礼物一样。"
+          }
+        ]
+      },
+      timeline: {
+        sectionTitle: "从某个普通日子，慢慢走到圣诞",
+        sectionDesc: "节日的意义，很多时候并不只在那一天本身，而是在回头看的时候，会发现有一些人和一些片段，已经把这一年悄悄变得很值得。",
+        items: [
+          {
+            date: "03 Mar",
+            title: "一个其实很普通，但后来想起会笑的日子",
+            desc: "那天没有特别盛大，只是气氛很好、话也刚刚好。后来再想起，才发现很多关系的温度，都是从这些轻轻的小瞬间开始的。",
+            icon: "✦"
+          },
+          {
+            date: "18 Jun",
+            title: "第一次觉得，某些陪伴真的会让时间变柔软",
+            desc: "有些人出现以后，日子不会突然变得轰轰烈烈，但会让平常的生活多出一种安稳感，好像很多事情都没那么急了。",
+            icon: "❉"
+          },
+          {
+            date: "29 Sep",
+            title: "秋天开始的时候，回忆已经在慢慢积累",
+            desc: "一起吃饭、一起走路、一起说一些当时看起来很平常的话。等到季节往前走，才会发现这些片段都已经被悄悄留下。",
+            icon: "✧"
+          },
+          {
+            date: "12 Dec",
+            title: "终于到了适合把祝福认真包起来的时候",
+            desc: "天气变冷、灯也亮起来，整座城市都像在提醒人，可以把想说的话说得更温柔一点，把在意的人放得更郑重一点。",
+            icon: "✷"
+          }
+        ]
+      },
+      notes: {
+        sectionTitle: "像夹在礼物盒里的节日小纸条",
+        sectionDesc: "有些祝福不需要说得很大声。它们像被轻轻折起来的小纸条，适合在某个晚上安静地读到。",
+        items: [
+          {
+            label: "small note 01",
+            text: "愿这个冬天，也有人认真把温暖送到你身边。",
+            secret: "也愿你在需要被安慰的时候，刚好就有一盏灯、一杯热的东西、或者一个愿意听你说话的人。"
+          },
+          {
+            label: "small note 02",
+            text: "有些礼物不是拆开的，是慢慢被感受到的。",
+            secret: "也许是一页页面，也许是一句被记住的话，也许只是你突然意识到，原来自己被认真放在心上过。"
+          },
+          {
+            label: "small note 03",
+            text: "希望这个圣诞节，你会被很多柔软的小事包围。",
+            secret: "比如喜欢的天气、喜欢的食物、刚好顺利的一天，和一些不需要太用力就能得到的好心情。"
+          },
+          {
+            label: "small note 04",
+            text: "如果冬天有形状，我希望它像暖灯光和你喜欢的安静。",
+            secret: "不吵、不急，带一点壁炉边的温度，也带一点被珍惜的仪式感。"
+          },
+          {
+            label: "small note 05",
+            text: "祝你在这一年的最后，也能被生活轻轻抱一下。",
+            secret: "那些辛苦过、赶路过、没有来得及说出口的部分，都希望被好好安放。"
+          },
+          {
+            label: "small note 06",
+            text: "愿你接下来的日子，也有很多值得期待的小亮光。",
+            secret: "不一定都很大，但最好每一件都刚好能把心情照亮一点。"
+          }
+        ]
+      },
+      letter: {
+        sectionTitle: "礼物最后一层，留给你的一封信",
+        sectionDesc: "这一部分想保留一点正式感，像拆到最后，终于看见一页真正写给你的信。",
+        date: "December 24",
+        title: "A Letter Meant To Be Kept",
+        meta: "可以把这里改成日期、地点、昵称，或者一句只属于你们的签名说明。",
+        headline: "写在年末和圣诞夜之间",
+        preview: "如果你愿意，就把这封信慢慢打开。它不急着一下子说完，而是想把那些更长、更郑重一点的祝福，好好留在这里。",
+        paragraphs: [
+          "想做这一页的时候，脑子里一直有一个很简单的念头：如果祝福也可以被认真包装，那它应该不只是停在一句节日快乐上。它可以有暖光、有留白、有被好好摆放的位置，也可以像礼物一样，被慢慢打开。",
+          "所以我把很多想说的话都放在这里了。希望你点开的时候，会先感觉到一点安静，然后感觉到一点温暖，最后再发现，原来真的有人愿意为了你，把一句祝福做得稍微认真一点、漂亮一点，也留得久一点。",
+          "这一年里，我们都各自有过赶路的时候，也有过情绪不太明亮的时候。可是冬天总有一种很奇怪的力量，它会让人想停一下，想去珍惜一些人，也想把那些本来容易被略过的小瞬间重新看一遍。",
+          "如果可以的话，我希望你在接下来的日子里，还是会常常遇见让你开心的事情。希望你想做的事慢慢有结果，希望你在疲惫的时候能被照顾，希望你喜欢的生活离你越来越近。也希望你偶尔低落的时候，别忘了自己其实很值得被温柔对待。",
+          "至于这个圣诞节，我最想送出的，并不是一段多华丽的话，而是一种很轻、但很真诚的心意。就是想让你知道：在这一页里，在这些被灯光照着的文字里，有一份祝福是真的专门留给你的。",
+          "愿你在这个冬天里，能拥有暖一点的夜晚、顺一点的日子、稳一点的心情，还有一些刚刚好的惊喜。也愿你被喜欢的事陪伴，被在意的人惦记，被生活偶尔偏爱。"
+        ],
+        signature: "With warmth and good wishes,\nSomeone who wanted to prepare a little Christmas gift for you"
+      },
+      easterEggs: {
+        sectionTitle: "留几处轻轻发光的小彩蛋",
+        sectionDesc: "不是小游戏，而是一些被藏起来的小反馈。点一点，会像拆到礼物里额外放的小纸片那样，慢慢掉出一句话。",
+        buttons: [
+          {
+            key: "gift",
+            title: "拆开一个小礼物",
+            desc: "随机掉出一句隐藏祝福。"
+          },
+          {
+            key: "warmth",
+            title: "今日小温暖",
+            desc: "看今天属于你的那一句。"
+          },
+          {
+            key: "luck",
+            title: "圣诞好运签",
+            desc: "抽一张带暖意的小签。"
+          },
+          {
+            key: "light",
+            title: "点亮这页",
+            desc: "让暖光更明显一点。"
+          },
+          {
+            key: "more",
+            title: "查看更多",
+            desc: "再送你一句额外的话。"
+          },
+          {
+            key: "gentle",
+            title: "今年最后一点温柔",
+            desc: "适合慢慢读的一句长一点的祝福。"
+          }
+        ],
+        outputDefault: "当你点开这些小彩蛋的时候，我希望它们不是很热闹的效果，而更像礼物里顺手夹进去的小纸条，轻轻地，把一点暖意递给你。",
+        pools: {
+          gift: [
+            "愿你这个冬天收到的不只是礼物，还有被认真惦记着的感觉。",
+            "如果这页是一只礼盒，那里面最想送给你的，是平安、顺利和一点好心情。",
+            "拆开的不是一句话，是一份慢慢靠近你的温柔。"
+          ],
+          warmth: [
+            "今天的小温暖：希望你醒来时心情平稳，出门时风不太冷，回家的路上灯光刚刚好。",
+            "今天的小温暖：希望你喜欢的人事物，都在慢慢靠近你。",
+            "今天的小温暖：愿你的疲惫被看见，愿你的开心被放大。"
+          ],
+          luck: [
+            "好运签：接下来会有一件轻轻照亮你心情的小事发生。",
+            "好运签：你会在不经意的时候，收到一句让自己觉得很值得的话。",
+            "好运签：这个冬天里，会有某个瞬间让你觉得，生活还是很温柔。"
+          ],
+          more: [
+            "额外掉落：希望你在年末回头看的时候，会觉得这一年也有不少值得收藏的光。",
+            "额外掉落：愿你把自己照顾得很好，也愿别人对你的好都恰到好处。",
+            "额外掉落：如果心情偶尔下雪，也希望总有人替你把灯先点亮。"
+          ],
+          gentle: [
+            "如果要把今年最后一点温柔留给你，我希望它是这样的：无论这一年有多少忙碌、多少赶路、多少没有来得及整理的情绪，到了冬天，也依然有人愿意认真对你说一声，辛苦了，接下来的日子也请慢慢变好。",
+            "如果要送你一句长一点的话，那就是：愿你在未来的很多普通日子里，也能持续感受到被珍惜、被理解、被生活偏爱一点点的幸运。",
+            "今年最后一点温柔，想换成一个不太夸张但很真诚的祝福：愿你平安、顺利、被喜欢，也被这个世界轻一点地对待。"
+          ]
+        }
+      },
+      footer: {
+        line: "愿这个冬天，灯光、礼物和你想见的人，都在身边。",
+        sub: "如果冬天会留下什么，我希望是一些温柔、一些好心情，以及一份刚好适合送给你的节日心意。"
+      }
+    };
+
+    document.title = CONTENT.pageTitle;
+
+    const $ = (selector) => document.querySelector(selector);
+    const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+    function createParagraphs(target, items) {
+      target.innerHTML = items.map((text) => `<p>${text}</p>`).join("");
+    }
+
+    function randomPick(list) {
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function pulseOnce(element) {
+      if (!element) return;
+      element.classList.remove("pulse-soft");
+      void element.offsetWidth;
+      element.classList.add("pulse-soft");
+      clearTimeout(element._pulseTimer);
+      element._pulseTimer = setTimeout(() => {
+        element.classList.remove("pulse-soft");
+      }, 900);
+    }
+
+    function showToast(message, label = "Little Surprise") {
+      const toast = $("#toast");
+      toast.innerHTML = `
+        <div class="toast-badge">${label}</div>
+        <div class="toast-text">${message}</div>
+      `;
+      toast.classList.add("show");
+      pulseOnce(toast);
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3200);
+    }
+
+    function swapText(el, text) {
+      el.classList.add("swap");
+      window.setTimeout(() => {
+        el.textContent = text;
+        el.classList.remove("swap");
+      }, 180);
+    }
+
+    function renderHero() {
+      $("#heroTitle").textContent = CONTENT.hero.title;
+      $("#heroSubtitle").textContent = CONTENT.hero.subtitle;
+      $("#heroRecipient").textContent = CONTENT.recipientName;
+      $("#heroWhisper").textContent = CONTENT.hero.whisper;
+      $("#giftLine").textContent = CONTENT.hero.giftLine;
+      $("#giftSecret").textContent = CONTENT.hero.giftSecrets[0];
+    }
+
+    function renderBlessing() {
+      $("#blessingSectionTitle").textContent = CONTENT.blessing.sectionTitle;
+      $("#blessingSectionDesc").textContent = CONTENT.blessing.sectionDesc;
+      $("#blessingCardTitle").textContent = CONTENT.blessing.cardTitle;
+      createParagraphs($("#blessingParagraphs"), CONTENT.blessing.paragraphs);
+      $("#blessingAside").innerHTML = CONTENT.blessing.sideCards
+        .map((item) => `
+          <div class="mini">
+            <strong>${item.title}</strong>
+            <div>${item.text}</div>
+          </div>
+        `)
+        .join("");
+    }
+
+    function renderMemories() {
+      $("#memorySectionTitle").textContent = CONTENT.memories.sectionTitle;
+      $("#memorySectionDesc").textContent = CONTENT.memories.sectionDesc;
+
+      const grid = $("#memoryGrid");
+      grid.innerHTML = CONTENT.memories.items
+        .map((item) => {
+          const background = item.image
+            ? `linear-gradient(180deg, rgba(8, 11, 10, 0.12), rgba(8, 8, 8, 0.44)), url('${item.image}') center / cover no-repeat`
+            : item.background;
+
+          return `
+            <article class="memory-card ${item.size} reveal" style="--memory-bg:${background}" data-hidden="${item.hidden}">
+              <div class="memory-top">
+                <span class="memory-tag">${item.tag}</span>
+                <span class="memory-date">${item.date}</span>
+              </div>
+              <div class="memory-content">
+                <h3 class="memory-title">${item.title}</h3>
+                <p class="memory-story">${item.story}</p>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      $$(".memory-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          showToast(card.dataset.hidden);
+        });
+      });
+    }
+
+    function renderTimeline() {
+      $("#timelineSectionTitle").textContent = CONTENT.timeline.sectionTitle;
+      $("#timelineSectionDesc").textContent = CONTENT.timeline.sectionDesc;
+
+      $("#timelineShell").innerHTML = CONTENT.timeline.items
+        .map((item) => `
+          <div class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <article class="timeline-card">
+              <span class="timeline-icon" aria-hidden="true">${item.icon}</span>
+              <div class="timeline-date">${item.date}</div>
+              <h3 class="timeline-title">${item.title}</h3>
+              <p class="timeline-desc">${item.desc}</p>
+            </article>
+          </div>
+        `)
+        .join("");
+    }
+
+    function renderNotes() {
+      $("#notesSectionTitle").textContent = CONTENT.notes.sectionTitle;
+      $("#notesSectionDesc").textContent = CONTENT.notes.sectionDesc;
+
+      $("#notesGrid").innerHTML = CONTENT.notes.items
+        .map((item) => `
+          <article class="note-card reveal" tabindex="0">
+            <span class="note-label">${item.label}</span>
+            <p class="note-text">${item.text}</p>
+            <div class="note-secret">${item.secret}</div>
+          </article>
+        `)
+        .join("");
+
+      $$(".note-card").forEach((card) => {
+        const toggle = () => {
+          const willOpen = !card.classList.contains("active");
+          $$(".note-card.active").forEach((item) => {
+            if (item !== card) item.classList.remove("active");
+          });
+          card.classList.toggle("active", willOpen);
+          if (willOpen) {
+            pulseOnce(card);
+          }
+        };
+        card.addEventListener("click", toggle);
+        card.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            toggle();
+          }
+        });
+      });
+    }
+
+    function renderLetter() {
+      $("#letterSectionTitle").textContent = CONTENT.letter.sectionTitle;
+      $("#letterSectionDesc").textContent = CONTENT.letter.sectionDesc;
+      $("#letterDate").textContent = CONTENT.letter.date;
+      $("#letterTitle").textContent = CONTENT.letter.title;
+      $("#letterMeta").textContent = CONTENT.letter.meta;
+      $("#letterHeadline").textContent = CONTENT.letter.headline;
+      $("#letterPreview").textContent = CONTENT.letter.preview;
+
+      const body = $("#letterContent");
+      body.innerHTML = `
+        ${CONTENT.letter.paragraphs.map((text) => `<p>${text}</p>`).join("")}
+        <div class="letter-sign">${CONTENT.letter.signature.replace(/\n/g, "<br />")}</div>
+      `;
+    }
+
+    function renderEggs() {
+      $("#eggSectionTitle").textContent = CONTENT.easterEggs.sectionTitle;
+      $("#eggSectionDesc").textContent = CONTENT.easterEggs.sectionDesc;
+      $("#eggMessage").textContent = CONTENT.easterEggs.outputDefault;
+
+      $("#eggGrid").innerHTML = CONTENT.easterEggs.buttons
+        .map((item) => `
+          <button class="btn egg-btn" type="button" data-egg="${item.key}">
+            <strong>${item.title}</strong>
+            <span>${item.desc}</span>
+          </button>
+        `)
+        .join("");
+    }
+
+    function renderFooter() {
+      $("#footerLine").textContent = CONTENT.footer.line;
+      $("#footerSub").textContent = CONTENT.footer.sub;
+    }
+
+    function initScrollButtons() {
+      $$("[data-scroll]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const target = document.querySelector(button.dataset.scroll);
+          target?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
+
+    function initLetterToggle() {
+      const button = $("#toggleLetterBtn");
+      const content = $("#letterContent");
+      const shell = $(".letter-shell");
+      let opened = false;
+
+      button.addEventListener("click", () => {
+        opened = !opened;
+        content.classList.toggle("open", opened);
+        shell.classList.toggle("opened", opened);
+        button.textContent = opened ? "把信轻轻收起" : "展开这封信";
+        pulseOnce(shell);
+      });
+    }
+
+    function initHeroInteractions() {
+      const giftSecret = $("#giftSecret");
+      const giftBox = $(".gift-box");
+
+      $("#openGiftBtn").addEventListener("click", () => {
+        swapText(giftSecret, randomPick(CONTENT.hero.giftSecrets));
+        pulseOnce(giftBox);
+        showToast(randomPick(CONTENT.hero.hiddenMessages), "Gift Opened");
+      });
+
+      $("#winterLightTag").addEventListener("click", () => {
+        pulseOnce($("#winterLightTag"));
+        showToast("冬夜的小留言：愿你被自己喜欢的生活方式，慢慢接住。", "Winter Light");
+      });
+
+      $("#cozyNightTag").addEventListener("click", () => {
+        pulseOnce($("#cozyNightTag"));
+        showToast("Cozy Night：希望你今晚也能拥有一段不被打扰、安静发光的时间。", "Cozy Night");
+      });
+    }
+
+    function initEggInteractions() {
+      const messageEl = $("#eggMessage");
+      const outputEl = $(".egg-output");
+
+      function updateMessage(text) {
+        swapText(messageEl, text);
+        outputEl.classList.add("active");
+        pulseOnce(outputEl);
+        clearTimeout(updateMessage.timer);
+        updateMessage.timer = setTimeout(() => {
+          outputEl.classList.remove("active");
+        }, 1300);
+      }
+
+      $("#eggGrid").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-egg]");
+        if (!button) return;
+
+        $$(".egg-btn.active").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+
+        const key = button.dataset.egg;
+        if (key === "light") {
+          document.body.classList.toggle("lit");
+          updateMessage(document.body.classList.contains("lit")
+            ? "这一页已经被点亮了一点点。愿你接下来的日子，也多一些这样不刺眼、但很舒服的亮光。"
+            : "暖光先轻轻收回去了，但祝福还留在这里，没有变。");
+          showToast(
+            document.body.classList.contains("lit")
+              ? "暖灯已经替你点亮。希望这一页像冬夜里一盏不打扰人的小灯。"
+              : "灯光轻轻收起了，但这份祝福还在，像被保留在盒子里的余温。",
+            "Light Switch"
+          );
+          return;
+        }
+
+        const nextMessage = randomPick(CONTENT.easterEggs.pools[key]);
+        updateMessage(nextMessage);
+        showToast(nextMessage, button.querySelector("strong")?.textContent || "Little Delight");
+      });
+    }
+
+    function initReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.16 });
+
+      $$(".reveal").forEach((el, index) => {
+        el.style.transitionDelay = `${Math.min(index * 35, 280)}ms`;
+        observer.observe(el);
+      });
+    }
+
+    function initSnow() {
+      const container = $("#heroSnow");
+      const count = window.innerWidth < 700 ? 12 : 22;
+
+      for (let i = 0; i < count; i += 1) {
+        const flake = document.createElement("span");
+        flake.className = "snow";
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.width = `${4 + Math.random() * 4}px`;
+        flake.style.height = flake.style.width;
+        flake.style.opacity = `${0.28 + Math.random() * 0.48}`;
+        flake.style.animationDuration = `${12 + Math.random() * 12}s`;
+        flake.style.animationDelay = `${Math.random() * -18}s`;
+        flake.style.filter = `blur(${Math.random() * 1.2}px)`;
+        container.appendChild(flake);
+      }
+    }
+
+    function init() {
+      renderHero();
+      renderBlessing();
+      renderMemories();
+      renderTimeline();
+      renderNotes();
+      renderLetter();
+      renderEggs();
+      renderFooter();
+
+      initScrollButtons();
+      initLetterToggle();
+      initHeroInteractions();
+      initEggInteractions();
+      initReveal();
+      initSnow();
+    }
+
+    init();
+  </script>
+</body>
+</html>

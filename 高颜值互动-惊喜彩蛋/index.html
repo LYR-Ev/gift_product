@@ -1,0 +1,2797 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>给你准备的一点小惊喜</title>
+  <style>
+    /* ========== Design Tokens ========== */
+    :root {
+      --bg: #f8f4ef;
+      --bg-soft: #f4ede6;
+      --surface: rgba(255, 251, 247, 0.76);
+      --surface-strong: rgba(255, 248, 243, 0.92);
+      --surface-deep: #f3e8df;
+      --border: rgba(106, 88, 78, 0.12);
+      --text: #4d413c;
+      --muted: #7c6f69;
+      --accent: #d8b78e;
+      --accent-strong: #c79a67;
+      --accent-glow: rgba(214, 184, 144, 0.34);
+      --rose: #dec1c2;
+      --lavender: #d7d0ea;
+      --sage: #cad7c8;
+      --mist: #d9e5ef;
+      --shadow: 0 20px 60px rgba(120, 95, 78, 0.12);
+      --shadow-soft: 0 12px 30px rgba(120, 95, 78, 0.08);
+      --shadow-deep: 0 32px 80px rgba(109, 82, 67, 0.16);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --max-width: 1180px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur: 0.8s;
+      --mx: 50%;
+      --my: 24%;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.72), transparent 28%),
+        radial-gradient(circle at 15% 20%, rgba(223, 201, 204, 0.48), transparent 34%),
+        radial-gradient(circle at 82% 12%, rgba(213, 226, 239, 0.52), transparent 30%),
+        radial-gradient(circle at 78% 78%, rgba(209, 220, 207, 0.42), transparent 26%),
+        linear-gradient(180deg, #faf6f1 0%, #f6efe8 42%, #f8f5f1 100%);
+      line-height: 1.65;
+      letter-spacing: 0.02em;
+      overflow-x: hidden;
+      transition: background 0.9s ease, color 0.6s ease;
+    }
+
+    body.layer-open {
+      background:
+        radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.68), transparent 26%),
+        radial-gradient(circle at 18% 18%, rgba(231, 213, 233, 0.52), transparent 34%),
+        radial-gradient(circle at 82% 14%, rgba(206, 226, 240, 0.52), transparent 30%),
+        radial-gradient(circle at 74% 74%, rgba(232, 221, 205, 0.45), transparent 28%),
+        linear-gradient(180deg, #f8f1ee 0%, #f2e9e5 42%, #f8f6f2 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+      background-size: 120px 120px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 92%);
+      opacity: 0.22;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.26), transparent 34%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 26%, transparent 72%, rgba(116, 95, 83, 0.08));
+      mix-blend-mode: screen;
+      opacity: 0.9;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+    }
+
+    button,
+    [role="button"] {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible,
+    [role="button"]:focus-visible {
+      outline: 2px solid rgba(199, 154, 103, 0.42);
+      outline-offset: 3px;
+    }
+
+    .page-shell {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .page-shell::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.26), transparent 24%),
+        radial-gradient(circle at 50% 100%, rgba(216, 190, 160, 0.1), transparent 28%);
+      opacity: 0.9;
+      z-index: -1;
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(28px);
+      opacity: 0.3;
+      animation: drift 16s ease-in-out infinite;
+    }
+
+    .orb.one {
+      width: 220px;
+      height: 220px;
+      background: rgba(223, 191, 194, 0.6);
+      top: 8%;
+      left: -40px;
+    }
+
+    .orb.two {
+      width: 280px;
+      height: 280px;
+      background: rgba(212, 226, 238, 0.62);
+      top: 22%;
+      right: -90px;
+      animation-delay: -3s;
+    }
+
+    .orb.three {
+      width: 240px;
+      height: 240px;
+      background: rgba(214, 226, 208, 0.52);
+      bottom: 10%;
+      left: 12%;
+      animation-delay: -7s;
+    }
+
+    .spark-field {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      overflow: hidden;
+    }
+
+    .spark {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(215, 190, 154, 0.85) 45%, rgba(215, 190, 154, 0) 75%);
+      animation: sparkle 1.5s var(--ease) forwards;
+      opacity: 0;
+    }
+
+    .transition-curtain {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 254, 252, 0.98), rgba(250, 244, 239, 0.96) 24%, rgba(242, 231, 224, 0.94) 64%, rgba(236, 222, 214, 0.96) 100%);
+      backdrop-filter: blur(24px) saturate(120%);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.04);
+      transition: opacity 0.6s ease, transform 0.8s var(--ease);
+      z-index: 20;
+    }
+
+    .transition-curtain::before {
+      content: "";
+      position: absolute;
+      inset: 14%;
+      border-radius: 999px;
+      border: 1px solid rgba(206, 178, 143, 0.18);
+      box-shadow: 0 0 0 18px rgba(255, 255, 255, 0.12), 0 0 120px rgba(214, 185, 153, 0.18);
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.7s ease, transform 1s var(--ease);
+    }
+
+    .transition-curtain.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .transition-curtain.active::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .transition-card {
+      width: min(540px, calc(100% - 32px));
+      padding: 38px 36px;
+      border-radius: 34px;
+      border: 1px solid rgba(98, 82, 74, 0.1);
+      background:
+        linear-gradient(180deg, rgba(255, 253, 250, 0.9), rgba(250, 243, 238, 0.82)),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.44), transparent);
+      box-shadow: 0 28px 80px rgba(108, 84, 70, 0.16);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .transition-card::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border-radius: 24px;
+      border: 1px solid rgba(112, 93, 82, 0.08);
+      pointer-events: none;
+    }
+
+    .transition-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .transition-card strong {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 1.38rem;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    .progress-dock {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 15;
+      width: min(320px, calc(100vw - 24px));
+      padding: 16px 16px 14px;
+      border-radius: 24px;
+      border: 1px solid rgba(105, 84, 74, 0.08);
+      background:
+        linear-gradient(180deg, rgba(255, 252, 249, 0.82), rgba(250, 244, 238, 0.7)),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.26), transparent);
+      box-shadow: 0 18px 44px rgba(118, 94, 80, 0.12);
+      backdrop-filter: blur(22px) saturate(120%);
+      overflow: hidden;
+    }
+
+    .progress-dock::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.32), transparent 32%);
+      pointer-events: none;
+    }
+
+    .progress-dock.ready {
+      border-color: rgba(199, 154, 103, 0.16);
+      box-shadow: 0 22px 48px rgba(118, 94, 80, 0.14);
+    }
+
+    .progress-dock.entered {
+      border-color: rgba(197, 167, 214, 0.18);
+      box-shadow: 0 22px 52px rgba(113, 89, 112, 0.14);
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+    }
+
+    .progress-head strong {
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(147, 127, 114, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, rgba(210, 179, 140, 0.9), rgba(214, 205, 233, 0.94));
+      box-shadow: 0 0 18px rgba(215, 185, 150, 0.25);
+      transition: width 0.5s var(--ease);
+    }
+
+    .progress-note {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .toast-stack {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%);
+      z-index: 19;
+      display: grid;
+      gap: 10px;
+      width: min(92vw, 420px);
+      pointer-events: none;
+    }
+
+    .toast {
+      padding: 14px 18px;
+      border-radius: 18px;
+      background:
+        linear-gradient(180deg, rgba(82, 68, 62, 0.92), rgba(73, 58, 53, 0.9)),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.12), transparent);
+      color: #fffaf6;
+      box-shadow: 0 16px 34px rgba(61, 48, 45, 0.22);
+      transform: translateY(12px) scale(0.98);
+      opacity: 0;
+      animation: toast-in 3.2s var(--ease) forwards;
+      font-size: 0.94rem;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    section {
+      position: relative;
+      padding: 124px 0;
+    }
+
+    .section-head {
+      margin-bottom: 42px;
+      display: grid;
+      gap: 12px;
+      max-width: 700px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(110, 89, 78, 0.08);
+      background:
+        linear-gradient(180deg, rgba(255, 252, 249, 0.84), rgba(248, 242, 236, 0.72)),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.36), transparent);
+      color: var(--muted);
+      font-size: 0.83rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      box-shadow: 0 12px 24px rgba(118, 94, 80, 0.06);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #e6c79f, #d4b086);
+      box-shadow: 0 0 0 5px rgba(221, 191, 155, 0.12);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1,
+    h2 {
+      line-height: 1.08;
+      letter-spacing: 0.01em;
+      font-weight: 600;
+      text-wrap: balance;
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 6vw, 5.4rem);
+      max-width: 10ch;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 3.9vw, 3.5rem);
+      max-width: 15ch;
+      letter-spacing: -0.015em;
+    }
+
+    .lead {
+      font-size: clamp(1rem, 1.55vw, 1.12rem);
+      color: var(--muted);
+      max-width: 60ch;
+      line-height: 1.9;
+    }
+
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+      padding: 38px 0 70px;
+    }
+
+    .hero-wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.2fr 0.95fr;
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .hero-wrap::before {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: -30px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(199, 154, 103, 0.22), transparent);
+      opacity: 0.7;
+    }
+
+    .hero-card,
+    .hero-side {
+      position: relative;
+      border-radius: 38px;
+      border: 1px solid rgba(98, 80, 72, 0.08);
+      box-shadow: var(--shadow-deep);
+      background:
+        linear-gradient(180deg, rgba(255, 253, 250, 0.9), rgba(249, 242, 236, 0.78)),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.38), transparent);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero-card {
+      padding: clamp(28px, 5vw, 52px);
+      display: grid;
+      align-content: center;
+      min-height: 76vh;
+    }
+
+    .hero-card::after,
+    .hero-side::after {
+      content: "";
+      position: absolute;
+      inset: auto auto -80px -60px;
+      width: 280px;
+      height: 280px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(214, 187, 154, 0.18), transparent 68%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-card::before,
+    .hero-side::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 28px;
+      border: 1px solid rgba(111, 88, 75, 0.06);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 26px;
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+    }
+
+    .hero-grid::before {
+      content: "";
+      position: absolute;
+      right: -24px;
+      top: 12px;
+      width: 130px;
+      height: 130px;
+      border-radius: 999px;
+      border: 1px dashed rgba(203, 177, 144, 0.28);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.74), rgba(248, 243, 238, 0.56));
+      border: 1px solid rgba(105, 84, 74, 0.07);
+      color: var(--muted);
+      font-size: 0.9rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 22px rgba(118, 94, 80, 0.06);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .button-main,
+    .button-soft,
+    .button-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 24px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.45s var(--ease), box-shadow 0.45s ease, background 0.35s ease, border-color 0.35s ease, filter 0.35s ease;
+      user-select: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .button-main::before,
+    .button-soft::before,
+    .button-ghost::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), transparent 42%);
+      pointer-events: none;
+    }
+
+    .button-main {
+      background: linear-gradient(135deg, #fbf1e8, #ecd8bf 58%, #d8b18a 100%);
+      box-shadow: 0 14px 30px rgba(204, 171, 133, 0.28);
+      color: #584943;
+    }
+
+    .button-soft {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.76), rgba(246, 240, 235, 0.58));
+      border-color: rgba(104, 82, 72, 0.07);
+      color: var(--text);
+    }
+
+    .button-ghost {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(248, 240, 235, 0.18));
+      border-color: rgba(104, 82, 72, 0.06);
+      color: var(--muted);
+    }
+
+    .button-main:hover,
+    .button-soft:hover,
+    .button-ghost:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 18px 30px rgba(120, 95, 78, 0.13);
+      filter: saturate(1.04);
+    }
+
+    .button-main:active,
+    .button-soft:active,
+    .button-ghost:active,
+    .sticker:active,
+    .gift-card:active,
+    .panel button:active,
+    .secret-polaroid:active {
+      transform: translateY(-1px) scale(0.995);
+    }
+
+    .hero-stickers {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .sticker {
+      position: absolute;
+      padding: 10px 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(104, 84, 75, 0.08);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(248, 241, 236, 0.58)),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.32), transparent);
+      color: var(--muted);
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 14px 28px rgba(120, 95, 78, 0.1);
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.45s var(--ease), background 0.3s ease, box-shadow 0.45s ease;
+    }
+
+    .sticker:hover {
+      transform: rotate(-2deg) translateY(-4px) scale(1.02);
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: 0 20px 34px rgba(120, 95, 78, 0.12);
+    }
+
+    .sticker-one {
+      top: 26px;
+      left: 26px;
+      transform: rotate(-7deg);
+    }
+
+    .sticker-two {
+      right: 34px;
+      top: 42px;
+      transform: rotate(8deg);
+    }
+
+    .sticker-three {
+      bottom: 34px;
+      right: 26px;
+      transform: rotate(-6deg);
+    }
+
+    .hero-side {
+      padding: 24px;
+      display: grid;
+      align-content: space-between;
+      min-height: 76vh;
+    }
+
+    .side-stack {
+      display: grid;
+      gap: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .keepsake-board {
+      position: relative;
+      display: grid;
+      gap: 16px;
+      padding: 18px;
+      border-radius: 28px;
+      background:
+        linear-gradient(180deg, rgba(255, 251, 247, 0.9), rgba(247, 239, 233, 0.85)),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.4), transparent);
+      border: 1px solid rgba(112, 92, 82, 0.07);
+      min-height: 380px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 16px 34px rgba(120, 95, 78, 0.08);
+    }
+
+    .keepsake-board::after {
+      content: "";
+      position: absolute;
+      inset: auto -20% -42% auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 999px;
+      background: rgba(219, 203, 234, 0.4);
+      filter: blur(30px);
+    }
+
+    .note-paper,
+    .mini-card,
+    .tiny-letter {
+      position: relative;
+      padding: 18px;
+      border-radius: 22px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(248, 242, 236, 0.72)),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.28), transparent);
+      border: 1px solid rgba(104, 84, 75, 0.07);
+      box-shadow: 0 14px 28px rgba(120, 95, 78, 0.08);
+    }
+
+    .note-paper {
+      min-height: 168px;
+      transform: rotate(-2deg);
+    }
+
+    .mini-card {
+      transform: rotate(3deg);
+      margin-left: auto;
+      max-width: 76%;
+    }
+
+    .tiny-letter {
+      transform: rotate(-4deg);
+      max-width: 84%;
+    }
+
+    .paper-pin {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f6dba8, #d8ad78);
+      box-shadow: 0 0 0 7px rgba(214, 183, 141, 0.16);
+    }
+
+    .secret-tip {
+      padding: 16px 18px;
+      border-radius: 22px;
+      background:
+        linear-gradient(180deg, rgba(255, 254, 252, 0.9), rgba(248, 241, 235, 0.78)),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.26), transparent);
+      border: 1px solid rgba(105, 84, 74, 0.07);
+      display: grid;
+      gap: 8px;
+      box-shadow: 0 14px 26px rgba(118, 94, 80, 0.07);
+    }
+
+    .secret-tip small,
+    .muted {
+      color: var(--muted);
+    }
+
+    .constellation {
+      position: absolute;
+      inset: auto 18px 20px auto;
+      width: 160px;
+      height: 160px;
+      border-radius: 999px;
+      opacity: 0.5;
+      background:
+        radial-gradient(circle at 22% 35%, rgba(255, 255, 255, 0.92) 0 2px, transparent 3px),
+        radial-gradient(circle at 72% 28%, rgba(255, 255, 255, 0.82) 0 2px, transparent 3px),
+        radial-gradient(circle at 58% 72%, rgba(255, 255, 255, 0.86) 0 2px, transparent 3px),
+        radial-gradient(circle at 28% 68%, rgba(255, 255, 255, 0.8) 0 2px, transparent 3px);
+      filter: blur(0.2px);
+    }
+
+    .constellation::after {
+      content: "";
+      position: absolute;
+      inset: 18% 20%;
+      border: 1px dashed rgba(201, 177, 142, 0.28);
+      border-radius: 999px;
+    }
+
+    .hidden-dot {
+      position: absolute;
+      right: 22px;
+      bottom: 22px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 0;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(215, 187, 148, 0.9) 55%, rgba(215, 187, 148, 0.1) 80%);
+      box-shadow: 0 0 0 10px rgba(214, 183, 141, 0.08), 0 0 28px rgba(214, 183, 141, 0.14);
+      cursor: pointer;
+      transition: transform 0.45s ease, box-shadow 0.45s ease;
+      animation: pulse-dot 3.8s ease-in-out infinite;
+    }
+
+    .hidden-dot:hover {
+      transform: scale(1.12);
+      box-shadow: 0 0 0 14px rgba(214, 183, 141, 0.12);
+    }
+
+    .content-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+
+    .gift-card {
+      position: relative;
+      grid-column: span 4;
+      min-height: 280px;
+      padding: 22px;
+      border-radius: 28px;
+      border: 1px solid rgba(104, 84, 75, 0.07);
+      background:
+        linear-gradient(180deg, rgba(255, 252, 249, 0.92), rgba(248, 242, 236, 0.8)),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.28), transparent);
+      box-shadow: 0 18px 34px rgba(118, 92, 79, 0.09);
+      overflow: hidden;
+      display: grid;
+      gap: 18px;
+      cursor: pointer;
+      transition: transform 0.55s var(--ease), box-shadow 0.55s ease, border-color 0.35s ease, background 0.35s ease;
+    }
+
+    .gift-card::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.24), transparent 34%);
+      pointer-events: none;
+    }
+
+    .gift-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 28px 52px rgba(118, 92, 79, 0.14);
+      border-color: rgba(199, 154, 103, 0.24);
+    }
+
+    .gift-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -18% -24% auto;
+      width: 180px;
+      height: 180px;
+      border-radius: 999px;
+      background: rgba(215, 204, 235, 0.2);
+      filter: blur(18px);
+      transition: transform 0.5s var(--ease);
+    }
+
+    .gift-card:hover::after,
+    .gift-card.expanded::after {
+      transform: scale(1.16);
+    }
+
+    .gift-card:nth-child(odd) {
+      transform-origin: 50% 100%;
+    }
+
+    .gift-card:nth-child(1) .card-visual,
+    .gift-card:nth-child(4) .card-visual {
+      transform: rotate(-1deg);
+    }
+
+    .gift-card:nth-child(2) .card-visual,
+    .gift-card:nth-child(3) .card-visual {
+      transform: rotate(1deg);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .card-kicker {
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .card-hint {
+      font-size: 0.82rem;
+      color: rgba(124, 111, 105, 0.82);
+      text-align: right;
+    }
+
+    .card-visual {
+      min-height: 128px;
+      border-radius: 24px;
+      border: 1px solid rgba(104, 84, 75, 0.07);
+      background-size: cover;
+      background-position: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 14px 24px rgba(117, 92, 79, 0.06);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.5s var(--ease), box-shadow 0.5s ease;
+    }
+
+    .card-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.3) 50%, rgba(255, 247, 240, 0.4));
+    }
+
+    .card-main {
+      display: grid;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 1.22rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .card-body {
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .card-hidden {
+      max-height: 0;
+      overflow: hidden;
+      color: var(--text);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: max-height 0.7s var(--ease), opacity 0.45s ease, transform 0.55s var(--ease);
+      border-top: 1px solid rgba(107, 88, 79, 0.08);
+      padding-top: 0;
+    }
+
+    .gift-card.expanded .card-hidden {
+      max-height: 160px;
+      opacity: 1;
+      transform: translateY(0);
+      padding-top: 14px;
+    }
+
+    .photo-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.66);
+      border: 1px solid rgba(104, 84, 75, 0.08);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .micro-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+
+    .panel {
+      position: relative;
+      grid-column: span 6;
+      border-radius: 30px;
+      border: 1px solid rgba(107, 88, 78, 0.07);
+      background:
+        linear-gradient(180deg, rgba(255, 252, 249, 0.9), rgba(248, 242, 237, 0.8)),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.26), transparent);
+      box-shadow: 0 18px 38px rgba(118, 94, 80, 0.09);
+      padding: 28px;
+      overflow: hidden;
+      transition: transform 0.5s var(--ease), box-shadow 0.5s ease, border-color 0.35s ease;
+    }
+
+    .panel:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 46px rgba(118, 94, 80, 0.12);
+      border-color: rgba(199, 154, 103, 0.18);
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(107, 88, 78, 0.06);
+      pointer-events: none;
+    }
+
+    .panel::after {
+      content: "";
+      position: absolute;
+      inset: auto -12% -30% auto;
+      width: 180px;
+      height: 180px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(215, 201, 232, 0.18), transparent 68%);
+      pointer-events: none;
+    }
+
+    .panel-full {
+      grid-column: 1 / -1;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: start;
+      margin-bottom: 20px;
+    }
+
+    .panel h3 {
+      font-size: 1.34rem;
+      line-height: 1.22;
+      letter-spacing: 0.01em;
+    }
+
+    .panel p {
+      color: var(--muted);
+    }
+
+    .envelope-shell {
+      position: relative;
+      display: grid;
+      gap: 16px;
+      align-items: center;
+      min-height: 280px;
+      padding-top: 8px;
+    }
+
+    .envelope {
+      position: relative;
+      width: min(100%, 420px);
+      min-height: 215px;
+      margin: 0 auto;
+      border-radius: 26px;
+      background:
+        linear-gradient(180deg, #f8f0e8, #eedfd3),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.22), transparent);
+      border: 1px solid rgba(110, 89, 78, 0.07);
+      box-shadow: 0 18px 34px rgba(118, 92, 79, 0.1);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.55s var(--ease), box-shadow 0.55s ease, filter 0.35s ease;
+    }
+
+    .envelope:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 26px 46px rgba(119, 94, 80, 0.15);
+      filter: saturate(1.03);
+    }
+
+    .envelope::before,
+    .envelope::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 100%;
+      clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+      background: linear-gradient(180deg, rgba(240, 225, 212, 0.98), rgba(232, 216, 202, 0.94));
+    }
+
+    .envelope-flap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 58%;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      background: linear-gradient(180deg, rgba(252, 245, 239, 0.98), rgba(236, 221, 208, 0.9));
+      transform-origin: top;
+      transition: transform 0.92s var(--ease);
+      z-index: 2;
+    }
+
+    .envelope-letter {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 22px;
+      padding: 18px 18px 20px;
+      border-radius: 18px;
+      background: rgba(255, 252, 248, 0.96);
+      border: 1px solid rgba(110, 89, 78, 0.08);
+      box-shadow: 0 14px 28px rgba(120, 95, 78, 0.1);
+      transform: translateY(34px);
+      transition: transform 0.92s var(--ease), box-shadow 0.45s ease;
+      z-index: 1;
+    }
+
+    .envelope.open .envelope-flap {
+      transform: rotateX(178deg);
+    }
+
+    .envelope.open .envelope-letter {
+      transform: translateY(-24px);
+    }
+
+    .drawer-shell {
+      display: grid;
+      gap: 18px;
+      min-height: 280px;
+    }
+
+    .drawer {
+      position: relative;
+      min-height: 180px;
+      border-radius: 26px;
+      background:
+        linear-gradient(180deg, rgba(250, 244, 239, 0.94), rgba(239, 230, 223, 0.88)),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.2), transparent);
+      border: 1px solid rgba(110, 89, 78, 0.07);
+      overflow: hidden;
+      box-shadow: 0 18px 34px rgba(118, 92, 79, 0.1);
+      transition: transform 0.5s var(--ease), box-shadow 0.5s ease;
+    }
+
+    .drawer:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 24px 44px rgba(118, 92, 79, 0.12);
+    }
+
+    .drawer-front {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, rgba(244, 235, 226, 0.96), rgba(232, 220, 212, 0.96));
+      transition: transform 0.85s var(--ease);
+    }
+
+    .drawer-handle {
+      width: 62px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #dbbc93, #c99864);
+      box-shadow: 0 8px 18px rgba(201, 152, 100, 0.24);
+    }
+
+    .drawer-inside {
+      position: absolute;
+      inset: 18px;
+      padding: 20px;
+      border-radius: 22px;
+      background: rgba(255, 250, 246, 0.9);
+      border: 1px solid rgba(104, 84, 75, 0.06);
+      display: grid;
+      align-content: center;
+      justify-items: start;
+      gap: 12px;
+      transform: translateY(16px);
+      opacity: 0;
+      transition: transform 0.85s var(--ease), opacity 0.55s ease;
+    }
+
+    .drawer.open .drawer-front {
+      transform: translateY(72%);
+    }
+
+    .drawer.open .drawer-inside {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .knock-zone {
+      position: relative;
+      min-height: 220px;
+      border-radius: 26px;
+      border: 1px dashed rgba(199, 154, 103, 0.3);
+      background:
+        radial-gradient(circle at center, rgba(255, 255, 255, 0.68), rgba(244, 235, 228, 0.82)),
+        linear-gradient(180deg, rgba(255, 250, 246, 0.88), rgba(247, 240, 235, 0.82));
+      display: grid;
+      place-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.45s ease, border-color 0.35s ease, box-shadow 0.45s ease;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+    }
+
+    .knock-zone:hover {
+      transform: translateY(-3px);
+      border-color: rgba(199, 154, 103, 0.48);
+      box-shadow: 0 18px 34px rgba(120, 95, 78, 0.08);
+    }
+
+    .knock-zone strong {
+      display: block;
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+
+    .hold-button {
+      width: min(100%, 320px);
+      min-height: 64px;
+      border-radius: 999px;
+      border: 1px solid rgba(111, 88, 76, 0.07);
+      background:
+        linear-gradient(180deg, rgba(255, 252, 249, 0.98), rgba(242, 232, 224, 0.9)),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.24), transparent);
+      box-shadow: 0 16px 30px rgba(119, 94, 80, 0.1);
+      cursor: pointer;
+      transition: transform 0.45s ease, box-shadow 0.45s ease, border-color 0.35s ease;
+    }
+
+    .hold-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 34px rgba(119, 94, 80, 0.14);
+    }
+
+    .hold-meter {
+      margin-top: 18px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(114, 92, 82, 0.08);
+      overflow: hidden;
+    }
+
+    .hold-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(213, 187, 146, 0.88), rgba(208, 204, 233, 0.94));
+      transition: width 0.1s linear;
+    }
+
+    .hint-box {
+      display: grid;
+      gap: 16px;
+      min-height: 220px;
+    }
+
+    .hint-card {
+      padding: 18px;
+      border-radius: 22px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(247, 241, 236, 0.62)),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.22), transparent);
+      border: 1px solid rgba(110, 89, 78, 0.07);
+      color: var(--text);
+      min-height: 126px;
+      display: grid;
+      align-content: center;
+      box-shadow: 0 12px 24px rgba(118, 94, 80, 0.06);
+    }
+
+    .orbit-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .chip-note {
+      max-width: 260px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(248, 242, 236, 0.58));
+      border: 1px solid rgba(111, 88, 76, 0.07);
+      font-size: 0.92rem;
+      color: var(--muted);
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+      transition: opacity 0.45s ease, transform 0.45s var(--ease);
+    }
+
+    .chip-note.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .moon-pocket {
+      margin-top: 28px;
+      position: relative;
+      padding: 26px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 20% 24%, rgba(214, 228, 239, 0.9), transparent 20%),
+        linear-gradient(180deg, rgba(250, 246, 243, 0.94), rgba(242, 233, 228, 0.84)),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.26), transparent);
+      border: 1px solid rgba(110, 89, 78, 0.07);
+      box-shadow: 0 18px 38px rgba(118, 94, 80, 0.09);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s var(--ease);
+      overflow: hidden;
+    }
+
+    .moon-pocket::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(111, 88, 76, 0.06);
+      pointer-events: none;
+    }
+
+    .moon-pocket.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .moon-pocket button {
+      margin-top: 16px;
+    }
+
+    .portal {
+      padding-top: 70px;
+    }
+
+    .portal-card {
+      position: relative;
+      padding: clamp(28px, 4vw, 44px);
+      border-radius: 36px;
+      overflow: hidden;
+      border: 1px solid rgba(111, 88, 76, 0.07);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(224, 203, 205, 0.36), transparent 22%),
+        radial-gradient(circle at 76% 16%, rgba(213, 226, 239, 0.38), transparent 24%),
+        linear-gradient(180deg, rgba(255, 252, 249, 0.92), rgba(248, 241, 236, 0.86));
+      box-shadow: var(--shadow-deep);
+      display: grid;
+      gap: 22px;
+    }
+
+    .portal-card::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 28px;
+      border: 1px solid rgba(109, 88, 77, 0.07);
+      pointer-events: none;
+    }
+
+    .portal-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.76), rgba(248, 242, 236, 0.58));
+      color: var(--muted);
+      border: 1px solid rgba(111, 88, 76, 0.07);
+      box-shadow: 0 10px 22px rgba(118, 94, 80, 0.06);
+    }
+
+    .portal-button[disabled] {
+      cursor: not-allowed;
+      opacity: 0.55;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .layer-two {
+      opacity: 0.56;
+      transform: translateY(24px);
+      transition: opacity 0.9s ease, transform 1s var(--ease), filter 0.9s ease;
+      filter: blur(6px);
+    }
+
+    .layer-two.ready,
+    .layer-two.entered {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .layer-panel {
+      position: relative;
+      border-radius: 38px;
+      padding: clamp(28px, 4.5vw, 52px);
+      border: 1px solid rgba(111, 88, 76, 0.07);
+      background:
+        radial-gradient(circle at 18% 18%, rgba(225, 205, 224, 0.44), transparent 24%),
+        radial-gradient(circle at 82% 24%, rgba(212, 228, 239, 0.36), transparent 26%),
+        radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.38), transparent 36%),
+        linear-gradient(180deg, rgba(255, 251, 248, 0.95), rgba(247, 240, 235, 0.88));
+      box-shadow: var(--shadow-deep);
+      overflow: hidden;
+    }
+
+    .layer-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, transparent 10%, rgba(255, 255, 255, 0.12) 42%, transparent 60%);
+      transform: translateX(-120%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .layer-two.entered .layer-panel::after {
+      animation: layer-sheen 1.8s var(--ease) 0.08s forwards;
+      opacity: 1;
+    }
+
+    .layer-panel::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border-radius: 28px;
+      border: 1px solid rgba(111, 88, 76, 0.08);
+      pointer-events: none;
+    }
+
+    .layer-layout {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .layer-copy {
+      display: grid;
+      gap: 18px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(247, 241, 236, 0.58));
+      border: 1px solid rgba(111, 88, 76, 0.07);
+      box-shadow: 0 10px 20px rgba(118, 94, 80, 0.05);
+    }
+
+    .step-index {
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, #edd8bf, #d6b088);
+      color: #5b4a43;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .reveal-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .glow-note,
+    .secret-polaroid,
+    .final-trigger {
+      position: relative;
+      border-radius: 24px;
+      padding: 20px;
+      border: 1px solid rgba(111, 88, 76, 0.07);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(247, 241, 236, 0.64)),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.26), transparent);
+      box-shadow: 0 16px 30px rgba(118, 94, 80, 0.08);
+    }
+
+    .secret-polaroid {
+      min-height: 260px;
+      display: grid;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.5s var(--ease), box-shadow 0.5s ease, border-color 0.35s ease;
+    }
+
+    .secret-polaroid:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 26px 42px rgba(118, 94, 80, 0.12);
+      border-color: rgba(199, 154, 103, 0.18);
+    }
+
+    .polaroid-image {
+      min-height: 180px;
+      border-radius: 18px;
+      background:
+        linear-gradient(135deg, rgba(235, 219, 224, 0.95), rgba(209, 222, 236, 0.92) 52%, rgba(230, 215, 199, 0.92));
+      border: 1px solid rgba(111, 88, 76, 0.07);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 14px 28px rgba(118, 94, 80, 0.08);
+    }
+
+    .polaroid-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04)),
+        radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4), transparent 30%);
+    }
+
+    .final-trigger {
+      display: grid;
+      gap: 16px;
+      overflow: hidden;
+    }
+
+    .final-trigger::after {
+      content: "";
+      position: absolute;
+      inset: auto -30px -40px auto;
+      width: 140px;
+      height: 140px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(213, 201, 233, 0.22), transparent 70%);
+    }
+
+    .letter-shell {
+      position: relative;
+      padding-top: 10px;
+    }
+
+    .final-letter {
+      position: relative;
+      padding: clamp(28px, 4vw, 44px);
+      border-radius: 34px;
+      border: 1px solid rgba(114, 93, 82, 0.07);
+      background:
+        linear-gradient(180deg, rgba(255, 253, 250, 0.98), rgba(249, 243, 238, 0.94)),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.28), transparent);
+      box-shadow: 0 30px 60px rgba(118, 92, 78, 0.14);
+      overflow: hidden;
+      max-height: 126px;
+      transition: max-height 1.05s var(--ease), transform 0.85s var(--ease), box-shadow 0.85s ease, border-color 0.35s ease;
+      transform: translateY(0);
+    }
+
+    .final-letter::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border-radius: 26px;
+      border: 1px solid rgba(111, 88, 76, 0.07);
+      pointer-events: none;
+    }
+
+    .final-letter::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(180deg, rgba(118, 94, 80, 0.03) 0 1px, transparent 1px 34px);
+      opacity: 0.45;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+    }
+
+    .final-letter.open {
+      max-height: 960px;
+      transform: translateY(-6px);
+      box-shadow: 0 42px 78px rgba(118, 92, 78, 0.18);
+      border-color: rgba(199, 154, 103, 0.16);
+    }
+
+    .letter-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .wax {
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #f7e8d2, #d2a16f 65%, #b98048 100%);
+      box-shadow: 0 10px 24px rgba(182, 131, 77, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .letter-content {
+      display: grid;
+      gap: 18px;
+      color: #5c4d46;
+      font-size: 1.01rem;
+      line-height: 1.9;
+    }
+
+    .letter-content p {
+      color: inherit;
+    }
+
+    .letter-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(120, 96, 83, 0.22), transparent);
+      margin: 4px 0;
+    }
+
+    .signature {
+      padding-top: 8px;
+      color: var(--muted);
+    }
+
+    .ending {
+      padding-top: 92px;
+      padding-bottom: 138px;
+    }
+
+    .ending-card {
+      position: relative;
+      padding: clamp(28px, 4vw, 46px);
+      border-radius: 38px;
+      border: 1px solid rgba(111, 88, 76, 0.07);
+      background:
+        linear-gradient(180deg, rgba(255, 252, 249, 0.9), rgba(248, 242, 237, 0.8)),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.22), transparent);
+      box-shadow: var(--shadow-deep);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .ending-card::before {
+      content: "";
+      position: absolute;
+      inset: auto 50% -120px 50%;
+      width: 360px;
+      height: 360px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(218, 195, 164, 0.3), transparent 68%);
+      pointer-events: none;
+    }
+
+    .ending-card p {
+      max-width: 48ch;
+      margin: 10px auto 0;
+    }
+
+    .ending-whisper {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid rgba(111, 88, 76, 0.08);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px) scale(0.985);
+      filter: blur(8px);
+      transition: opacity calc(var(--dur) + 0.15s) ease, transform calc(var(--dur) + 0.1s) var(--ease), filter calc(var(--dur) + 0.1s) ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .float-in {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: float-in 1.05s var(--ease) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.18s; }
+    .delay-3 { animation-delay: 0.28s; }
+    .delay-4 { animation-delay: 0.38s; }
+
+    @keyframes drift {
+      0%, 100% { transform: translateY(0) translateX(0); }
+      50% { transform: translateY(-14px) translateX(8px); }
+    }
+
+    @keyframes sparkle {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+      12% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.28); }
+    }
+
+    @keyframes float-in {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes toast-in {
+      0% { opacity: 0; transform: translateY(12px) scale(0.98); }
+      10%, 80% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(6px) scale(0.99); }
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { box-shadow: 0 0 0 10px rgba(214, 183, 141, 0.08), 0 0 28px rgba(214, 183, 141, 0.14); }
+      50% { box-shadow: 0 0 0 14px rgba(214, 183, 141, 0.04), 0 0 38px rgba(214, 183, 141, 0.2); }
+    }
+
+    @keyframes layer-sheen {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(120%); }
+    }
+
+    @media (max-width: 980px) {
+      section {
+        padding: 98px 0;
+      }
+
+      .hero-wrap::before {
+        display: none;
+      }
+
+      .hero-wrap,
+      .layer-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card,
+      .hero-side {
+        min-height: auto;
+      }
+
+      .hero-grid::before {
+        right: 0;
+        top: auto;
+        bottom: -12px;
+      }
+
+      .gift-card {
+        grid-column: span 6;
+      }
+
+      .panel {
+        grid-column: span 12;
+      }
+
+      .progress-dock {
+        right: 12px;
+        bottom: 12px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      body {
+        line-height: 1.6;
+      }
+
+      .container {
+        width: min(var(--max-width), calc(100% - 20px));
+      }
+
+      section {
+        padding: 78px 0;
+      }
+
+      .hero {
+        padding: 16px 0 46px;
+      }
+
+      .hero-card,
+      .hero-side,
+      .layer-panel,
+      .portal-card,
+      .ending-card,
+      .final-letter {
+        border-radius: 28px;
+      }
+
+      .hero-card {
+        min-height: 74vh;
+        padding: 24px 20px 26px;
+      }
+
+      .hero-side {
+        padding: 16px;
+      }
+
+      .sticker-one,
+      .sticker-two,
+      .sticker-three {
+        position: static;
+        transform: none;
+      }
+
+      .hero-stickers {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+
+      .gift-card {
+        grid-column: span 12;
+        min-height: auto;
+      }
+
+      .progress-dock {
+        left: 10px;
+        right: 10px;
+        width: auto;
+        bottom: 10px;
+        border-radius: 18px;
+        padding: 14px 14px 12px;
+      }
+
+      .hero-actions,
+      .meta-line {
+        align-items: stretch;
+      }
+
+      .meta-line {
+        gap: 8px;
+        font-size: 0.9rem;
+      }
+
+      .button-main,
+      .button-soft,
+      .button-ghost {
+        width: 100%;
+      }
+
+      .button-main,
+      .button-soft,
+      .button-ghost,
+      .hold-button {
+        min-height: 56px;
+      }
+
+      .mini-card,
+      .tiny-letter {
+        max-width: 100%;
+      }
+
+      .letter-top {
+        align-items: flex-start;
+      }
+
+      h1 {
+        font-size: clamp(2.4rem, 11vw, 4rem);
+      }
+
+      h2 {
+        max-width: 100%;
+      }
+
+      .lead {
+        line-height: 1.82;
+      }
+
+      .panel,
+      .portal-card,
+      .layer-panel {
+        padding: 22px;
+      }
+
+      .envelope {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="ambient" aria-hidden="true">
+      <span class="orb one"></span>
+      <span class="orb two"></span>
+      <span class="orb three"></span>
+    </div>
+    <div class="spark-field" id="sparkField" aria-hidden="true"></div>
+
+    <div class="transition-curtain" id="transitionCurtain" aria-hidden="true">
+      <div class="transition-card">
+        <strong id="transitionTitle">第二层正在打开</strong>
+        <p id="transitionText">前面那些只是封面，现在才轮到真正藏起来的那一页。</p>
+      </div>
+    </div>
+
+    <aside class="progress-dock" aria-live="polite">
+      <div class="progress-head">
+        <strong>礼物解锁进度</strong>
+        <span id="progressCount">0 / 8</span>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="progress-note" id="progressNote">先随便点开看看，这页并没有表面上那么普通。</div>
+    </aside>
+
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+    <main>
+      <section class="hero container" id="hero">
+        <div class="hero-wrap">
+          <div class="hero-card reveal in-view">
+            <div class="hero-stickers">
+              <button class="sticker sticker-one float-in delay-1" type="button" id="sealSticker">sealed note</button>
+              <button class="sticker sticker-two float-in delay-2" type="button" id="tinyClueButton">not everything is obvious</button>
+              <button class="sticker sticker-three float-in delay-3" type="button" id="tagSticker">open slowly</button>
+            </div>
+
+            <div class="hero-grid">
+              <span class="eyebrow float-in delay-1" id="heroEyebrow">A tiny page-shaped gift</span>
+              <div class="hero-tags float-in delay-2" id="heroTags"></div>
+              <h1 class="float-in delay-2" id="heroTitle">给你准备了一点小惊喜</h1>
+              <p class="lead float-in delay-3" id="heroSubtitle">这不是一页普通网页，它只是暂时装作很普通。你可以慢慢点开，我把一些小心思藏在了里面。</p>
+              <div class="meta-line float-in delay-4">
+                <span id="heroFor">For Someone Special</span>
+                <span id="heroDate">April, with extra patience.</span>
+              </div>
+              <div class="hero-actions float-in delay-4">
+                <button class="button-main" type="button" id="openGiftBtn">开始拆礼物</button>
+                <button class="button-soft" type="button" id="hintRevealBtn">我是不是漏掉了什么</button>
+              </div>
+            </div>
+
+            <button class="hidden-dot" type="button" id="heroDot" aria-label="隐藏提示"></button>
+          </div>
+
+          <div class="hero-side reveal in-view">
+            <div class="side-stack">
+              <div class="keepsake-board">
+                <div class="note-paper float-in delay-1">
+                  <span class="paper-pin" aria-hidden="true"></span>
+                  <small class="muted">little preface</small>
+                  <p id="boardNote" style="margin-top: 12px;">如果你第一眼只把它当成一个好看的页面，也没关系。真正想给你的那部分，本来就不打算一下子全部说完。</p>
+                </div>
+
+                <div class="mini-card float-in delay-2">
+                  <small class="muted">gentle warning</small>
+                  <p id="boardMini" style="margin-top: 10px;">有些小机关藏得不深，只是想看看你会不会认真拆礼物。</p>
+                </div>
+
+                <div class="tiny-letter float-in delay-3">
+                  <small class="muted">side note</small>
+                  <p id="boardLetter" style="margin-top: 10px;">如果你愿意继续往下翻，后面会比前面更像一份真正的礼物。</p>
+                </div>
+
+                <div class="constellation" aria-hidden="true"></div>
+              </div>
+
+              <div class="secret-tip">
+                <strong id="tipTitle">先别急着往下滑。</strong>
+                <small id="tipBody">首屏里就已经藏了几个不怎么张扬的小入口。</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container reveal" id="cardsSection">
+        <div class="section-head">
+          <span class="eyebrow">First Layer</span>
+          <h2 id="cardsHeading">看起来像普通礼物卡片，但它们不只是摆在那里。</h2>
+          <p class="lead" id="cardsLead">第一眼可以当成一组漂亮的小卡片来看，认真一点就会发现，它们每一张都在等你动手。</p>
+        </div>
+        <div class="content-grid" id="cardsGrid"></div>
+      </section>
+
+      <section class="container reveal" id="easterSection">
+        <div class="section-head">
+          <span class="eyebrow">Hidden Details</span>
+          <h2 id="easterHeading">真正的小秘密，已经开始慢慢冒出来了。</h2>
+          <p class="lead" id="easterLead">下面这些不是功能堆砌，而是一点点拆开礼物时该有的小机关。轻一点，慢一点，会更有意思。</p>
+        </div>
+
+        <div class="micro-grid">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <small class="muted">easter 01</small>
+                <h3 id="envelopeTitle">一封看起来很普通的信封</h3>
+              </div>
+              <span class="muted">click to open</span>
+            </div>
+            <div class="envelope-shell">
+              <button class="envelope" type="button" id="envelopeBox" aria-expanded="false">
+                <span class="envelope-flap"></span>
+                <span class="envelope-letter">
+                  <strong id="envelopeInnerTitle">被折起来的那句悄悄话</strong>
+                  <p id="envelopeInnerBody" style="margin-top: 10px;">我把最先想说的话先折了一下，不然它太容易抢戏了。</p>
+                </span>
+              </button>
+              <p id="envelopeFoot">点开的时候，不会有很夸张的特效，只会像一张被小心拿出来的信纸。</p>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <small class="muted">easter 02</small>
+                <h3 id="drawerTitle">一个像抽屉的小机关</h3>
+              </div>
+              <span class="muted">pull gently</span>
+            </div>
+            <div class="drawer-shell">
+              <button class="drawer" type="button" id="secretDrawer" aria-expanded="false">
+                <span class="drawer-front">
+                  <span class="drawer-handle" aria-hidden="true"></span>
+                </span>
+                <span class="drawer-inside">
+                  <small class="muted">inside the drawer</small>
+                  <strong id="drawerInnerTitle">原来这里也藏了一张卡片</strong>
+                  <p id="drawerInnerBody">如果一份礼物只有表面漂亮，那也太容易被看完了。所以我决定多放一层。</p>
+                </span>
+              </button>
+              <div class="orbit-notes" id="drawerNotes"></div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <small class="muted">easter 03</small>
+                <h3 id="holdTitle">长按一下，会有一点点回礼</h3>
+              </div>
+              <span class="muted">hold for a moment</span>
+            </div>
+            <button class="hold-button" type="button" id="holdButton">按住我，不要太着急松开</button>
+            <div class="hold-meter" aria-hidden="true">
+              <div class="hold-fill" id="holdFill"></div>
+            </div>
+            <p id="holdResult" style="margin-top: 16px;">有些隐藏内容不适合“点一下就看完”，稍微停留一会儿，礼物感会更完整。</p>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <small class="muted">easter 04</small>
+                <h3 id="knockTitle">有个区域，看起来就像应该敲几下</h3>
+              </div>
+              <span class="muted">tap several times</span>
+            </div>
+            <button class="knock-zone" type="button" id="knockZone">
+              <div>
+                <strong>轻敲四下</strong>
+                <span id="knockText">有些门不是推开的，是有人认真敲了以后才开的。</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <small class="muted">easter 05</small>
+                <h3 id="hintTitle">如果怀疑自己漏掉了什么</h3>
+              </div>
+              <span class="muted">switch clue</span>
+            </div>
+            <div class="hint-box">
+              <div class="hint-card" id="hintCard">你可以试试回到前面，看看有没有什么东西其实不是装饰。</div>
+              <button class="button-soft" type="button" id="switchHintBtn">换一句提示</button>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <small class="muted">easter 06</small>
+                <h3 id="randomLineTitle">再翻一张短句卡</h3>
+              </div>
+              <span class="muted">one more tiny line</span>
+            </div>
+            <div class="hint-box">
+              <div class="hint-card" id="randomLineCard">我把惊喜做得没有那么吵，是因为我想让它更像“你自己发现的”。</div>
+              <button class="button-soft" type="button" id="switchLineBtn">再试一次</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="moon-pocket" id="moonPocket">
+          <small class="muted">scroll found this</small>
+          <h3 id="moonPocketTitle" style="margin-top: 8px;">你居然真的慢慢翻到这里了。</h3>
+          <p id="moonPocketBody" style="margin-top: 10px;">这个口袋本来打算只被认真看的人发现。既然你看到了，就把它也算作礼物的一部分。</p>
+          <button class="button-soft" type="button" id="moonPocketBtn">把这枚月光口袋收下</button>
+        </div>
+      </section>
+
+      <section class="container portal reveal" id="portalSection">
+        <div class="portal-card">
+          <span class="portal-status" id="portalStatus">第二层还没打开</span>
+          <h2 id="portalTitle">前面那些只是开胃小甜点，真正想藏给你的，其实在后面。</h2>
+          <p class="lead" id="portalLead">当你找到足够多的小机关，这页网页会承认自己并不只是一个“普通的漂亮页面”。</p>
+          <div class="hero-actions">
+            <button class="button-main portal-button" type="button" id="enterLayerBtn" disabled>进入隐藏层</button>
+            <button class="button-ghost" type="button" id="jumpFinalBtn">先偷看最后一页在哪里</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="container layer-two reveal" id="layerTwo">
+        <div class="layer-panel">
+          <div class="layer-layout">
+            <div class="layer-copy">
+              <span class="eyebrow">Second Layer</span>
+              <h2 id="layerTitle">好吧，既然你真的点到了这里，那就给你看本来没想这么早拿出来的部分。</h2>
+              <p class="lead" id="layerLead">如果你能看到这里，说明你已经不是“路过看一眼”了。那这页也该变得更认真一点，像一份真正被拆开的礼物。</p>
+
+              <div class="steps" id="layerSteps"></div>
+            </div>
+
+            <div class="reveal-stack">
+              <div class="glow-note">
+                <small class="muted">quiet confession</small>
+                <p id="layerNote" style="margin-top: 10px;">前面藏那么多小机关，不是为了拖时间，只是因为有些话如果一下子说完，就少了一点慢慢靠近的分量。</p>
+              </div>
+
+              <button class="secret-polaroid" type="button" id="polaroidCard">
+                <div class="polaroid-image"></div>
+                <div>
+                  <small class="muted">double click this card</small>
+                  <strong id="polaroidTitle" style="display: block; margin-top: 8px;">这张卡片看起来很安静</strong>
+                  <p id="polaroidBody" style="margin-top: 10px;">但安静的东西，也可能在等一个更特别的触发方式。</p>
+                </div>
+              </button>
+
+              <div class="final-trigger">
+                <small class="muted">final gift gate</small>
+                <strong id="finalGateTitle">最后那份真正的礼物，还会再藏一下。</strong>
+                <p id="finalGateBody">等你把这页拆到差不多的时候，再把它打开，会更像“终于轮到它了”。</p>
+                <button class="button-main" type="button" id="openFinalBtn" disabled>打开最后的隐藏信</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container reveal" id="finalSection">
+        <div class="section-head">
+          <span class="eyebrow">Final Gift</span>
+          <h2 id="finalHeading">前面所有的小彩蛋，都是为了把真正想送你的内容留到最后。</h2>
+          <p class="lead" id="finalLead">它不需要很夸张，也不需要很用力，只要在你真的翻到这里的时候，刚好觉得值得。</p>
+        </div>
+
+        <div class="letter-shell">
+          <article class="final-letter" id="finalLetter">
+            <div class="letter-top">
+              <div>
+                <small class="muted">for your eyes only</small>
+                <h3 id="letterTitle" style="margin-top: 10px; font-size: 1.5rem;">给认真拆完这份礼物的人</h3>
+              </div>
+              <div class="wax" aria-hidden="true"></div>
+            </div>
+
+            <div class="letter-content" id="letterContent"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="container ending reveal" id="ending">
+        <div class="ending-card">
+          <span class="eyebrow">Closing</span>
+          <h2 id="endingTitle" style="margin: 16px auto 0;">如果你能看到这里，那说明这份小礼物已经被你好好拆开了。</h2>
+          <p class="lead" id="endingBody">有些惊喜不一定很大，但我希望它刚好能让你停一下，笑一下，然后把这页记住一下。</p>
+          <span class="ending-whisper" id="endingWhisper">the page is closing softly now</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    /*
+      ================================
+      可快速复用的内容配置区
+      你后续最常改的内容都集中在这里：
+      - 名字 / 昵称
+      - 标题 / 副标题
+      - 首屏标签
+      - 卡片内容
+      - 彩蛋文案
+      - 第二层内容
+      - 最终隐藏信内容
+      - 提示语 / 随机短句
+      ================================
+    */
+    const CONTENT = {
+      pageTitle: "给你准备的一点小惊喜",
+      recipient: "For Momo",
+      heroDate: "April, with extra patience.",
+      heroEyebrow: "A tiny page-shaped gift",
+      heroTitle: "给你准备了一点小惊喜",
+      heroSubtitle: "这不是一页普通网页，它只是暂时装作很普通。你可以慢慢点开，我把一些小心思藏在了里面。",
+      heroTags: ["soft surprise", "hidden details", "open slowly"],
+      boardNote: "如果你第一眼只把它当成一个好看的页面，也没关系。真正想给你的那部分，本来就不打算一下子全部说完。",
+      boardMini: "有些小机关藏得不深，只是想看看你会不会认真拆礼物。",
+      boardLetter: "如果你愿意继续往下翻，后面会比前面更像一份真正的礼物。",
+      tipTitle: "先别急着往下滑。",
+      tipBody: "首屏里就已经藏了几个不怎么张扬的小入口。",
+      cardsHeading: "看起来像普通礼物卡片，但它们不只是摆在那里。",
+      cardsLead: "第一眼可以当成一组漂亮的小卡片来看，认真一点就会发现，它们每一张都在等你动手。",
+      cards: [
+        {
+          kicker: "memory slip",
+          hint: "click to unfold",
+          title: "一张被认真摆好的小纸条",
+          text: "如果一个网页也可以像礼物一样被拆开，那它大概就应该先给你一个很轻的开始。",
+          hidden: "所以我把第一层做得看起来很正常。越正常，后面偷偷出现的内容才越像惊喜。",
+          visual: "linear-gradient(135deg, rgba(245, 231, 232, 0.98), rgba(235, 221, 205, 0.96))"
+        },
+        {
+          kicker: "photo card",
+          hint: "double click later",
+          title: "一张看起来没什么玄机的照片卡",
+          text: "它表面上只负责好看，但其实也在偷偷等一个不那么明显的动作。",
+          hidden: "如果你愿意多试一次，就会发现有些内容并不会第一时间自己站出来。",
+          visual: "linear-gradient(135deg, rgba(229, 216, 224, 0.98), rgba(210, 225, 239, 0.96) 55%, rgba(236, 226, 213, 0.98))",
+          badge: "looks simple"
+        },
+        {
+          kicker: "tiny blessings",
+          hint: "hover a little",
+          title: "一张温柔但不肉麻的短句卡",
+          text: "想把心思藏进去的时候，最难的不是写很多，而是写得刚刚好。",
+          hidden: "刚好不土，刚好不空，刚好让看到的人知道：这份东西不是随手做的。",
+          visual: "linear-gradient(135deg, rgba(234, 238, 232, 0.98), rgba(244, 235, 228, 0.96))"
+        },
+        {
+          kicker: "small keepsake",
+          hint: "click to reveal",
+          title: "一张带一点礼物感的收藏卡",
+          text: "真正适合送人的页面，不只是漂亮，还应该让人有想继续翻的冲动。",
+          hidden: "所以这页故意留了一些空白、一些线索、一些慢半拍才露出来的内容。",
+          visual: "linear-gradient(135deg, rgba(235, 228, 243, 0.98), rgba(242, 233, 226, 0.96))"
+        }
+      ],
+      drawerNotes: [
+        "抽屉一旦拉开，就不会再假装自己只是装饰。",
+        "有些话被收起来，只是因为它们值得被单独拿出来。"
+      ],
+      hints: [
+        "你可以试试回到前面，看看有没有什么东西其实不是装饰。",
+        "有一处提示故意做得像角落里的小尘光，不认真看就会错过。",
+        "第二层不会自动打开，它想等你先证明自己真的有在探索。"
+      ],
+      randomLines: [
+        "我把惊喜做得没有那么吵，是因为我想让它更像“你自己发现的”。",
+        "你现在看到的每一层，都是为了让最后那页更像礼物，而不是更像说明书。",
+        "不是每一个按钮都在说“点我”，有些只是轻轻地看着你。",
+        "如果这页值得截图，那大概是因为它看起来像被认真包装过。"
+      ],
+      portalTitle: "前面那些只是开胃小甜点，真正想藏给你的，其实在后面。",
+      portalLead: "当你找到足够多的小机关，这页网页会承认自己并不只是一个“普通的漂亮页面”。",
+      layerTitle: "好吧，既然你真的点到了这里，那就给你看本来没想这么早拿出来的部分。",
+      layerLead: "如果你能看到这里，说明你已经不是“路过看一眼”了。那这页也该变得更认真一点，像一份真正被拆开的礼物。",
+      layerNote: "前面藏那么多小机关，不是为了拖时间，只是因为有些话如果一下子说完，就少了一点慢慢靠近的分量。",
+      layerSteps: [
+        "先让你以为这只是一个好看的页面。",
+        "再让你发现，原来它会回应你的点击和停留。",
+        "最后才把真正想送出的那一页，慢慢推到你面前。"
+      ],
+      finalHeading: "前面所有的小彩蛋，都是为了把真正想送你的内容留到最后。",
+      finalLead: "它不需要很夸张，也不需要很用力，只要在你真的翻到这里的时候，刚好觉得值得。",
+      letterTitle: "给认真拆完这份礼物的人",
+      letterParagraphs: [
+        "如果你现在正看到这里，那说明你没有把这页网页匆匆滑过去，而是真的一层一层拆开了它。光是这一点，就已经让它变得有意义了。",
+        "我想送你的，不只是“一个好看的页面”，而是一种被认真准备过的感觉。那些按钮、信封、抽屉、提示和藏起来的小句子，都是在替我慢慢铺垫一件事：这份礼物不是顺手做的。",
+        "我希望它最后留给你的，不是“哇，网页还挺会玩”，而是“原来有人真的花了心思，把一句普通的话，认真包装成了一份值得慢慢打开的小礼物”。",
+        "所以真正想说的是：愿你最近的日子，有一点点轻盈，有一点点被在意，也有一点点刚刚好的开心。至于这页网页，就把它当成一份小小的心意收下吧。"
+      ],
+      signature: "From someone who did not want to send an ordinary page.",
+      endingTitle: "如果你能看到这里，那说明这份小礼物已经被你好好拆开了。",
+      endingBody: "有些惊喜不一定很大，但我希望它刚好能让你停一下，笑一下，然后把这页记住一下。",
+      endingWhisper: "the page is closing softly now",
+      unlockThreshold: 5,
+      totalSecrets: 8
+    };
+
+    const state = {
+      found: new Set(),
+      hintIndex: 0,
+      lineIndex: 0,
+      holdTimer: null,
+      holdProgress: 0,
+      holdDone: false,
+      knockCount: 0,
+      knockTimer: null,
+      layerEntered: false,
+      moonSeen: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    const els = {
+      progressBar: $("progressBar"),
+      progressCount: $("progressCount"),
+      progressNote: $("progressNote"),
+      toastStack: $("toastStack"),
+      sparkField: $("sparkField"),
+      transitionCurtain: $("transitionCurtain"),
+      transitionTitle: $("transitionTitle"),
+      transitionText: $("transitionText"),
+      cardsGrid: $("cardsGrid"),
+      drawerNotes: $("drawerNotes"),
+      hintCard: $("hintCard"),
+      randomLineCard: $("randomLineCard"),
+      moonPocket: $("moonPocket"),
+      portalStatus: $("portalStatus"),
+      enterLayerBtn: $("enterLayerBtn"),
+      layerTwo: $("layerTwo"),
+      openFinalBtn: $("openFinalBtn"),
+      finalLetter: $("finalLetter"),
+      letterContent: $("letterContent"),
+      holdFill: $("holdFill"),
+      holdResult: $("holdResult"),
+      knockText: $("knockText")
+    };
+
+    function fillStaticContent() {
+      document.title = CONTENT.pageTitle;
+      $("heroEyebrow").textContent = CONTENT.heroEyebrow;
+      $("heroTitle").textContent = CONTENT.heroTitle;
+      $("heroSubtitle").textContent = CONTENT.heroSubtitle;
+      $("heroFor").textContent = CONTENT.recipient;
+      $("heroDate").textContent = CONTENT.heroDate;
+      $("boardNote").textContent = CONTENT.boardNote;
+      $("boardMini").textContent = CONTENT.boardMini;
+      $("boardLetter").textContent = CONTENT.boardLetter;
+      $("tipTitle").textContent = CONTENT.tipTitle;
+      $("tipBody").textContent = CONTENT.tipBody;
+      $("cardsHeading").textContent = CONTENT.cardsHeading;
+      $("cardsLead").textContent = CONTENT.cardsLead;
+      $("portalTitle").textContent = CONTENT.portalTitle;
+      $("portalLead").textContent = CONTENT.portalLead;
+      $("layerTitle").textContent = CONTENT.layerTitle;
+      $("layerLead").textContent = CONTENT.layerLead;
+      $("layerNote").textContent = CONTENT.layerNote;
+      $("finalHeading").textContent = CONTENT.finalHeading;
+      $("finalLead").textContent = CONTENT.finalLead;
+      $("letterTitle").textContent = CONTENT.letterTitle;
+      $("endingTitle").textContent = CONTENT.endingTitle;
+      $("endingBody").textContent = CONTENT.endingBody;
+      $("endingWhisper").textContent = CONTENT.endingWhisper;
+
+      const tagWrap = $("heroTags");
+      tagWrap.innerHTML = CONTENT.heroTags
+        .map((tag) => '<span class="tag">' + tag + "</span>")
+        .join("");
+
+      els.cardsGrid.innerHTML = CONTENT.cards
+        .map((card, index) => {
+          const badge = card.badge ? '<span class="photo-badge">' + card.badge + "</span>" : "";
+          const photoClass = index === 1 ? " photo-card" : "";
+          return `
+            <article class="gift-card${photoClass}" tabindex="0" role="button" aria-expanded="false">
+              <div class="card-top">
+                <div class="card-kicker">${card.kicker}</div>
+                <div class="card-hint">${card.hint}</div>
+              </div>
+              <div class="card-visual" style="background:${card.visual};">
+                ${badge}
+              </div>
+              <div class="card-main">
+                <div class="card-title">${card.title}</div>
+                <div class="card-body">${card.text}</div>
+              </div>
+              <div class="card-hidden">${card.hidden}</div>
+            </article>
+          `;
+        })
+        .join("");
+
+      els.drawerNotes.innerHTML = CONTENT.drawerNotes
+        .map((note) => '<span class="chip-note">' + note + "</span>")
+        .join("");
+
+      els.hintCard.textContent = CONTENT.hints[0];
+      els.randomLineCard.textContent = CONTENT.randomLines[0];
+
+      $("layerSteps").innerHTML = CONTENT.layerSteps
+        .map((step, index) => `
+          <div class="step">
+            <div class="step-index">${index + 1}</div>
+            <div>${step}</div>
+          </div>
+        `)
+        .join("");
+
+      els.letterContent.innerHTML =
+        CONTENT.letterParagraphs.map((paragraph) => "<p>" + paragraph + "</p>").join("") +
+        '<div class="letter-divider"></div>' +
+        '<p class="signature">' + CONTENT.signature + "</p>";
+    }
+
+    function showToast(message) {
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.textContent = message;
+      els.toastStack.appendChild(toast);
+      window.setTimeout(() => toast.remove(), 3200);
+    }
+
+    function burstAt(element) {
+      const rect = element.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      for (let i = 0; i < 10; i += 1) {
+        const spark = document.createElement("span");
+        spark.className = "spark";
+        const dx = (Math.random() - 0.5) * 120 + "px";
+        const dy = (Math.random() - 0.6) * 100 + "px";
+        spark.style.left = x + "px";
+        spark.style.top = y + "px";
+        spark.style.setProperty("--dx", dx);
+        spark.style.setProperty("--dy", dy);
+        els.sparkField.appendChild(spark);
+        window.setTimeout(() => spark.remove(), 1200);
+      }
+    }
+
+    function updateProgress() {
+      const found = state.found.size;
+      const ratio = Math.min(found / CONTENT.totalSecrets, 1);
+      els.progressBar.style.width = ratio * 100 + "%";
+      els.progressCount.textContent = found + " / " + CONTENT.totalSecrets;
+      els.portalStatus.textContent = "第二层还没打开";
+      els.enterLayerBtn.textContent = "进入隐藏层";
+      document.querySelector(".progress-dock").classList.toggle("ready", found >= CONTENT.unlockThreshold);
+      document.querySelector(".progress-dock").classList.toggle("entered", state.layerEntered);
+
+      if (found === 0) {
+        els.progressNote.textContent = "先随便点开看看，这页并没有表面上那么普通。";
+      } else if (found < CONTENT.unlockThreshold) {
+        els.progressNote.textContent = "已经开始拆到里面了。再找到几处，第二层会自己承认存在。";
+      } else if (!state.layerEntered) {
+        els.progressNote.textContent = "第二层已经松口了。现在可以去把它打开。";
+      } else if (!els.finalLetter.classList.contains("open")) {
+        els.progressNote.textContent = "反转层已经打开，最后的隐藏信也快可以看了。";
+      } else {
+        els.progressNote.textContent = "这份网页礼物已经被完整拆开了。";
+      }
+
+      const ready = found >= CONTENT.unlockThreshold;
+      els.enterLayerBtn.disabled = !ready;
+      if (ready) {
+        els.portalStatus.textContent = state.layerEntered ? "你已经进入第二层" : "第二层已经松口";
+        els.enterLayerBtn.textContent = state.layerEntered ? "隐藏层已开启" : "轻轻进入隐藏层";
+      }
+
+      if (ready) {
+        els.layerTwo.classList.add("ready");
+      }
+
+      if (found >= CONTENT.totalSecrets - 1 || state.layerEntered) {
+        els.openFinalBtn.disabled = false;
+      }
+    }
+
+    function markFound(key, message, burstTarget) {
+      if (state.found.has(key)) {
+        return false;
+      }
+      state.found.add(key);
+      updateProgress();
+      if (message) {
+        showToast(message);
+      }
+      if (burstTarget) {
+        burstAt(burstTarget);
+      }
+      return true;
+    }
+
+    function activateTransition() {
+      els.transitionTitle.textContent = "第二层正在打开";
+      els.transitionText.textContent = "前面那些只是封面，现在才轮到真正藏起来的那一页。";
+      els.transitionCurtain.classList.add("active");
+      window.setTimeout(() => {
+        els.transitionCurtain.classList.remove("active");
+      }, 1300);
+    }
+
+    function bindReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18 });
+
+      document.querySelectorAll(".reveal").forEach((node) => observer.observe(node));
+    }
+
+    function bindAtmosphere() {
+      let rafId = null;
+      const applyPointer = (clientX, clientY) => {
+        const x = (clientX / window.innerWidth) * 100;
+        const y = (clientY / window.innerHeight) * 100;
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+        }
+        rafId = window.requestAnimationFrame(() => {
+          document.documentElement.style.setProperty("--mx", x.toFixed(2) + "%");
+          document.documentElement.style.setProperty("--my", y.toFixed(2) + "%");
+        });
+      };
+
+      window.addEventListener("pointermove", (event) => {
+        applyPointer(event.clientX, event.clientY);
+      });
+
+      window.addEventListener("touchmove", (event) => {
+        const touch = event.touches[0];
+        if (touch) {
+          applyPointer(touch.clientX, touch.clientY);
+        }
+      }, { passive: true });
+    }
+
+    function bindCards() {
+      const cards = Array.from(document.querySelectorAll(".gift-card"));
+      cards.forEach((card, index) => {
+        const toggle = () => {
+          card.classList.toggle("expanded");
+          card.setAttribute("aria-expanded", String(card.classList.contains("expanded")));
+          if (card.classList.contains("expanded")) {
+            burstAt(card);
+          }
+        };
+
+        card.addEventListener("click", toggle);
+        card.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            toggle();
+          }
+        });
+
+        if (index === 1) {
+          let photoUnlocked = false;
+          card.addEventListener("dblclick", () => {
+            if (!photoUnlocked) {
+              photoUnlocked = true;
+              showToast("这张安静的卡片，果然还藏了一层。");
+              burstAt(card);
+              const hidden = card.querySelector(".card-hidden");
+              hidden.textContent = "双击之后才出现的这一句，才是它真正想说的部分：不是所有珍贵内容都会主动跳出来。";
+            }
+            card.classList.add("expanded");
+            card.setAttribute("aria-expanded", "true");
+          });
+        }
+      });
+
+      let polaroidUnlocked = false;
+      $("polaroidCard").addEventListener("dblclick", () => {
+        if (polaroidUnlocked) {
+          return;
+        }
+        polaroidUnlocked = true;
+        showToast("你果然会试第二种打开方式。");
+        burstAt($("polaroidCard"));
+        $("polaroidBody").textContent = "你真的双击了它。那就把隐藏版台词给你：认真探索的人，本来就应该拿到额外奖励。";
+      });
+    }
+
+    function bindHero() {
+      $("openGiftBtn").addEventListener("click", () => {
+        $("cardsSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      $("hintRevealBtn").addEventListener("click", () => {
+        $("easterSection").scrollIntoView({ behavior: "smooth", block: "start" });
+        showToast("你没漏掉，是真的藏了不止一层。");
+      });
+
+      $("sealSticker").addEventListener("click", (event) => {
+        markFound("seal", "封条被轻轻拆开了。", event.currentTarget);
+        $("tipBody").textContent = "你拆开了第一道封条。继续，后面还有更像礼物内部的内容。";
+      });
+
+      $("tinyClueButton").addEventListener("click", (event) => {
+        markFound("tiny-clue", "原来这枚小标签真的不是装饰。", event.currentTarget);
+        showToast("有些线索就是故意看起来不重要。");
+      });
+
+      $("tagSticker").addEventListener("click", (event) => {
+        burstAt(event.currentTarget);
+        $("boardMini").textContent = "慢慢打开是对的。这个页面本来就不是为了三秒钟看完。";
+      });
+
+      $("heroDot").addEventListener("click", (event) => {
+        const found = markFound("hero-dot", "角落里的小光点，也被你发现了。", event.currentTarget);
+        if (found) {
+          $("boardLetter").textContent = "好吧，被你点到了。那我承认，这页从一开始就没打算只是做个封面。";
+        }
+      });
+    }
+
+    function bindEnvelopeAndDrawer() {
+      $("envelopeBox").addEventListener("click", (event) => {
+        const box = event.currentTarget;
+        const open = box.classList.toggle("open");
+        box.setAttribute("aria-expanded", String(open));
+        if (open) {
+          markFound("envelope", "信封里的那句悄悄话被取出来了。", box);
+        }
+      });
+
+      $("secretDrawer").addEventListener("click", (event) => {
+        const drawer = event.currentTarget;
+        const open = drawer.classList.toggle("open");
+        drawer.setAttribute("aria-expanded", String(open));
+        if (open) {
+          const firstTime = markFound("drawer", "抽屉真的被你拉开了。", drawer);
+          if (firstTime) {
+            document.querySelectorAll(".chip-note").forEach((note, index) => {
+              window.setTimeout(() => note.classList.add("show"), index * 140);
+            });
+          }
+        }
+      });
+    }
+
+    function bindHoldButton() {
+      const holdButton = $("holdButton");
+      const endHold = () => {
+        window.clearInterval(state.holdTimer);
+        state.holdTimer = null;
+        if (!state.holdDone) {
+          state.holdProgress = 0;
+          els.holdFill.style.width = "0%";
+        }
+      };
+
+      const startHold = () => {
+        if (state.holdDone || state.holdTimer) {
+          return;
+        }
+        state.holdProgress = 0;
+        state.holdTimer = window.setInterval(() => {
+          state.holdProgress += 4;
+          els.holdFill.style.width = state.holdProgress + "%";
+          if (state.holdProgress >= 100) {
+            window.clearInterval(state.holdTimer);
+            state.holdTimer = null;
+            state.holdDone = true;
+            els.holdFill.style.width = "100%";
+            els.holdResult.textContent = "谢谢你真的停下来了一会儿。隐藏回礼是：不是所有惊喜都适合匆忙打开。";
+            markFound("hold", "这份小回礼，是给愿意停留的人。", holdButton);
+          }
+        }, 28);
+      };
+
+      ["mousedown", "touchstart"].forEach((name) => {
+        holdButton.addEventListener(name, (event) => {
+          event.preventDefault();
+          startHold();
+        }, { passive: false });
+      });
+
+      ["mouseup", "mouseleave", "touchend", "touchcancel"].forEach((name) => {
+        holdButton.addEventListener(name, endHold);
+      });
+    }
+
+    function bindKnockZone() {
+      $("knockZone").addEventListener("click", (event) => {
+        window.clearTimeout(state.knockTimer);
+        state.knockCount += 1;
+        const remaining = Math.max(4 - state.knockCount, 0);
+        if (remaining > 0) {
+          els.knockText.textContent = "还差 " + remaining + " 下。不是所有门都会一下子打开。";
+        } else {
+          els.knockText.textContent = "门开了一点。它说：好吧，你是真的有在认真拆这份礼物。";
+          state.knockCount = 0;
+          markFound("knock", "敲门暗号生效了。", event.currentTarget);
+        }
+        state.knockTimer = window.setTimeout(() => {
+          state.knockCount = 0;
+          els.knockText.textContent = "有些门不是推开的，是有人认真敲了以后才开的。";
+        }, 1400);
+      });
+    }
+
+    function bindHintAndLineSwitchers() {
+      $("switchHintBtn").addEventListener("click", () => {
+        state.hintIndex = (state.hintIndex + 1) % CONTENT.hints.length;
+        els.hintCard.textContent = CONTENT.hints[state.hintIndex];
+        burstAt($("switchHintBtn"));
+      });
+
+      $("switchLineBtn").addEventListener("click", () => {
+        state.lineIndex = (state.lineIndex + 1) % CONTENT.randomLines.length;
+        els.randomLineCard.textContent = CONTENT.randomLines[state.lineIndex];
+        burstAt($("switchLineBtn"));
+      });
+    }
+
+    function bindMoonPocket() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !state.moonSeen) {
+            state.moonSeen = true;
+            els.moonPocket.classList.add("visible");
+            showToast("你翻到了一个只给认真看的人准备的小口袋。");
+          }
+        });
+      }, { threshold: 0.45 });
+
+      observer.observe(els.moonPocket);
+
+      $("moonPocketBtn").addEventListener("click", (event) => {
+        markFound("moon-pocket", "这枚月光口袋现在归你了。", event.currentTarget);
+      });
+    }
+
+    function bindPortalAndFinal() {
+      $("enterLayerBtn").addEventListener("click", () => {
+        if (state.found.size < CONTENT.unlockThreshold) {
+          return;
+        }
+        state.layerEntered = true;
+        document.body.classList.add("layer-open");
+        els.layerTwo.classList.add("entered");
+        activateTransition();
+        updateProgress();
+        window.setTimeout(() => {
+          $("layerTwo").scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 420);
+      });
+
+      $("jumpFinalBtn").addEventListener("click", () => {
+        $("finalSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      $("openFinalBtn").addEventListener("click", (event) => {
+        els.finalLetter.classList.add("open");
+        showToast("最后那封真正的隐藏信，已经被你打开了。");
+        burstAt(event.currentTarget);
+        updateProgress();
+        $("finalSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    fillStaticContent();
+    bindAtmosphere();
+    bindReveal();
+    bindCards();
+    bindHero();
+    bindEnvelopeAndDrawer();
+    bindHoldButton();
+    bindKnockZone();
+    bindHintAndLineSwitchers();
+    bindMoonPocket();
+    bindPortalAndFinal();
+    updateProgress();
+  </script>
+</body>
+</html>

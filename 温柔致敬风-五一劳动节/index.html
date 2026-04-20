@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五一劳动节 | 写给认真生活的你</title>
+  <style>
+    :root {
+      --bg: #f6efe7;
+      --bg-soft: #fbf7f2;
+      --paper: rgba(255, 249, 242, 0.78);
+      --paper-strong: rgba(255, 250, 245, 0.94);
+      --line: rgba(113, 86, 63, 0.16);
+      --line-strong: rgba(113, 86, 63, 0.24);
+      --text: #3b312e;
+      --muted: #7a6b67;
+      --accent: #c86e4e;
+      --accent-deep: #a44d38;
+      --gold: #d8ae62;
+      --sage: #8b9f92;
+      --blue: #8ea3b4;
+      --cream-light: rgba(255, 251, 246, 0.84);
+      --warm-glow: rgba(255, 220, 151, 0.42);
+      --shadow-hero: 0 50px 120px rgba(88, 57, 36, 0.18);
+      --shadow-lg: 0 30px 80px rgba(78, 51, 34, 0.14);
+      --shadow-md: 0 18px 42px rgba(85, 58, 40, 0.12);
+      --shadow-sm: 0 10px 24px rgba(72, 51, 39, 0.08);
+      --shadow-soft: 0 22px 64px rgba(94, 66, 46, 0.1);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --container: min(1180px, calc(100% - 40px));
+      --blur: blur(18px);
+      --transition: 420ms cubic-bezier(.22, 1, .36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 224, 166, 0.34), transparent 20%),
+        radial-gradient(circle at 88% 12%, rgba(226, 150, 111, 0.2), transparent 18%),
+        radial-gradient(circle at 78% 78%, rgba(150, 171, 160, 0.16), transparent 24%),
+        radial-gradient(circle at 22% 68%, rgba(255, 242, 216, 0.55), transparent 18%),
+        linear-gradient(180deg, #fffaf3 0%, #f9f1e7 24%, #f4ecdf 58%, #f8f2ea 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.36;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.05)),
+        radial-gradient(rgba(101, 68, 47, 0.03) 0.8px, transparent 0.8px);
+      background-size: 100% 100%, 18px 18px;
+      mix-blend-mode: soft-light;
+      z-index: 0;
+    }
+
+    body.glow-on::after {
+      content: "";
+      position: fixed;
+      inset: -10%;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 220, 150, 0.18), transparent 26%),
+        radial-gradient(circle at 50% 85%, rgba(219, 163, 119, 0.08), transparent 32%);
+      animation: pageGlow 2.8s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes pageGlow {
+      from { opacity: 0.42; transform: scale(1); }
+      to { opacity: 0.78; transform: scale(1.03); }
+    }
+
+    a,
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-shell::before,
+    .page-shell::after {
+      content: "";
+      position: fixed;
+      inset: auto;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-shell::before {
+      width: 56vw;
+      height: 56vw;
+      right: -16vw;
+      top: 8vh;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 220, 151, 0.14), transparent 62%);
+      filter: blur(12px);
+    }
+
+    .page-shell::after {
+      width: 44vw;
+      height: 44vw;
+      left: -14vw;
+      top: 40vh;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(142, 163, 180, 0.1), transparent 62%);
+      filter: blur(12px);
+    }
+
+    .section {
+      width: var(--container);
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .section + .section {
+      margin-top: 40px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      filter: blur(10px);
+      transition:
+        opacity 800ms ease,
+        transform 900ms cubic-bezier(.2, .8, .2, 1),
+        filter 900ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .section-heading {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 34px;
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: var(--accent-deep);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: rgba(255, 247, 237, 0.7);
+      border: 1px solid rgba(200, 110, 78, 0.16);
+      backdrop-filter: var(--blur);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e8be72, #c77757);
+      box-shadow: 0 0 0 6px rgba(216, 174, 98, 0.12);
+    }
+
+    h1, h2, h3, h4, p {
+      margin: 0;
+    }
+
+    h2 {
+      font-size: clamp(32px, 4.2vw, 54px);
+      line-height: 1.08;
+      letter-spacing: -0.05em;
+      font-weight: 700;
+      text-wrap: balance;
+    }
+
+    .section-heading p {
+      color: rgba(122, 107, 103, 0.92);
+      font-size: 16px;
+      line-height: 2;
+      max-width: 680px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 36px 0 76px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 720px;
+      height: 720px;
+      right: -110px;
+      top: -210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 214, 142, 0.56), rgba(255, 222, 169, 0.12) 48%, transparent 72%);
+      filter: blur(10px);
+      opacity: 0.98;
+      animation: sunBreath 11s ease-in-out infinite alternate;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: -190px;
+      bottom: -220px;
+      width: 620px;
+      height: 620px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(142, 163, 180, 0.22), transparent 68%);
+      filter: blur(18px);
+      opacity: 0.72;
+    }
+
+    .hero-inner::before {
+      content: "";
+      position: absolute;
+      inset: 4% 3% 6% 2%;
+      border-radius: 42px;
+      background:
+        linear-gradient(180deg, rgba(255, 252, 248, 0.48), rgba(255, 247, 238, 0.18)),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.22), transparent 24%, transparent 74%, rgba(255, 255, 255, 0.12));
+      border: 1px solid rgba(143, 112, 88, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes sunBreath {
+      from { transform: translateY(0) scale(1); opacity: 0.85; }
+      to { transform: translateY(16px) scale(1.05); opacity: 1; }
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 34px;
+      width: 100%;
+      align-items: end;
+      position: relative;
+    }
+
+    .hero-copy {
+      position: relative;
+      padding: 62px 0 48px 18px;
+      z-index: 2;
+    }
+
+    .hero-copy::before {
+      content: "";
+      position: absolute;
+      inset: 4% 10% 6% -4%;
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 16% 14%, rgba(255, 255, 255, 0.44), transparent 22%),
+        linear-gradient(180deg, rgba(255, 251, 245, 0.36), rgba(255, 248, 242, 0.08));
+      border: 1px solid rgba(150, 116, 89, 0.08);
+      box-shadow: 0 28px 70px rgba(102, 74, 54, 0.08);
+      backdrop-filter: blur(10px);
+      z-index: -1;
+    }
+
+    .hero-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      margin-bottom: 26px;
+      border-radius: 999px;
+      background: rgba(255, 249, 242, 0.68);
+      border: 1px solid rgba(201, 138, 102, 0.16);
+      backdrop-filter: var(--blur);
+      box-shadow: 0 14px 34px rgba(116, 72, 49, 0.08);
+      color: var(--accent-deep);
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .hero-note span:last-child {
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      text-transform: none;
+      font-size: 13px;
+    }
+
+    .hero-title {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .hero-title .english {
+      color: rgba(164, 77, 56, 0.9);
+      font-size: clamp(14px, 1.45vw, 18px);
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .hero-title .main {
+      font-size: clamp(48px, 6.8vw, 92px);
+      line-height: 0.92;
+      letter-spacing: -0.08em;
+      font-weight: 700;
+      max-width: 7ch;
+      text-wrap: balance;
+      color: #342a28;
+      text-shadow: 0 10px 36px rgba(255, 244, 225, 0.28);
+    }
+
+    .hero-title .for-name {
+      font-size: clamp(16px, 1.9vw, 22px);
+      color: rgba(151, 76, 56, 0.92);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 8px;
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .hero-title .for-name::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 10px;
+      height: 1px;
+      background: rgba(164, 77, 56, 0.48);
+    }
+
+    .hero-subtitle {
+      max-width: 650px;
+      font-size: clamp(16px, 1.95vw, 21px);
+      line-height: 2;
+      color: rgba(59, 49, 46, 0.86);
+      margin-bottom: 30px;
+      text-wrap: pretty;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 12%, rgba(255, 255, 255, 0.28) 42%, transparent 72%);
+      transform: translateX(-120%);
+      transition: transform 700ms ease;
+      pointer-events: none;
+    }
+
+    .btn:hover::after {
+      transform: translateX(120%);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, #cf7d5e, #b45a43 52%, #9f4a37);
+      box-shadow: 0 18px 40px rgba(169, 89, 62, 0.24);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: rgba(255, 249, 243, 0.82);
+      border: 1px solid rgba(113, 86, 63, 0.13);
+      backdrop-filter: var(--blur);
+      box-shadow: 0 12px 28px rgba(88, 61, 44, 0.08);
+    }
+
+    .hero-secret {
+      display: inline-flex;
+      align-items: center;
+      min-height: 56px;
+      padding: 14px 20px;
+      border-radius: 20px;
+      background:
+        linear-gradient(180deg, rgba(255, 252, 248, 0.82), rgba(254, 248, 241, 0.74));
+      border: 1px solid rgba(200, 110, 78, 0.14);
+      box-shadow: var(--shadow-soft);
+      color: rgba(108, 92, 86, 0.96);
+      font-size: 14px;
+      line-height: 1.85;
+      max-width: 580px;
+      transition: opacity 400ms ease, transform 400ms ease, box-shadow 400ms ease;
+    }
+
+    .hero-secret.is-refreshing {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(107, 69, 49, 0.12);
+    }
+
+    .hero-aside {
+      position: relative;
+      min-height: 680px;
+      display: grid;
+      align-items: center;
+      z-index: 1;
+      padding: 20px 0;
+    }
+
+    .cover-stack {
+      position: relative;
+      width: min(100%, 500px);
+      margin-inline: auto;
+      aspect-ratio: 0.82;
+      filter: drop-shadow(0 34px 70px rgba(86, 58, 40, 0.18));
+    }
+
+    .cover-glow {
+      position: absolute;
+      inset: 8% -4% auto;
+      height: 40%;
+      background: radial-gradient(circle, rgba(255, 218, 149, 0.5), transparent 70%);
+      filter: blur(18px);
+      animation: floatSoft 9s ease-in-out infinite;
+    }
+
+    .cover-card,
+    .cover-paper,
+    .cover-tag {
+      position: absolute;
+      border-radius: var(--radius-xl);
+      backdrop-filter: var(--blur);
+    }
+
+    .cover-paper {
+      inset: 10% 7% 10% 9%;
+      background:
+        linear-gradient(180deg, rgba(255, 251, 246, 0.8), rgba(255, 245, 236, 0.68)),
+        radial-gradient(circle at 15% 20%, rgba(255, 221, 176, 0.22), transparent 26%);
+      border: 1px solid rgba(118, 92, 74, 0.1);
+      box-shadow: 0 36px 80px rgba(92, 61, 41, 0.16);
+      transform: rotate(-5deg);
+    }
+
+    .cover-card {
+      inset: 0;
+      padding: 30px;
+      background:
+        linear-gradient(180deg, rgba(255, 252, 248, 0.8), rgba(250, 241, 231, 0.72)),
+        radial-gradient(circle at 80% 16%, rgba(255, 214, 145, 0.24), transparent 24%),
+        radial-gradient(circle at 12% 88%, rgba(142, 163, 180, 0.14), transparent 26%);
+      border: 1px solid rgba(115, 83, 60, 0.1);
+      box-shadow: 0 34px 74px rgba(78, 54, 38, 0.2);
+      transform: rotate(3deg) translateY(4px);
+      overflow: hidden;
+    }
+
+    .cover-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, transparent 12%, rgba(255, 255, 255, 0.4) 42%, transparent 70%);
+      transform: translateX(-120%);
+      animation: sheen 8s ease-in-out infinite;
+    }
+
+    @keyframes sheen {
+      0%, 60% { transform: translateX(-120%); }
+      100% { transform: translateX(120%); }
+    }
+
+    .cover-border {
+      position: absolute;
+      inset: 18px;
+      border-radius: 24px;
+      border: 1px solid rgba(127, 95, 73, 0.14);
+      pointer-events: none;
+    }
+
+    .cover-meta {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: rgba(122, 107, 103, 0.86);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 78px;
+    }
+
+    .cover-meta .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #efbf6e, #c96b4e);
+      box-shadow: 0 0 0 6px rgba(239, 191, 110, 0.12);
+    }
+
+    .cover-content {
+      position: relative;
+      display: grid;
+      gap: 20px;
+      align-content: end;
+      min-height: calc(100% - 70px);
+    }
+
+    .cover-title {
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.04;
+      letter-spacing: -0.06em;
+      max-width: 7ch;
+    }
+
+    .cover-copy {
+      color: rgba(59, 49, 46, 0.8);
+      font-size: 15px;
+      line-height: 2;
+      max-width: 25ch;
+    }
+
+    .cover-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 98px;
+      height: 98px;
+      border-radius: 50%;
+      margin-top: 12px;
+      color: var(--accent-deep);
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border: 1px solid rgba(167, 83, 60, 0.2);
+      background: radial-gradient(circle, rgba(255, 249, 241, 0.88), rgba(247, 232, 217, 0.72));
+      box-shadow: inset 0 0 0 10px rgba(255, 255, 255, 0.45), 0 14px 24px rgba(141, 85, 58, 0.14);
+    }
+
+    .cover-tag {
+      padding: 14px 16px;
+      background: rgba(255, 249, 244, 0.8);
+      border: 1px solid rgba(104, 78, 60, 0.1);
+      box-shadow: 0 16px 30px rgba(85, 57, 41, 0.1);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .cover-tag.one {
+      right: -10px;
+      top: 14%;
+      transform: rotate(6deg);
+    }
+
+    .cover-tag.two {
+      left: -14px;
+      bottom: 18%;
+      transform: rotate(-7deg);
+    }
+
+    .cover-tag strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent-deep);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .hero-particles span {
+      position: absolute;
+      display: block;
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 235, 202, 0.92), rgba(255, 231, 191, 0));
+      opacity: 0;
+      animation: drift var(--duration) linear infinite;
+      animation-delay: var(--delay);
+      left: var(--left);
+      top: var(--top);
+      filter: blur(0.8px);
+    }
+
+    @keyframes drift {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scale(0.8);
+      }
+      20% {
+        opacity: 0.7;
+      }
+      80% {
+        opacity: 0.18;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(14px, -110px, 0) scale(1.2);
+      }
+    }
+
+    .hero-scroll {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 26px;
+      color: rgba(122, 107, 103, 0.82);
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .hero-scroll::before {
+      content: "";
+      width: 54px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(200, 110, 78, 0.45), transparent);
+    }
+
+    .tribute-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 252, 248, 0.88), rgba(253, 246, 238, 0.76));
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      backdrop-filter: var(--blur);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(255, 255, 255, 0.16), transparent 38%, transparent 62%, rgba(255, 255, 255, 0.14));
+      pointer-events: none;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: calc(var(--radius-xl) - 1px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      pointer-events: none;
+    }
+
+    .tribute-card {
+      padding: 38px;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      background:
+        linear-gradient(180deg, rgba(255, 252, 248, 0.92), rgba(252, 245, 236, 0.78)),
+        radial-gradient(circle at 82% 14%, rgba(255, 221, 166, 0.2), transparent 22%);
+    }
+
+    .tribute-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 64px rgba(78, 54, 38, 0.18);
+      border-color: var(--line-strong);
+    }
+
+    .tribute-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      font-size: 12px;
+      color: rgba(122, 107, 103, 0.86);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .tribute-title {
+      font-size: clamp(30px, 3.5vw, 42px);
+      line-height: 1.1;
+      letter-spacing: -0.05em;
+      margin-bottom: 24px;
+      max-width: 10ch;
+      text-wrap: balance;
+    }
+
+    .tribute-body {
+      display: grid;
+      gap: 16px;
+    }
+
+    .tribute-body p {
+      color: rgba(59, 49, 46, 0.84);
+      line-height: 2.05;
+      font-size: 16px;
+    }
+
+    .tribute-sign {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(128, 97, 74, 0.18);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .mini-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .mini-card {
+      padding: 26px;
+      min-height: 190px;
+      display: grid;
+      gap: 18px;
+      align-content: space-between;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .mini-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 50px rgba(83, 61, 47, 0.15);
+    }
+
+    .mini-card.top {
+      background:
+        linear-gradient(180deg, rgba(255, 251, 246, 0.82), rgba(248, 238, 226, 0.78)),
+        radial-gradient(circle at 78% 18%, rgba(255, 214, 145, 0.22), transparent 24%);
+    }
+
+    .mini-card.bottom {
+      background:
+        linear-gradient(180deg, rgba(250, 246, 240, 0.82), rgba(239, 243, 241, 0.78)),
+        radial-gradient(circle at 20% 18%, rgba(142, 163, 180, 0.18), transparent 24%);
+    }
+
+    .mini-card h3 {
+      font-size: 24px;
+      letter-spacing: -0.03em;
+    }
+
+    .mini-card p {
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(117, 88, 69, 0.12);
+      background: rgba(255, 252, 248, 0.78);
+      color: rgba(89, 67, 53, 0.78);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .tag:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(88, 61, 44, 0.08);
+      border-color: rgba(167, 101, 75, 0.26);
+    }
+
+    .fragments-shell {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .fragment-card {
+      position: relative;
+      min-height: 260px;
+      padding: 16px;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid rgba(111, 85, 67, 0.12);
+      background: rgba(255, 250, 245, 0.56);
+      box-shadow: var(--shadow-md);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), filter var(--transition);
+      cursor: pointer;
+    }
+
+    .fragment-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 30px 64px rgba(82, 57, 42, 0.18);
+      border-color: rgba(167, 101, 75, 0.24);
+      filter: saturate(1.03);
+    }
+
+    .fragment-card[data-size="large"] {
+      grid-column: span 7;
+      min-height: 360px;
+    }
+
+    .fragment-card[data-size="medium"] {
+      grid-column: span 5;
+      min-height: 320px;
+    }
+
+    .fragment-card[data-size="wide"] {
+      grid-column: span 8;
+      min-height: 300px;
+    }
+
+    .fragment-card[data-size="tall"] {
+      grid-column: span 4;
+      min-height: 360px;
+    }
+
+    .fragment-visual {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      background:
+        linear-gradient(155deg, rgba(255, 248, 242, 0.22), rgba(255, 255, 255, 0.02) 42%),
+        var(--fragment-bg, linear-gradient(135deg, #e8d4bf, #bac7c6));
+    }
+
+    .fragment-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.48), transparent 18%),
+        radial-gradient(circle at 76% 82%, rgba(255, 213, 149, 0.28), transparent 24%),
+        linear-gradient(180deg, rgba(38, 25, 18, 0) 18%, rgba(38, 25, 18, 0.18) 100%);
+    }
+
+    .fragment-visual::after {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      pointer-events: none;
+    }
+
+    .fragment-layer {
+      position: absolute;
+      inset: auto 16px 16px 16px;
+      padding: 20px 20px 18px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255, 250, 244, 0.16), rgba(255, 249, 243, 0.8));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 14px 32px rgba(51, 34, 25, 0.14);
+      backdrop-filter: blur(16px);
+      transform: translateY(0);
+      transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+    }
+
+    .fragment-card:hover .fragment-layer {
+      transform: translateY(-5px);
+      background: linear-gradient(180deg, rgba(255, 250, 244, 0.24), rgba(255, 249, 243, 0.86));
+      box-shadow: 0 18px 36px rgba(51, 34, 25, 0.16);
+    }
+
+    .fragment-card.active {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 60px rgba(82, 57, 42, 0.18);
+    }
+
+    .fragment-card.active .fragment-layer {
+      background: linear-gradient(180deg, rgba(255, 251, 246, 0.28), rgba(255, 249, 243, 0.9));
+    }
+
+    .fragment-topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .fragment-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.36);
+      color: rgba(72, 55, 45, 0.78);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .fragment-story {
+      font-size: 12px;
+      color: rgba(88, 68, 55, 0.72);
+    }
+
+    .fragment-card h3 {
+      font-size: clamp(22px, 2.6vw, 30px);
+      line-height: 1.12;
+      letter-spacing: -0.04em;
+      margin-bottom: 8px;
+      max-width: 12ch;
+    }
+
+    .fragment-card p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: rgba(64, 50, 44, 0.82);
+      max-width: 36ch;
+    }
+
+    .fragment-hidden {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(110, 83, 63, 0.18);
+      color: var(--accent-deep);
+      font-size: 13px;
+      line-height: 1.8;
+      display: none;
+    }
+
+    .fragment-card.active .fragment-hidden {
+      display: block;
+      animation: fadeUp 400ms ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .timeline-shell {
+      position: relative;
+      display: grid;
+      gap: 22px;
+    }
+
+    .timeline-shell::before {
+      content: "";
+      position: absolute;
+      left: 30px;
+      top: 20px;
+      bottom: 20px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(216, 174, 98, 0.08), rgba(200, 110, 78, 0.52), rgba(142, 163, 180, 0.12));
+      box-shadow: 0 0 16px rgba(216, 174, 98, 0.12);
+    }
+
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 18px;
+      align-items: start;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 900ms ease, transform 1000ms cubic-bezier(.2, .8, .2, 1), filter 900ms ease;
+      filter: blur(8px);
+    }
+
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .timeline-node {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      padding-top: 12px;
+    }
+
+    .timeline-node::before {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #efbf6e, #c86e4e);
+      box-shadow: 0 0 0 8px rgba(239, 191, 110, 0.12), 0 0 24px rgba(216, 174, 98, 0.14);
+      z-index: 1;
+    }
+
+    .timeline-card {
+      padding: 26px 28px;
+      border-radius: 24px;
+      border: 1px solid rgba(114, 87, 68, 0.12);
+      background:
+        linear-gradient(180deg, rgba(255, 251, 246, 0.9), rgba(248, 242, 234, 0.78)),
+        radial-gradient(circle at 92% 18%, rgba(255, 222, 166, 0.14), transparent 22%);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .timeline-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(84, 58, 41, 0.14);
+      border-color: rgba(167, 101, 75, 0.18);
+    }
+
+    .timeline-time {
+      display: inline-flex;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 248, 241, 0.76);
+      border: 1px solid rgba(198, 110, 78, 0.14);
+      color: var(--accent-deep);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .timeline-card h3 {
+      font-size: 24px;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .timeline-card p {
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .note-card {
+      position: relative;
+      min-height: 220px;
+      perspective: 1200px;
+      cursor: pointer;
+      transition: transform var(--transition);
+    }
+
+    .note-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .note-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      transform-style: preserve-3d;
+      transition: transform 780ms cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .note-card.active .note-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .note-face {
+      position: absolute;
+      inset: 0;
+      padding: 24px;
+      border-radius: 24px;
+      backface-visibility: hidden;
+      border: 1px solid rgba(111, 85, 67, 0.12);
+      box-shadow: 0 18px 36px rgba(78, 54, 38, 0.1);
+      display: grid;
+      align-content: space-between;
+      background: linear-gradient(180deg, rgba(255, 252, 248, 0.94), rgba(249, 242, 233, 0.84));
+      overflow: hidden;
+    }
+
+    .note-face::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), transparent 40%);
+      pointer-events: none;
+    }
+
+    .note-face.back {
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, rgba(250, 245, 238, 0.95), rgba(236, 242, 239, 0.84));
+    }
+
+    .note-pin {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fbe6c1, #d8ae62);
+      box-shadow: 0 8px 16px rgba(146, 105, 52, 0.18);
+    }
+
+    .note-index {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-deep);
+    }
+
+    .note-text {
+      font-size: 21px;
+      line-height: 1.72;
+      letter-spacing: -0.03em;
+      max-width: 12ch;
+      text-wrap: balance;
+    }
+
+    .note-tip {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .letter-card {
+      padding: 30px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255, 252, 248, 0.92), rgba(251, 243, 233, 0.82)),
+        radial-gradient(circle at 88% 16%, rgba(255, 222, 166, 0.14), transparent 22%);
+      box-shadow: 0 26px 60px rgba(86, 58, 41, 0.12);
+    }
+
+    .letter-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed rgba(116, 88, 68, 0.18);
+    }
+
+    .letter-head h3 {
+      font-size: clamp(28px, 3.2vw, 38px);
+      letter-spacing: -0.04em;
+    }
+
+    .letter-date {
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .letter-preview {
+      display: grid;
+      gap: 16px;
+      padding: 28px 0 14px;
+      color: rgba(59, 49, 46, 0.82);
+      line-height: 2.05;
+      font-size: 16px;
+    }
+
+    .letter-expand {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0.2;
+      transition: max-height 1100ms cubic-bezier(.22, 1, .36, 1), opacity 700ms ease, padding-top 700ms ease, filter 700ms ease;
+      filter: blur(8px);
+    }
+
+    .letter-card.open .letter-expand {
+      max-height: 1400px;
+      opacity: 1;
+      padding-top: 14px;
+      filter: blur(0);
+    }
+
+    .letter-expand .letter-body {
+      display: grid;
+      gap: 16px;
+      padding: 10px 0 4px;
+      color: rgba(59, 49, 46, 0.84);
+      line-height: 2.05;
+      font-size: 16px;
+    }
+
+    .letter-sign {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(116, 88, 68, 0.18);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .letter-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .easter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .easter-card {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+      align-content: start;
+      min-height: 200px;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .easter-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 48px rgba(82, 57, 42, 0.14);
+      border-color: rgba(167, 101, 75, 0.18);
+    }
+
+    .easter-card h3 {
+      font-size: 24px;
+      letter-spacing: -0.03em;
+    }
+
+    .easter-card p {
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: 15px;
+    }
+
+    .result-box {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: rgba(255, 249, 242, 0.74);
+      border: 1px solid rgba(112, 86, 69, 0.12);
+      color: rgba(70, 56, 50, 0.8);
+      line-height: 1.9;
+      font-size: 14px;
+      transition: transform 500ms ease, box-shadow 500ms ease, border-color 500ms ease, background 500ms ease;
+    }
+
+    .result-box.updated {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(83, 58, 41, 0.1);
+      border-color: rgba(198, 110, 78, 0.2);
+      background: rgba(255, 250, 245, 0.88);
+    }
+
+    .footer {
+      padding: 100px 0 70px;
+      text-align: center;
+      position: relative;
+    }
+
+    .footer::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: min(780px, 80vw);
+      height: 240px;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(255, 218, 153, 0.24), transparent 66%);
+      filter: blur(12px);
+      pointer-events: none;
+    }
+
+    .footer-keepsake {
+      width: min(760px, calc(100% - 20px));
+      margin: 0 auto;
+      padding: 46px 32px;
+      border-radius: 34px;
+      background: linear-gradient(180deg, rgba(255, 251, 246, 0.8), rgba(251, 243, 234, 0.66));
+      border: 1px solid rgba(118, 91, 73, 0.12);
+      box-shadow: 0 28px 60px rgba(82, 55, 39, 0.12);
+      backdrop-filter: var(--blur);
+    }
+
+    .footer-keepsake h2 {
+      font-size: clamp(28px, 4vw, 48px);
+      margin-bottom: 16px;
+      max-width: 13ch;
+      margin-inline: auto;
+    }
+
+    .footer-keepsake p {
+      color: var(--muted);
+      line-height: 1.95;
+      font-size: 16px;
+      max-width: 620px;
+      margin: 0 auto 24px;
+    }
+
+    .footer-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(122, 107, 103, 0.8);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .footer-line::before,
+    .footer-line::after {
+      content: "";
+      width: 46px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(200, 110, 78, 0.4), transparent);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(20px);
+      min-width: min(92vw, 320px);
+      max-width: min(92vw, 560px);
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: rgba(59, 49, 46, 0.8);
+      border: 1px solid rgba(255, 237, 214, 0.12);
+      color: #fefaf5;
+      line-height: 1.8;
+      font-size: 14px;
+      box-shadow: 0 22px 48px rgba(38, 25, 18, 0.24);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 320ms ease, transform 460ms cubic-bezier(.22, 1, .36, 1);
+      z-index: 30;
+      backdrop-filter: blur(18px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.updated {
+      box-shadow: 0 24px 52px rgba(38, 25, 18, 0.28);
+    }
+
+    .floating-badge {
+      position: fixed;
+      right: 20px;
+      bottom: 18px;
+      z-index: 20;
+    }
+
+    .floating-badge button {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1px solid rgba(118, 91, 73, 0.14);
+      background: rgba(255, 250, 244, 0.82);
+      color: var(--accent-deep);
+      box-shadow: 0 20px 36px rgba(81, 56, 41, 0.14);
+      backdrop-filter: blur(14px);
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+      font-size: 22px;
+    }
+
+    .floating-badge button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 36px rgba(81, 56, 41, 0.16);
+    }
+
+    .hero-enter > * {
+      opacity: 0;
+      transform: translateY(18px);
+      filter: blur(8px);
+      animation: heroEnter 1100ms cubic-bezier(.2, .8, .2, 1) forwards;
+    }
+
+    .hero-enter > *:nth-child(1) { animation-delay: 100ms; }
+    .hero-enter > *:nth-child(2) { animation-delay: 180ms; }
+    .hero-enter > *:nth-child(3) { animation-delay: 260ms; }
+    .hero-enter > *:nth-child(4) { animation-delay: 340ms; }
+    .hero-enter > *:nth-child(5) { animation-delay: 420ms; }
+    .hero-enter > *:nth-child(6) { animation-delay: 500ms; }
+
+    @keyframes heroEnter {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @media (max-width: 1100px) {
+      .hero-inner,
+      .tribute-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-aside {
+        min-height: 520px;
+      }
+
+      .cover-stack {
+        max-width: 440px;
+      }
+
+      .notes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .easter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      :root {
+        --container: min(100% - 24px, 1000px);
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 18px 0 34px;
+      }
+
+      .hero-inner::before {
+        inset: 2% 0 4% 0;
+        border-radius: 30px;
+      }
+
+      .hero-copy {
+        padding: 28px 0 14px;
+      }
+
+      .hero-copy::before {
+        inset: 0;
+        border-radius: 28px;
+      }
+
+      .hero-title .main {
+        max-width: none;
+      }
+
+      .hero-subtitle {
+        max-width: none;
+      }
+
+      .hero-aside {
+        min-height: 430px;
+      }
+
+      .cover-stack {
+        width: min(100%, 380px);
+      }
+
+      .fragments-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .fragment-card[data-size],
+      .fragment-card[data-size="large"],
+      .fragment-card[data-size="medium"],
+      .fragment-card[data-size="wide"],
+      .fragment-card[data-size="tall"] {
+        grid-column: auto;
+        min-height: 300px;
+      }
+
+      .timeline-shell::before {
+        left: 20px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 56px 1fr;
+      }
+
+      .easter-grid,
+      .notes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .section + .section {
+        margin-top: 28px;
+      }
+
+      .hero-copy {
+        padding-top: 18px;
+      }
+
+      .hero-note {
+        margin-bottom: 16px;
+        padding: 10px 14px;
+      }
+
+      .hero-title .english {
+        letter-spacing: 0.18em;
+      }
+
+      .hero-title .main {
+        font-size: clamp(40px, 13vw, 56px);
+      }
+
+      .hero-title .for-name {
+        letter-spacing: 0.08em;
+      }
+
+      .hero-subtitle {
+        font-size: 15px;
+        line-height: 1.95;
+      }
+
+      .hero-actions,
+      .letter-actions {
+        gap: 10px;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .tribute-card,
+      .mini-card,
+      .letter-card,
+      .easter-card {
+        padding: 20px;
+      }
+
+      .fragment-card {
+        min-height: 300px;
+      }
+
+      .fragment-layer {
+        inset: auto 12px 12px 12px;
+        padding: 16px;
+      }
+
+      .letter-head {
+        flex-direction: column;
+        align-items: start;
+      }
+
+      .footer {
+        padding: 72px 0 44px;
+      }
+
+      .floating-badge {
+        right: 14px;
+        bottom: 14px;
+      }
+
+      .floating-badge button {
+        width: 52px;
+        height: 52px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+
+      .reveal,
+      .timeline-item,
+      .hero-enter > * {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero section">
+      <div class="hero-particles" id="heroParticles" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy hero-enter">
+          <div class="hero-note">
+            <span>Labour Day Gift Page</span>
+            <span>一页写给认真生活者的温柔致意</span>
+          </div>
+          <div class="hero-title">
+            <div class="english" id="heroEnglish"></div>
+            <h1 class="main" id="heroTitle"></h1>
+            <div class="for-name" id="heroFor"></div>
+          </div>
+          <p class="hero-subtitle" id="heroSubtitle"></p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="openBlessingBtn" type="button">打开这页祝福</button>
+            <button class="btn btn-secondary" id="scrollBtn" type="button">继续慢慢看</button>
+          </div>
+          <div class="hero-secret" id="heroSecret"></div>
+          <div class="hero-scroll">Scroll for quiet efforts</div>
+        </div>
+
+        <aside class="hero-aside hero-enter">
+          <div class="cover-stack">
+            <div class="cover-glow"></div>
+            <div class="cover-paper" aria-hidden="true"></div>
+            <div class="cover-card">
+              <div class="cover-border" aria-hidden="true"></div>
+              <div class="cover-meta">
+                <span id="coverDate"></span>
+                <span class="dot"></span>
+              </div>
+              <div class="cover-content">
+                <h2 class="cover-title" id="coverTitle"></h2>
+                <p class="cover-copy" id="coverCopy"></p>
+                <div class="cover-seal">May Day</div>
+              </div>
+            </div>
+            <div class="cover-tag one">
+              <strong>Quiet Effort</strong>
+              <span id="coverTagOne"></span>
+            </div>
+            <div class="cover-tag two">
+              <strong>Seen & Saved</strong>
+              <span id="coverTagTwo"></span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <main>
+      <section class="section reveal" id="tribute">
+        <div class="section-heading">
+          <div class="eyebrow">Warm Tribute</div>
+          <h2>把一句“辛苦了”，认真地写成一张节日卡</h2>
+          <p>这不是一句群发的节日快乐，也不是简单的节日页面。它更像一张留得住的祝福卡，把那些不声张却一直在继续的努力，轻轻放在光里。</p>
+        </div>
+        <div class="tribute-grid">
+          <article class="card tribute-card">
+            <div class="tribute-meta">
+              <span>For The One Who Keeps Going</span>
+              <span id="tributeDate"></span>
+            </div>
+            <h3 class="tribute-title" id="tributeTitle"></h3>
+            <div class="tribute-body" id="tributeBody"></div>
+            <div class="tribute-sign">
+              <span id="tributeSigner"></span>
+              <span>认真写给你的一页五一礼物</span>
+            </div>
+          </article>
+
+          <div class="mini-stack">
+            <article class="card mini-card top">
+              <div>
+                <h3>这份致意，写给日常里的闪光</h3>
+                <p>你也许没有总是大张旗鼓地发光，但你把很多普通的日子，都认真地过成了值得被记住的样子。</p>
+              </div>
+              <div class="tag-row" id="tributeTags"></div>
+            </article>
+            <article class="card mini-card bottom">
+              <div>
+                <h3>这一页，只送给努力的人</h3>
+                <p id="miniCardQuote"></p>
+              </div>
+              <button class="btn btn-secondary" id="specialLineBtn" type="button">查看隐藏长句</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="fragments">
+        <div class="section-heading">
+          <div class="eyebrow">Collected Moments</div>
+          <h2>原来很多看起来普通的日子，也都在悄悄发光</h2>
+          <p>这部分像一页被认真整理过的生活纪念册。它不只记录结果，也记录那些很安静的过程: 伏案的时刻、晚归的路灯、认真做笔记的桌面、一个人也没有放弃的晚上。</p>
+        </div>
+        <div class="fragments-shell" id="fragmentsGrid"></div>
+      </section>
+
+      <section class="section reveal" id="timeline">
+        <div class="section-heading">
+          <div class="eyebrow">Gentle Timeline</div>
+          <h2>很多值得被尊敬的努力，都是一天一天慢慢堆出来的</h2>
+          <p>回头看的时候会发现，那些没有立刻被掌声包围的时刻，并没有白费。你走到今天，不是偶然，是一段段认真生活留下的痕迹。</p>
+        </div>
+        <div class="timeline-shell" id="timelineList"></div>
+      </section>
+
+      <section class="section reveal" id="notes">
+        <div class="section-heading">
+          <div class="eyebrow">Small Notes</div>
+          <h2>像夹在礼物里的小纸条，轻轻落在心里</h2>
+          <p>有些鼓励不需要太大声，只要刚好在一个有点累的时刻，被看见、被接住，就已经很温柔了。点开这些小纸条，会看见另一面的小小回应。</p>
+        </div>
+        <div class="notes-grid" id="notesGrid"></div>
+      </section>
+
+      <section class="section reveal" id="letter">
+        <div class="section-heading">
+          <div class="eyebrow">A Letter For You</div>
+          <h2>我不是只想说一句劳动节快乐，我是真的想认真谢谢你</h2>
+          <p>把长一点的话，留在这一页最后。像礼物里最正式的那封信，默认安静合上，等你愿意的时候，再轻轻展开。</p>
+        </div>
+        <article class="card letter-card" id="letterCard">
+          <div class="letter-head">
+            <div>
+              <h3 id="letterTitle"></h3>
+              <div class="letter-date" id="letterDate"></div>
+            </div>
+            <button class="btn btn-primary" id="toggleLetterBtn" type="button">展开这封信</button>
+          </div>
+          <div class="letter-preview" id="letterPreview"></div>
+          <div class="letter-expand" id="letterExpand">
+            <div class="letter-body" id="letterBody"></div>
+            <div class="letter-sign">
+              <span id="letterSignature"></span>
+              <span>愿你被认真对待，也被温柔珍藏</span>
+            </div>
+          </div>
+          <div class="letter-actions">
+            <button class="btn btn-secondary" id="randomBlessingBtn" type="button">今日小鼓励</button>
+            <button class="btn btn-secondary" id="comfortBtn" type="button">今天也辛苦了</button>
+            <button class="btn btn-secondary" id="glowBtn" type="button">点亮这一页</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="section reveal" id="easter">
+        <div class="section-heading">
+          <div class="eyebrow">Gentle Easter Eggs</div>
+          <h2>一些被藏起来的温柔反馈，像礼物里的小小惊喜</h2>
+          <p>这些互动都很轻，不会喧宾夺主，却会让这一页更像一份专门送给某个人的礼物。每次点开，都会多一分“原来我的努力也有被认真看见”的感觉。</p>
+        </div>
+        <div class="easter-grid">
+          <article class="card easter-card">
+            <h3>随机小卡片</h3>
+            <p>点一下，会收到一句不同的短短祝福。像礼物盒里夹着的另一张便签。</p>
+            <button class="btn btn-secondary" id="randomCardBtn" type="button">写给认真生活的你</button>
+            <div class="result-box" id="randomCardResult">这里会出现一张随机小卡片。</div>
+          </article>
+          <article class="card easter-card">
+            <h3>特别留言</h3>
+            <p>有些话藏在标签、卡片和小角落里。点开时，它会轻轻告诉你: 这页真的不是随便做的。</p>
+            <button class="btn btn-secondary" id="specialMessageBtn" type="button">查看更多</button>
+            <div class="result-box" id="specialMessageResult">这里会显示一条额外彩蛋文案。</div>
+          </article>
+          <article class="card easter-card">
+            <h3>这一页的光</h3>
+            <p>当你想让这一页更像礼物一点，就把它点亮。像清晨的一束暖光，也像一句很安静的拥抱。</p>
+            <button class="btn btn-secondary" id="lightPageBtn" type="button">点亮这一页</button>
+            <div class="result-box" id="lightPageResult">光会更明显一点，但依然温柔、克制。</div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer section reveal">
+      <div class="footer-keepsake">
+        <h2 id="footerTitle"></h2>
+        <p id="footerCopy"></p>
+        <div class="footer-line">Ending Keepsake</div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="floating-badge">
+    <button id="topBtn" type="button" aria-label="回到顶部">↑</button>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /*
+      =========================
+      内容配置区（你后续最常改这里）
+      - 名字 / 昵称
+      - 页面标题 / 副标题
+      - 主祝福文案
+      - 生活碎片内容
+      - 时间线内容
+      - 小纸条文案
+      - 长信内容
+      - 彩蛋文案 / 随机鼓励
+      =========================
+    */
+    const pageConfig = {
+      receiverName: "For 某个一直很努力的人",
+      heroEnglish: "For All The Quiet Efforts",
+      heroTitle: "写给认真生活的你",
+      heroSubtitle: "这不是一句普通的节日快乐，而是一份认真写给你的劳动节祝福。谢谢你把很多普通的日子，也过得那么认真。",
+      heroSecretLines: [
+        "这页想留给那些没有大声说累，却一直在认真向前走的人。",
+        "如果最近的你有点辛苦，希望这一页能替我轻轻抱你一下。",
+        "你那些安静的坚持，真的值得被认真看见。"
+      ],
+      coverDate: "May 01 / 2026",
+      coverTitle: "谢谢你，一直都很努力",
+      coverCopy: "这是一页为认真生活的人准备的五一礼物。不是为了热闹，是为了把那些没说出口的辛苦，认真接住。",
+      coverTagOne: "那些不声张的努力，也值得被收藏。",
+      coverTagTwo: "希望你被生活轻轻照亮，也被世界温柔看见。",
+      tributeDate: "Labour Day Blessing",
+      tributeTitle: "谢谢你把很多不容易的日子，也过得很认真",
+      tributeParagraphs: [
+        "有些努力不会立刻被看见，它们藏在早起、复盘、赶路、学习、值班、加班、照顾别人、照顾自己，和一次次对生活说“再坚持一下”的时刻里。",
+        "也许你已经习惯了把很多辛苦说得很轻，但那些被你悄悄扛住的部分，并没有因此变得不重要。相反，它们很了不起。",
+        "所以这一次，我不想只祝你节日快乐。我更想认真地对你说一声：谢谢你一直没有随便对待自己的生活，也谢谢你在很多普通的日子里，依然认真、善良、清醒、努力。",
+        "愿你在努力生活的时候，也能被生活认真对待。愿你那些安静发光的时刻，终有一天，都会慢慢亮起来。"
+      ],
+      tributeSigner: "From 一个真心想向你致意的人",
+      tributeTags: [
+        "Quiet Effort",
+        "Tiny Progress",
+        "Late Night Light",
+        "Ordinary But Bright"
+      ],
+      miniCardQuote: "如果辛苦暂时还没有被很多人看见，那至少今天，请先让我认真谢谢你。",
+      specialLongLine: "你不是因为从不疲惫才显得可贵，而是因为即使有过犹豫、辛苦、失落和想放弃的瞬间，还是一点一点把日子往前推，这本身就已经很值得被尊敬。",
+      fragments: [
+        {
+          size: "large",
+          label: "Late Night Light",
+          story: "22:46 / Desk Lamp",
+          title: "灯还亮着的那个晚上",
+          text: "不是所有认真都会被马上看见，但每一个舍不得敷衍自己的深夜，都在悄悄把你往更远的地方送。",
+          hidden: "也许别人只看见结果，可这页想替你记得过程。",
+          bg: "linear-gradient(135deg, #c48764 0%, #d9b18c 36%, #51657a 100%)"
+        },
+        {
+          size: "medium",
+          label: "Quiet Study",
+          story: "07:18 / Morning Notes",
+          title: "被翻得有点卷边的笔记",
+          text: "那些反复记、反复改、反复再来一次的部分，都不是浪费。它们是认真长大的样子。",
+          hidden: "你写下的，不只是笔记，也是自己一点点变稳的轨迹。",
+          bg: "linear-gradient(135deg, #f0d9b9 0%, #d7b190 40%, #9db5b9 100%)"
+        },
+        {
+          size: "tall",
+          label: "Commute",
+          story: "18:12 / On The Way Home",
+          title: "傍晚那段有点累的路",
+          text: "有时候真正辛苦的，不是某个瞬间，而是你在很多重复里，仍然没有停下。",
+          hidden: "那些平凡到不会被拍照的时刻，其实也很值得被纪念。",
+          bg: "linear-gradient(180deg, #f8d7a7 0%, #d78d6d 46%, #7c8798 100%)"
+        },
+        {
+          size: "wide",
+          label: "Small But Brave",
+          story: "Weekend / Tiny Progress",
+          title: "不是飞快前进，但一直没有真的停下",
+          text: "生活里很多成长，看起来都不轰动。可那些一次只前进一点点的时刻，最后真的会把人慢慢送到更亮的地方。",
+          hidden: "慢一点没关系，重要的是你一直在认真靠近自己想去的地方。",
+          bg: "linear-gradient(135deg, #d4a17e 0%, #eed3c3 44%, #8fa19f 100%)"
+        },
+        {
+          size: "medium",
+          label: "Soft Routine",
+          story: "08:03 / Coffee Steam",
+          title: "一杯热气慢慢升起来的早晨",
+          text: "真正支撑很多人的，不全是宏大的目标，也有一顿早餐、一杯咖啡、和对今天再认真一点点的决定。",
+          hidden: "认真生活，从来都不只是拼命，也包括温柔地照顾自己。",
+          bg: "linear-gradient(135deg, #f2e2cf 0%, #d6b291 42%, #a2b3aa 100%)"
+        },
+        {
+          size: "large",
+          label: "Ordinary But Bright",
+          story: "23:09 / Quiet Room",
+          title: "没有掌声的时候，也在继续",
+          text: "最珍贵的部分，往往不是别人夸你的时候，而是那些没人催你、没人看见你，你还是选择继续的时刻。",
+          hidden: "这页想说的是: 你安静坚持的样子，本身就已经很亮了。",
+          bg: "linear-gradient(135deg, #8e7f78 0%, #d6a784 38%, #f1d7b8 100%)"
+        }
+      ],
+      timeline: [
+        {
+          time: "Some Time Ago",
+          title: "开始认真对待自己",
+          text: "也许是某一天突然意识到，不能再总是随便算了。于是你开始慢慢学着整理生活、安排时间、照顾情绪，也开始对自己的未来更认真一点。"
+        },
+        {
+          time: "Then",
+          title: "在重复里坚持下来",
+          text: "努力常常不是热血沸腾，而是很普通地重复。重复地早起、练习、学习、通勤、加班、修改、回头重来。你就是这样一点点撑过来的。"
+        },
+        {
+          time: "Almost Gave Up",
+          title: "有过想停下的时候",
+          text: "你当然也会累，也会怀疑，也会觉得自己怎么还没有变得更好。但即使这样，你还是没有真正放弃。那份没有离开的勇气，很珍贵。"
+        },
+        {
+          time: "A Little Later",
+          title: "终于看见一点点成果",
+          text: "也许成果还没有大到让所有人都惊叹，但你已经开始比从前更稳、更清楚、更有力量。那些变化，也许小，却都是真的。"
+        },
+        {
+          time: "Now",
+          title: "现在的你，已经走了很远",
+          text: "你可能还觉得自己不够好、不够快、不够完美。可如果回头看，你会发现你已经穿过了很多不容易。这本身就值得被认真纪念。"
+        }
+      ],
+      notes: [
+        {
+          front: "你那些看起来很普通的坚持，其实已经很了不起了。",
+          back: "不是因为它们轰轰烈烈，而是因为它们真的陪你走到了今天。"
+        },
+        {
+          front: "希望认真生活的你，也能被生活认真对待。",
+          back: "愿你的辛苦，不只被结果回答，也被世界温柔接住。"
+        },
+        {
+          front: "不是每一份努力都会立刻发光，但它们都在悄悄改变你。",
+          back: "有些成长要回头看，才知道原来已经发生了很多。"
+        },
+        {
+          front: "谢谢你，把很多辛苦的日子也过得很认真。",
+          back: "这种认真，很安静，却真的会让人心里发亮。"
+        },
+        {
+          front: "你可能没有发现，但你真的已经走了很远。",
+          back: "累的时候可以慢一点，但别急着否定一路走来的自己。"
+        },
+        {
+          front: "你一直在把日子往前推，这件事本身就很有力量。",
+          back: "有些人之所以温柔，是因为他们真的认真生活过。"
+        },
+        {
+          front: "就算今天有一点疲惫，也不影响你本来就很值得被喜欢。",
+          back: "请记得，你不是只有表现得很好时才值得被温柔对待。"
+        },
+        {
+          front: "愿你偶尔停下来时，也能看见自己一路留下的光。",
+          back: "它们也许不喧闹，但每一束都是真的。"
+        }
+      ],
+      letterTitle: "写给一直在认真生活的你",
+      letterDate: "01 MAY 2026",
+      letterPreview: [
+        "如果只用一句“劳动节快乐”来形容今天，好像还是太轻了。",
+        "因为我想感谢的，不只是你做了很多事，而是你一直都没有轻易对待自己的生活。"
+      ],
+      letterBody: [
+        "我知道，很多努力看起来并不戏剧化。它们可能只是你一次次按掉闹钟后还是爬起来，可能是忙完一天以后还在收尾，可能是在有点撑不住的时候仍然没有随便敷衍自己。",
+        "这些事情也许没有总被夸奖，也没有每次都换来立刻的回报，但它们真的很珍贵。因为它们说明你一直在认真地过，认真地撑，认真地往前走。",
+        "有时候，生活会让人误以为只有很大的结果才值得被庆祝。可我越来越觉得，不是这样的。那些没有放弃的晚上、那些愿意再试一次的早晨、那些虽然很累却还是把事情做完的时刻，也都值得被纪念。",
+        "所以这一页想说的是：谢谢你。谢谢你一直把很多不容易的日子，过得不算敷衍；谢谢你没有因为一时没有掌声，就怀疑自己的认真没有意义；也谢谢你在别人看不见的时候，仍然守住了自己的节奏和温柔。",
+        "希望这个五一，对你来说不只是一句节日快乐，而像一个小小的停靠点。让你知道，原来自己的辛苦并不是透明的，原来自己的坚持是可以被看见、被理解、被认真珍惜的。",
+        "愿你以后继续努力的时候，不只是一个人硬撑。愿你累的时候有地方休息，难过的时候有话能说，心里发紧的时候也有人告诉你：已经很好了，真的已经很好了。",
+        "也愿你终有一天，回头看见这段路时，会对曾经那个一直咬牙坚持的自己，生出一点安静而笃定的骄傲。"
+      ],
+      letterSignature: "祝你五一快乐，也祝你一直被温柔对待",
+      randomBlessings: [
+        "愿你今天的疲惫，被一束温暖的光轻轻安放。",
+        "愿你所有认真走过的路，最后都会慢慢亮起来。",
+        "愿你在努力的时候，也别忘了照顾那个同样需要被安慰的自己。",
+        "愿那些暂时还没有答案的付出，终会在未来有温柔回响。",
+        "愿你每一次小小的坚持，都能在看不见的地方替你累积力量。"
+      ],
+      comfortLines: [
+        "今天也辛苦了。你已经做得很多了，剩下的，可以慢一点。",
+        "如果你最近有点累，那就先休息一下。认真生活的人，也值得被轻轻接住。",
+        "不必每一天都非常完美。能撑着走到这里，已经很不容易了。",
+        "你不是只有状态很好的时候才值得被肯定，今天的你也一样值得。"
+      ],
+      randomCards: [
+        "送你一张小卡片：愿你在很普通的日子里，也能感受到自己其实一直在发光。",
+        "送你一张小卡片：有些人努力的样子，不吵不闹，却很让人心疼，也很让人敬佩。",
+        "送你一张小卡片：希望你知道，认真活着这件事，本身就已经足够浪漫。",
+        "送你一张小卡片：别急着否定自己，你已经走过了很多从前以为过不去的路。"
+      ],
+      extraMessages: [
+        "隐藏留言：这页不是为了热闹，而是为了让你在某个时刻，突然觉得“原来我也有被认真放在心上”。",
+        "隐藏留言：如果生活最近没有给你很多鲜花，希望这一页先替它把温柔补上。",
+        "隐藏留言：你认真生活的样子，也许很安静，但真的会让身边的人觉得很珍贵。",
+        "隐藏留言：愿这页在你有点累的时候，像一张能被反复翻开的温柔收藏。"
+      ],
+      footerTitle: "愿你所有认真走过的路，最后都会慢慢亮起来",
+      footerCopy: "如果辛苦暂时还没有被很多人看见，那至少今天，请让我先认真谢谢你。愿这个五一，不只是一个节日，也是一小页被温柔珍藏的纪念。"
+    };
+
+    const $ = (selector) => document.querySelector(selector);
+    const $$ = (selector) => document.querySelectorAll(selector);
+    const randomFrom = (list) => list[Math.floor(Math.random() * list.length)];
+
+    function setText(selector, value) {
+      const el = $(selector);
+      if (el) el.textContent = value;
+    }
+
+    function setParagraphs(containerSelector, paragraphs) {
+      const container = $(containerSelector);
+      if (!container) return;
+      container.innerHTML = paragraphs.map((item) => `<p>${item}</p>`).join("");
+    }
+
+    function pulseElement(element) {
+      if (!element) return;
+      element.classList.remove("updated");
+      requestAnimationFrame(() => {
+        element.classList.add("updated");
+        clearTimeout(pulseElement.timerMap?.get(element));
+        if (!pulseElement.timerMap) pulseElement.timerMap = new WeakMap();
+        const timer = setTimeout(() => {
+          element.classList.remove("updated");
+        }, 900);
+        pulseElement.timerMap.set(element, timer);
+      });
+    }
+
+    function swapInlineMessage(element, message) {
+      if (!element) return;
+      element.classList.add("is-refreshing");
+      setTimeout(() => {
+        element.textContent = message;
+      }, 120);
+      setTimeout(() => {
+        element.classList.remove("is-refreshing");
+      }, 480);
+    }
+
+    function updateResultBox(selector, message) {
+      const element = $(selector);
+      if (!element) return;
+      element.textContent = message;
+      pulseElement(element);
+    }
+
+    function renderTags() {
+      const container = $("#tributeTags");
+      container.innerHTML = pageConfig.tributeTags.map((item) => (
+        `<button class="tag tag-easter" type="button" data-message="这枚标签想送给你：${item} 不是口号，而是你认真生活留下的真实痕迹。">${item}</button>`
+      )).join("");
+    }
+
+    function renderFragments() {
+      const container = $("#fragmentsGrid");
+      container.innerHTML = pageConfig.fragments.map((item, index) => `
+        <article class="fragment-card" data-size="${item.size}" data-index="${index}" style="--fragment-bg:${item.bg}">
+          <div class="fragment-visual"></div>
+          <div class="fragment-layer">
+            <div class="fragment-topline">
+              <div class="fragment-label">${item.label}</div>
+              <div class="fragment-story">${item.story}</div>
+            </div>
+            <h3>${item.title}</h3>
+            <p>${item.text}</p>
+            <div class="fragment-hidden">${item.hidden}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderTimeline() {
+      const container = $("#timelineList");
+      container.innerHTML = pageConfig.timeline.map((item) => `
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <article class="timeline-card">
+            <div class="timeline-time">${item.time}</div>
+            <h3>${item.title}</h3>
+            <p>${item.text}</p>
+          </article>
+        </div>
+      `).join("");
+    }
+
+    function renderNotes() {
+      const container = $("#notesGrid");
+      container.innerHTML = pageConfig.notes.map((item, index) => `
+        <article class="note-card" data-index="${index}">
+          <div class="note-card-inner">
+            <div class="note-face front">
+              <div class="note-pin" aria-hidden="true"></div>
+              <div class="note-index">Note ${String(index + 1).padStart(2, "0")}</div>
+              <div class="note-text">${item.front}</div>
+              <div class="note-tip">点击翻到背面</div>
+            </div>
+            <div class="note-face back">
+              <div class="note-index">Reply</div>
+              <div class="note-text">${item.back}</div>
+              <div class="note-tip">再点一次可以翻回去</div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function createParticles() {
+      const holder = $("#heroParticles");
+      const count = window.innerWidth < 640 ? 16 : 24;
+      holder.innerHTML = Array.from({ length: count }).map(() => {
+        const size = `${(Math.random() * 8 + 4).toFixed(1)}px`;
+        const left = `${(Math.random() * 100).toFixed(2)}%`;
+        const top = `${(Math.random() * 100).toFixed(2)}%`;
+        const duration = `${(Math.random() * 8 + 8).toFixed(1)}s`;
+        const delay = `${(Math.random() * -12).toFixed(1)}s`;
+        return `<span style="--size:${size};--left:${left};--top:${top};--duration:${duration};--delay:${delay};"></span>`;
+      }).join("");
+    }
+
+    function populateContent() {
+      setText("#heroEnglish", pageConfig.heroEnglish);
+      setText("#heroTitle", pageConfig.heroTitle);
+      setText("#heroFor", pageConfig.receiverName);
+      setText("#heroSubtitle", pageConfig.heroSubtitle);
+      setText("#heroSecret", pageConfig.heroSecretLines[0]);
+
+      setText("#coverDate", pageConfig.coverDate);
+      setText("#coverTitle", pageConfig.coverTitle);
+      setText("#coverCopy", pageConfig.coverCopy);
+      setText("#coverTagOne", pageConfig.coverTagOne);
+      setText("#coverTagTwo", pageConfig.coverTagTwo);
+
+      setText("#tributeDate", pageConfig.tributeDate);
+      setText("#tributeTitle", pageConfig.tributeTitle);
+      setParagraphs("#tributeBody", pageConfig.tributeParagraphs);
+      setText("#tributeSigner", pageConfig.tributeSigner);
+      setText("#miniCardQuote", pageConfig.miniCardQuote);
+
+      setText("#letterTitle", pageConfig.letterTitle);
+      setText("#letterDate", pageConfig.letterDate);
+      setParagraphs("#letterPreview", pageConfig.letterPreview);
+      setParagraphs("#letterBody", pageConfig.letterBody);
+      setText("#letterSignature", pageConfig.letterSignature);
+
+      setText("#footerTitle", pageConfig.footerTitle);
+      setText("#footerCopy", pageConfig.footerCopy);
+
+      renderTags();
+      renderFragments();
+      renderTimeline();
+      renderNotes();
+      createParticles();
+    }
+
+    function setupReveal() {
+      const revealEls = [...$$(".reveal"), ...$$(".timeline-item")];
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14, rootMargin: "0px 0px -40px 0px" });
+
+      revealEls.forEach((el) => observer.observe(el));
+    }
+
+    function showToast(message) {
+      const toast = $("#toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      pulseElement(toast);
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2600);
+    }
+
+    function setupInteractions() {
+      let heroIndex = 0;
+      let glowOn = false;
+
+      $("#openBlessingBtn").addEventListener("click", () => {
+        heroIndex = (heroIndex + 1) % pageConfig.heroSecretLines.length;
+        swapInlineMessage($("#heroSecret"), pageConfig.heroSecretLines[heroIndex]);
+        showToast("这一页又替你多说了一句温柔的话。");
+      });
+
+      $("#scrollBtn").addEventListener("click", () => {
+        $("#tribute").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      $("#specialLineBtn").addEventListener("click", () => {
+        showToast(pageConfig.specialLongLine);
+      });
+
+      $("#toggleLetterBtn").addEventListener("click", () => {
+        const card = $("#letterCard");
+        const open = card.classList.toggle("open");
+        $("#toggleLetterBtn").textContent = open ? "轻轻合上这封信" : "展开这封信";
+        if (open) {
+          showToast("这封信已经慢慢展开了。");
+        }
+      });
+
+      $("#randomBlessingBtn").addEventListener("click", () => {
+        showToast(randomFrom(pageConfig.randomBlessings));
+      });
+
+      $("#comfortBtn").addEventListener("click", () => {
+        showToast(randomFrom(pageConfig.comfortLines));
+      });
+
+      function toggleGlow(sourceId) {
+        glowOn = !glowOn;
+        document.body.classList.toggle("glow-on", glowOn);
+        const text = glowOn ? "这一页被轻轻点亮了。愿你今天也被温柔照到。" : "暖光先收起来一点，把温柔留在页面里。";
+        if (sourceId) {
+          updateResultBox(`#${sourceId}`, text);
+        }
+        showToast(text);
+      }
+
+      $("#glowBtn").addEventListener("click", () => toggleGlow());
+      $("#lightPageBtn").addEventListener("click", () => toggleGlow("lightPageResult"));
+
+      $("#randomCardBtn").addEventListener("click", () => {
+        updateResultBox("#randomCardResult", randomFrom(pageConfig.randomCards));
+      });
+
+      $("#specialMessageBtn").addEventListener("click", () => {
+        updateResultBox("#specialMessageResult", randomFrom(pageConfig.extraMessages));
+      });
+
+      $("#topBtn").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.addEventListener("click", (event) => {
+        const tag = event.target.closest(".tag-easter");
+        if (tag) {
+          showToast(tag.dataset.message);
+        }
+
+        const fragment = event.target.closest(".fragment-card");
+        if (fragment) {
+          fragment.classList.toggle("active");
+        }
+
+        const note = event.target.closest(".note-card");
+        if (note) {
+          note.classList.toggle("active");
+        }
+      });
+    }
+
+    function init() {
+      populateContent();
+      setupReveal();
+      setupInteractions();
+    }
+
+    init();
+    window.addEventListener("resize", createParticles);
+  </script>
+</body>
+</html>
